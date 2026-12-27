@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Takrorlash</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --bg:var(--tg-theme-bg-color,#ffffff);
+  --sec:var(--tg-theme-secondary-bg-color,#f2f2f7);
+  --card:var(--tg-theme-section-bg-color,var(--tg-theme-bg-color,#ffffff));
+  --text:var(--tg-theme-text-color,#111111);
+  --hint:var(--tg-theme-hint-color,#8e8e93);
+  --accent:var(--tg-theme-button-color,#6c63ff);
+  --accent-t:var(--tg-theme-button-text-color,#ffffff);
+  --good:#30b85b;--bad:#ff453a;--fire:#ff9500;--r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--sec);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif}
+body{padding-bottom:84px;min-height:100vh}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.view{display:none;padding:16px 14px 8px;animation:fade .25s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:12px}
+.between{justify-content:space-between}
+.hint{color:var(--hint);font-size:13px}
+h1{font-size:24px;margin:0;font-weight:700;letter-spacing:-.3px}
+h2{font-size:17px;margin:0 0 12px;font-weight:650}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:99px;background:var(--card);font-weight:650;font-size:14px}
+.chip.fire{color:var(--fire)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;border-radius:14px;font-weight:650;font-size:16px;background:var(--accent);color:var(--accent-t);transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--sec);color:var(--text)}
+.btn.off{opacity:.55}
+.btn+.btn{margin-top:8px}
+.ring{position:relative;width:96px;height:96px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .lbl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:20px;line-height:1.1}
+.ring .lbl small{font-size:11px;font-weight:500;color:var(--hint)}
+.track{stroke:var(--sec)}
+.prog{stroke:var(--accent);transition:stroke-dashoffset .8s cubic-bezier(.3,1,.4,1)}
+.bar{height:8px;border-radius:9px;background:var(--sec);overflow:hidden;flex:1}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--accent);transition:width .6s}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px;overflow:hidden}
+.heat span{aspect-ratio:1;border-radius:3px;background:var(--sec)}
+.heat span[data-l="1"]{background:var(--accent);opacity:.3}
+.heat span[data-l="2"]{background:var(--accent);opacity:.55}
+.heat span[data-l="3"]{background:var(--accent);opacity:.8}
+.heat span[data-l="4"]{background:var(--accent)}
+.heat span.today{outline:2px solid var(--fire);outline-offset:-1px}
+.legend{display:flex;gap:3px;align-items:center;justify-content:flex-end;margin-top:8px}
+.legend span{width:10px;height:10px;border-radius:2px}
+.subj{margin-bottom:4px}
+.subj .head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.subj .head b{flex:none}
+.topic{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:.5px solid var(--sec)}
+.topic .t{flex:1;min-width:0}
+.topic .t div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:550}
+.topic .mini{height:5px;margin-top:6px}
+.badge{flex:none;min-width:26px;padding:3px 8px;border-radius:99px;background:var(--accent);color:var(--accent-t);font-size:12px;font-weight:700;text-align:center}
+.badge.ok{background:var(--sec);color:var(--good)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tile{background:var(--card);border-radius:var(--r);padding:14px}
+.tile b{display:block;font-size:26px;letter-spacing:-.5px}
+.chart{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:18px}
+.chart .c{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.chart .c i{width:100%;max-width:34px;border-radius:8px 8px 4px 4px;background:var(--accent);min-height:3px;transition:height .7s cubic-bezier(.3,1,.4,1)}
+.chart .c i.zero{background:var(--sec)}
+.chart .c small{font-size:11px;color:var(--hint)}
+.chart .c em{font-style:normal;font-size:11px;font-weight:650;color:var(--good)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:.5px solid var(--sec);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--hint);padding:4px}
+nav button span{font-size:22px;filter:grayscale(1);opacity:.7}
+nav button.on{color:var(--accent);font-weight:650}
+nav button.on span{filter:none;opacity:1}
+/* o'qish rejimi */
+body.study{padding-bottom:16px}
+body.study nav{display:none}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.top .bar{height:10px;background:var(--card)}
+.top .cnt{font-weight:650;font-size:14px;min-width:46px;text-align:right}
+.x{width:34px;height:34px;border-radius:50%;background:var(--card);font-size:18px;color:var(--hint)}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);background:var(--card);padding:4px 10px;border-radius:99px;margin-bottom:10px}
+.scene{perspective:1200px;margin-bottom:14px}
+.flip{position:relative;min-height:300px;transition:transform .55s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d;cursor:pointer;touch-action:pan-y}
+.flip.turn{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:22px;padding:24px 20px;display:flex;flex-direction:column;justify-content:center;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.face.back{transform:rotateY(180deg)}
+.face .k{position:absolute;top:16px;left:0;right:0;font-size:12px;color:var(--hint);font-weight:600;letter-spacing:.4px}
+.face .q{font-size:20px;font-weight:650;line-height:1.35}
+.face .a{font-size:18px;line-height:1.45}
+.face .tap{position:absolute;bottom:16px;left:0;right:0;font-size:12px;color:var(--hint)}
+.stamp{pointer-events:none;position:absolute;top:22px;padding:4px 12px;border:3px solid;border-radius:10px;font-weight:800;font-size:18px;opacity:0;transform:rotate(-12deg)}
+.stamp.y{left:18px;color:var(--good)}
+.stamp.n{right:18px;color:var(--bad);transform:rotate(12deg)}
+.pair{display:flex;gap:10px}
+.pair .btn{margin:0}
+.btn.good{background:var(--good);color:#fff}
+.btn.bad{background:var(--bad);color:#fff}
+.qcard{background:var(--card);border-radius:22px;padding:20px;margin-bottom:12px}
+.qcard .q{font-size:18px;font-weight:650;line-height:1.4}
+.qcard .kind{font-size:12px;color:var(--hint);font-weight:600;margin-bottom:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border-radius:14px;padding:14px;margin-bottom:8px;border:2px solid transparent;transition:background .2s,border-color .2s}
+.opt .L{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sec);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.opt.right{border-color:var(--good);background:rgba(48,184,91,.12)}
+.opt.right .L{background:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:rgba(255,69,58,.1)}
+.opt.wrong .L{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.pic{background:var(--card);border-radius:18px;padding:8px;margin-bottom:12px;text-align:center;min-height:60px}
+.pic img{max-width:100%;max-height:250px;border-radius:12px;display:block;margin:0 auto}
+.explain{background:var(--card);border-radius:14px;padding:14px;margin:4px 0 12px;font-size:14px;border-left:4px solid var(--accent);animation:fade .25s}
+.done{text-align:center;padding-top:20px}
+.done .ring{width:150px;height:150px;margin:0 auto 14px}
+.done .ring .lbl{font-size:34px}
+.big{font-size:54px;line-height:1;margin-bottom:6px}
+.stats3{display:flex;gap:10px;margin:16px 0}
+.stats3 div{flex:1;background:var(--card);border-radius:14px;padding:12px}
+.stats3 b{display:block;font-size:22px}
+.empty{text-align:center;padding:40px 20px;color:var(--hint)}
+.skel{background:linear-gradient(90deg,var(--card),var(--sec),var(--card));background-size:200% 100%;animation:sk 1.2s infinite;border-radius:var(--r);height:120px;margin-bottom:12px}
+@keyframes sk{to{background-position:-200% 0}}
+.err{background:var(--card);border-radius:var(--r);padding:20px;text-align:center}
+</style>
+</head>
+<body>
+
+<!-- BOSH SAHIFA -->
+<section id="home" class="view on">
+  <div class="skel"></div><div class="skel"></div><div class="skel" style="height:200px"></div>
+</section>
+
+<!-- STATISTIKA -->
+<section id="stats" class="view"></section>
+
+<!-- O'QISH -->
+<section id="study" class="view"></section>
+
+<nav>
+  <button class="on" data-v="home"><span>🏠</span>Bosh sahifa</button>
+  <button data-v="stats"><span>📊</span>Statistika</button>
+</nav>
+
+<script>
+const tg = window.Telegram && Telegram.WebApp;
+const qs = new URLSearchParams(location.search);
+const API = qs.get('api');
+const DEMO = qs.has('demo') || !(tg && tg.initData);
+let DASH = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const hap = (k, v) => { try { if (k === 'n') tg.HapticFeedback.notificationOccurred(v); else tg.HapticFeedback.impactOccurred(v || 'light'); } catch (_) {} };
+const DAYS = ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'];
+const MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+
+if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('secondary_bg_color'); tg.setBackgroundColor('secondary_bg_color'); } catch (_) {} }
+
+// ---------- API ----------
+async function api(action, params) {
+  if (DEMO) return demoApi(action, params || {});
+  const u = new URL(API);
+  u.searchParams.set('action', action);
+  u.searchParams.set('init', tg.initData);
+  Object.entries(params || {}).forEach(([k, v]) => u.searchParams.set(k, typeof v === 'string' ? v : JSON.stringify(v)));
+  const r = await fetch(u.toString(), { redirect: 'follow' });
+  const j = await r.json();
+  if (j.error) throw new Error(j.error);
+  return j;
+}
+
+// ---------- umumiy chizish yordamchilari ----------
+function ring(pct, label, sub, size) {
+  size = size || 96;
+  const r = size / 2 - 8, c = 2 * Math.PI * r, off = c * (1 - Math.min(1, pct / 100));
+  return `<div class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}">
+    <circle class="track" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="9"/>
+    <circle class="prog" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="9" stroke-linecap="round"
+      stroke-dasharray="${c}" stroke-dashoffset="${c}" data-off="${off}"/></svg>
+    <div class="lbl">${label}${sub ? `<small>${sub}</small>` : ''}</div></div>`;
+}
+function animateRings(root) { requestAnimationFrame(() => root.querySelectorAll('.prog').forEach(p => p.style.strokeDashoffset = p.dataset.off)); }
+const barH = (pct, cls) => `<div class="bar ${cls || ''}"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i></div>`;
+
+// ---------- BOSH SAHIFA ----------
+async function loadHome() {
+  try {
+    DASH = await api('dash');
+    renderHome(); renderStats();
+  } catch (e) {
+    $('#home').innerHTML = `<div class="err"><div class="big">⚠️</div><b>Ma'lumotni yuklab bo'lmadi</b><p class="hint">${esc(e.message === 'auth' ? 'Ilovani bot ichidagi "📱 Ilova" tugmasi orqali oching.' : e.message)}</p><button class="btn" onclick="loadHome()">Qayta urinish</button></div>`;
+  }
+}
+
+function renderHome() {
+  const d = DASH, now = new Date();
+  const gp = d.goal ? d.today / d.goal * 100 : 0;
+  const lvl = n => n === 0 ? 0 : n < 10 ? 1 : n < 25 ? 2 : n < 45 ? 3 : 4;
+  // ustunlar dushanbadan boshlanishi uchun boshini to'g'rilaymiz
+  let cells = d.heat.slice();
+  while (cells.length && cells[0][2] !== 1) cells.shift();
+  cells = cells.slice(-7 * 18);
+  const todayKey = d.heat[d.heat.length - 1][0];
+
+  $('#home').innerHTML = `
+    <div class="row between" style="margin-bottom:14px">
+      <div><h1>Salom${d.name ? ', ' + esc(d.name) : ''} 👋</h1>
+        <div class="hint">${now.getDate()}-${MONTHS[now.getMonth()]}, ${DAYS[(now.getDay() + 6) % 7] === 'Ya' ? 'yakshanba' : ['dushanba', 'seshanba', 'chorshanba', 'payshanba', 'juma', 'shanba'][(now.getDay() + 6) % 7]}</div></div>
+      <span class="chip fire">🔥 ${d.streak}</span>
+    </div>
+
+    <div class="card">
+      <div class="row" style="margin-bottom:14px">
+        ${ring(gp, `${d.today}`, `/ ${d.goal}`)}
+        <div style="flex:1">
+          <div class="hint">Bugungi maqsad</div>
+          <div style="font-size:18px;font-weight:700;margin:2px 0 6px">${d.today >= d.goal ? 'Bajarildi! 🎉' : (d.goal - d.today) + ' ta qoldi'}</div>
+          <div class="hint">📅 Ertaga: <b style="color:var(--text)">${d.dueTom}</b> ta kartochka</div>
+        </div>
+      </div>
+      ${d.dueNow
+        ? `<button class="btn" onclick="startStudy('due')">▶️ Takrorlashni boshlash · ${d.dueNow}</button>`
+        : `<button class="btn off" onclick="hap('n','success')">✅ Bugungi takror bajarilgan</button>`}
+      ${d.counts.weak ? `<button class="btn ghost" onclick="startStudy('weak')">🎯 Zaif joylarim · ${d.counts.weak}</button>` : ''}
+    </div>
+
+    <div class="card">
+      <div class="row between" style="margin-bottom:12px"><h2 style="margin:0">Faollik</h2><span class="hint">so'nggi ${Math.ceil(cells.length / 7)} hafta</span></div>
+      <div class="heat">${cells.map(c => `<span data-l="${lvl(c[1])}" class="${c[0] === todayKey ? 'today' : ''}" title="${c[0]}: ${c[1]}"></span>`).join('')}</div>
+      <div class="legend hint">Kam <span style="background:var(--sec)"></span>${[1, 2, 3, 4].map(l => `<span style="background:var(--accent);opacity:${[0, .3, .55, .8, 1][l]}"></span>`).join('')} Ko'p</div>
+    </div>
+
+    <h2 style="margin:18px 4px 10px">Fanlar</h2>
+    ${d.subjects.length ? d.subjects.map(s => `
+      <div class="card subj">
+        <div class="head"><b>🔬 ${esc(s.name)}</b>${barH(s.mastery)}<span class="hint">${s.mastery}%</span></div>
+        ${s.topics.map(t => `
+          <button class="topic" style="width:100%;text-align:left" onclick="topicMenu(${t.id}, '${esc(t.title).replace(/'/g, '&#39;')}', ${t.due})">
+            <div class="t"><div>${esc(t.title)}</div>${barH(t.mastery, 'mini')}</div>
+            <span class="hint">${t.mastery}%</span>
+            ${t.due ? `<span class="badge">${t.due}</span>` : `<span class="badge ok">✓</span>`}
+          </button>`).join('')}
+      </div>`).join('') : `<div class="empty">Hali mavzu yo'q.<br>Botga konspekt yoki PDF yuboring 📎</div>`}
+  `;
+  animateRings($('#home'));
+}
+
+function topicMenu(id, title, due) {
+  const go = b => { if (b === 'r') startStudy('topic', id); if (b === 'p') startStudy('practice', id); };
+  if (tg && tg.showPopup && !DEMO) {
+    tg.showPopup({ title: title.replace(/&#39;/g, "'").slice(0, 60), message: due ? `Bugun ${due} ta kartochka takrorlanadi.` : 'Bugun takrorlash shart emas.',
+      buttons: [due ? { id: 'r', type: 'default', text: '▶️ Takrorlash' } : { id: 'p', type: 'default', text: '🔁 Mashq qilish' }, due ? { id: 'p', type: 'default', text: '🔁 Mashq' } : { type: 'cancel' }, ...(due ? [{ type: 'cancel' }] : [])] }, go);
+  } else go(due ? 'r' : 'p');
+}
+
+// ---------- STATISTIKA ----------
+function renderStats() {
+  const d = DASH, c = d.counts;
+  const max = Math.max(1, ...d.week.map(w => w.cnt));
+  const tot = d.week.reduce((a, w) => a + w.cnt, 0), ok = d.week.reduce((a, w) => a + w.ok, 0);
+  $('#stats').innerHTML = `
+    <h1 style="margin-bottom:14px">Statistika</h1>
+    <div class="card row">
+      ${ring(d.mastery, d.mastery + '%', 'o\'zlashtirish', 110)}
+      <div style="flex:1"><div class="hint">Jami kartochkalar</div><div style="font-size:28px;font-weight:700">${c.total}</div>
+        <div class="hint">🔥 Seriya: <b style="color:var(--text)">${d.streak}</b> kun</div></div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><span class="hint">🟢 O'zlashtirilgan</span><b>${c.mastered}</b></div>
+      <div class="tile"><span class="hint">🟡 O'rganilmoqda</span><b>${c.learning}</b></div>
+      <div class="tile"><span class="hint">⚪ Yangi</span><b>${c.fresh}</b></div>
+      <div class="tile"><span class="hint">⚠️ Zaif</span><b>${c.weak}</b></div>
+    </div>
+    <div class="card">
+      <div class="row between"><h2 style="margin:0">So'nggi 7 kun</h2><span class="hint">${tot} javob${tot ? ' · ' + Math.round(ok / tot * 100) + '%' : ''}</span></div>
+      <div class="chart">${d.week.map(w => `<div class="c">
+        ${w.cnt ? `<em>${Math.round(w.ok / w.cnt * 100)}%</em>` : '<em></em>'}
+        <i class="${w.cnt ? '' : 'zero'}" style="height:0" data-h="${w.cnt / max * 100}%"></i>
+        <small>${DAYS[w.wd - 1]}</small></div>`).join('')}</div>
+      <div class="hint" style="margin-top:8px">Ustun — javoblar soni, yashil — to'g'ri javoblar foizi</div>
+    </div>
+    ${d.subjects.length ? `<div class="card"><h2>Fanlar bo'yicha</h2>${d.subjects.map(s => `
+      <div style="margin-bottom:12px"><div class="row between" style="margin-bottom:6px"><b>${esc(s.name)}</b><span class="hint">${s.mastery}% · ${s.cards} ta</span></div>${barH(s.mastery)}</div>`).join('')}</div>` : ''}
+  `;
+  animateRings($('#stats'));
+}
+
+// ---------- O'QISH ----------
+let S = null;   // { mode, cards, i, ok, n, answers, done:{}, requeued:{} }
+
+async function startStudy(mode, tid) {
+  hap('i', 'medium');
+  show('study');
+  document.body.classList.add('study');
+  $('#study').innerHTML = '<div class="skel" style="height:40px"></div><div class="skel" style="height:300px"></div>';
+  if (tg) { tg.BackButton.show(); tg.BackButton.onClick(quitStudy); }
+  try {
+    const r = await api('cards', { mode, tid: String(tid || 0) });
+    if (!r.cards.length) { $('#study').innerHTML = `<div class="empty"><div class="big">🎉</div><b>Bu yerda hozircha kartochka yo'q</b><br><br><button class="btn" onclick="quitStudy()">Bosh sahifa</button></div>`; return; }
+    S = { mode, practice: r.practice, cards: r.cards, total: r.cards.length, i: 0, ok: 0, n: 0, answers: [], done: {}, requeued: {} };
+    renderCard();
+  } catch (e) {
+    $('#study').innerHTML = `<div class="err"><b>Xato</b><p class="hint">${esc(e.message)}</p><button class="btn" onclick="quitStudy()">Orqaga</button></div>`;
+  }
+}
+
+function topBar() {
+  const pct = S.i / S.cards.length * 100;
+  return `<div class="top"><button class="x" onclick="quitStudy()">✕</button>${barH(pct)}<span class="cnt">${Math.min(S.i + 1, S.cards.length)}/${S.cards.length}</span></div>`;
+}
+
+function renderCard() {
+  if (S.i >= S.cards.length) return finishStudy();
+  const c = S.cards[S.i];
+  const again = S.done[c.id] ? '<span class="tag" style="color:var(--fire)">🔁 Qayta</span> ' : '';
+  const tag = `${again}<span class="tag">📁 ${esc(c.topic)}</span>` + (c.img ? `<div class="pic"><img id="pic" alt=""><span class="hint" id="picMsg">🖼 Rasm yuklanmoqda…</span></div>` : '');
+  if (c.img) setTimeout(() => loadPic(c.id), 0);
+  if (c.type === 'flash') {
+    $('#study').innerHTML = `${topBar()}${tag}
+      <div class="scene"><div class="flip" id="flip">
+        <div class="face"><div class="k">SAVOL</div><div class="q">${esc(c.q)}</div><div class="tap">Bosib javobni ko'ring</div>
+          <div class="stamp y">BILDIM</div><div class="stamp n">BILMADIM</div></div>
+        <div class="face back"><div class="k">JAVOB</div><div class="a">${esc(c.a)}</div><div class="tap">← chapga: bilmadim · o'ngga: bildim →</div>
+          <div class="stamp y">BILDIM</div><div class="stamp n">BILMADIM</div></div>
+      </div></div>
+      <div class="pair" id="fbtns" style="visibility:hidden"><button class="btn bad" onclick="answer(false)">✕ Bilmadim</button><button class="btn good" onclick="answer(true)">✓ Bildim</button></div>`;
+    const f = $('#flip');
+    f.onclick = () => { if (f.dataset.drag) return; f.classList.toggle('turn'); $('#fbtns').style.visibility = 'visible'; hap('i', 'light'); };
+    swipe(f);
+  } else {
+    const kind = c.type === 'case' ? '🩺 KLINIK VAZIYAT' : c.type === 'tf' ? '⚖️ TO\'G\'RIMI?' : '❓ TEST';
+    const opts = c.type === 'tf'
+      ? `<div class="pair">${['✓ To\'g\'ri', '✕ Noto\'g\'ri'].map((o, k) => `<button class="btn ${k ? 'bad' : 'good'} opt-tf" data-k="${k}" onclick="pick(${k})">${o}</button>`).join('')}</div>`
+      : c.options.map((o, k) => `<button class="opt" data-k="${k}" onclick="pick(${k})"><span class="L">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`).join('');
+    $('#study').innerHTML = `${topBar()}${tag}<div class="qcard"><div class="kind">${kind}</div><div class="q">${esc(c.q)}</div></div>${opts}<div id="after"></div>`;
+  }
+}
+
+// Kartochka rasmini server orqali olish (bir marta yuklangani xotirada saqlanadi)
+const PICS = {};
+async function loadPic(id) {
+  try {
+    if (!PICS[id]) PICS[id] = (await api('img', { id: String(id) })).data;
+    const im = $('#pic'), msg = $('#picMsg');
+    if (im && S && S.cards[S.i] && S.cards[S.i].id === id) { im.src = PICS[id]; if (msg) msg.remove(); }
+  } catch (e) { const msg = $('#picMsg'); if (msg) msg.textContent = 'Rasmni yuklab bo\'lmadi'; }
+}
+
+// Kartochkani barmoq bilan surish (o'ngga — bildim, chapga — bilmadim)
+function swipe(el) {
+  let x0 = null, dx = 0;
+  const flipped = () => el.classList.contains('turn');
+  el.addEventListener('touchstart', e => { if (!flipped()) return; x0 = e.touches[0].clientX; el.style.transition = 'none'; }, { passive: true });
+  el.addEventListener('touchmove', e => {
+    if (x0 === null) return;
+    dx = e.touches[0].clientX - x0;
+    if (Math.abs(dx) > 8) el.dataset.drag = '1';
+    el.style.transform = `rotateY(180deg) translateX(${-dx}px) rotate(${-dx / 20}deg)`;
+    el.querySelectorAll('.back .stamp.y').forEach(s => s.style.opacity = Math.max(0, dx / 100));
+    el.querySelectorAll('.back .stamp.n').forEach(s => s.style.opacity = Math.max(0, -dx / 100));
+  }, { passive: true });
+  el.addEventListener('touchend', () => {
+    if (x0 === null) return;
+    el.style.transition = '';
+    if (Math.abs(dx) > 90) { el.style.transform = `rotateY(180deg) translateX(${-Math.sign(dx) * 500}px) rotate(${-dx / 10}deg)`; setTimeout(() => answer(dx > 0), 180); }
+    else { el.style.transform = ''; el.querySelectorAll('.stamp').forEach(s => s.style.opacity = 0); }
+    x0 = null; dx = 0; setTimeout(() => delete el.dataset.drag, 50);
+  });
+}
+
+function pick(k) {
+  const c = S.cards[S.i];
+  const good = k === c.correct;
+  if (c.type === 'tf') {
+    document.querySelectorAll('.opt-tf').forEach(b => { b.disabled = true; if (+b.dataset.k !== c.correct) b.style.opacity = .35; });
+  } else {
+    document.querySelectorAll('.opt').forEach(b => {
+      b.disabled = true;
+      const kk = +b.dataset.k;
+      if (kk === c.correct) b.classList.add('right'); else if (kk === k) b.classList.add('wrong');
+    });
+  }
+  hap('n', good ? 'success' : 'error');
+  record(c, good);
+  if (good) { setTimeout(() => { S.i++; renderCard(); }, 650); return; }
+  $('#after').innerHTML = `${c.a ? `<div class="explain">💡 ${esc(c.a)}</div>` : ''}
+    ${c.type === 'tf' ? `<div class="explain" style="border-color:var(--good)">To'g'ri javob: <b>${esc(c.options[c.correct])}</b></div>` : ''}
+    <button class="btn" onclick="S.i++;renderCard()">Keyingi →</button>`;
+}
+
+function answer(good) {
+  const c = S.cards[S.i];
+  hap('n', good ? 'success' : 'warning');
+  record(c, good);
+  S.i++;
+  renderCard();
+}
+
+function record(c, good) {
+  if (!S.done[c.id]) {
+    S.done[c.id] = 1; S.n++; if (good) S.ok++;
+    S.answers.push({ id: c.id, good: good, practice: S.practice });
+    if (S.answers.length >= 10) flush();
+  }
+  if (!good && !S.requeued[c.id]) { S.requeued[c.id] = 1; S.cards.push(c); }
+}
+
+let sending = Promise.resolve(null);
+function flush() {
+  if (!S || !S.answers.length) return sending;
+  const batch = S.answers.splice(0);
+  sending = sending.then(() => api('answers', { data: batch })).catch(e => { S && S.answers.unshift(...batch); return null; });
+  return sending;
+}
+
+async function finishStudy() {
+  const pct = S.n ? Math.round(S.ok / S.n * 100) : 0;
+  const msg = pct >= 90 ? ['🏆', "A'lo natija!"] : pct >= 70 ? ['👍', 'Yaxshi!'] : pct >= 50 ? ['🙂', "Yomon emas"] : ['💪', 'Mashq qilamiz'];
+  $('#study').innerHTML = `<div class="done">
+    ${ring(pct, pct + '%', msg[1], 150)}
+    <div class="stats3"><div><span class="hint">To'g'ri</span><b style="color:var(--good)">${S.ok}</b></div>
+      <div><span class="hint">Xato</span><b style="color:var(--bad)">${S.n - S.ok}</b></div>
+      <div><span class="hint">Seriya</span><b id="dStreak">🔥 …</b></div></div>
+    <div class="card" id="dGoal"><span class="hint">Natijalar saqlanmoqda…</span></div>
+    ${S.practice ? '<p class="hint">Mashq rejimi — takror jadvali o\'zgarmadi.</p>' : ''}
+    <button class="btn" onclick="quitStudy()">🏠 Bosh sahifa</button>
+  </div>`;
+  animateRings($('#study'));
+  hap('n', 'success');
+  const r = await flush();
+  if (r && r.ok) {
+    $('#dStreak').textContent = '🔥 ' + r.streak;
+    $('#dGoal').innerHTML = `<div class="row between" style="margin-bottom:8px"><b>🎯 Bugungi maqsad</b><span>${r.today}/${r.goal}</span></div>${barH(r.today / r.goal * 100)}
+      ${r.today >= r.goal ? '<div style="margin-top:10px;font-weight:650">🎉 Maqsad bajarildi!</div>' : ''}`;
+  } else if (!DEMO) {
+    $('#dGoal').innerHTML = '<span class="hint">⚠️ Internet uzildi — natijalar keyingi safar saqlanadi.</span>';
+  }
+}
+
+async function quitStudy() {
+  if (S && S.answers.length) await flush();
+  S = null;
+  if (tg) { tg.BackButton.offClick(quitStudy); tg.BackButton.hide(); }
+  document.body.classList.remove('study');
+  show('home');
+  loadHome();
+}
+
+// ---------- navigatsiya ----------
+function show(v) {
+  document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === v));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  window.scrollTo(0, 0);
+  if (v === 'stats') requestAnimationFrame(() => document.querySelectorAll('.chart i').forEach(i => i.style.height = i.dataset.h));
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => { hap('i', 'light'); show(b.dataset.v); });
+
+// ---------- DEMO (brauzerda ko'rish uchun, botdan tashqarida) ----------
+function demoApi(action) {
+  const day = k => { const d = new Date(); d.setDate(d.getDate() - k); return d; };
+  const key = d => d.toISOString().slice(0, 10);
+  if (action === 'dash') {
+    const heat = [];
+    for (let k = 139; k >= 0; k--) { const d = day(k); const v = k > 60 ? 0 : Math.max(0, Math.round(Math.sin(k * 1.7) * 20 + 18 - (k % 9 === 0 ? 40 : 0))); heat.push([key(d), v, (d.getDay() + 6) % 7 + 1]); }
+    const week = []; for (let k = 6; k >= 0; k--) { const d = day(k); const cnt = heat[heat.length - 1 - k][1]; week.push({ key: key(d), wd: (d.getDay() + 6) % 7 + 1, cnt, ok: Math.round(cnt * 0.84) }); }
+    return Promise.resolve({ name: 'Alisher', goal: 20, today: 14, streak: 12, dueNow: 23, dueTom: 9,
+      counts: { total: 148, mastered: 31, learning: 86, fresh: 31, weak: 7 }, mastery: 46, heat, week,
+      subjects: [
+        { name: 'Gematologiya', mastery: 38, cards: 72, topics: [{ id: 3, title: 'Anemiyalar — bolalar laboratoriyasi qo\'llanmasi', mastery: 34, cards: 48, due: 15 }, { id: 4, title: 'Eritrotsit indekslari', mastery: 52, cards: 24, due: 3 }] },
+        { name: 'Mikrobiologiya', mastery: 61, cards: 76, topics: [{ id: 1, title: 'Bakteriya hujayrasi', mastery: 72, cards: 46, due: 5 }, { id: 2, title: 'Murein', mastery: 44, cards: 30, due: 0 }] }
+      ] });
+  }
+  if (action === 'cards') return Promise.resolve({ practice: false, cards: [
+    { id: 9, topic: 'Bakteriya hujayrasi', type: 'test', img: true, q: 'Rasmda 1 raqami bilan belgilangan qavat nima?', options: ['Sitoplazma', 'Peptidoglikan', 'Membrana', 'Kapsula'], correct: 1, a: 'Qalin peptidoglikan — Gram musbat devorning asosiy qismi.' },
+    { id: 1, topic: 'Anemiyalar', type: 'case', q: '3 yoshli bola. Hb 86 g/l, MCV 64 fl, MCH 19 pg, ferritin 6 ng/ml. Eng ehtimolli tashxis?', options: ['Temir tanqisligi anemiyasi', 'B12 tanqisligi anemiyasi', 'Talassemiya minor', 'Aplastik anemiya'], correct: 0, a: 'Past MCV + past ferritin — temir tanqisligining klassik belgisi.' },
+    { id: 2, topic: 'Bakteriya hujayrasi', type: 'flash', q: 'Mureinning eng asosiy vazifasi nima?', a: 'Osmotik himoya: hujayrani ichki bosimdan yorilib ketishdan saqlaydi.' },
+    { id: 3, topic: 'Anemiyalar', type: 'tf', q: 'B12 tanqisligi mikrotsitar anemiya chaqiradi.', options: ["To'g'ri", "Noto'g'ri"], correct: 1, a: 'B12 tanqisligi makrotsitar (MCV yuqori) anemiya beradi.' },
+    { id: 4, topic: 'Bakteriya hujayrasi', type: 'test', q: 'Beta-laktamlar qaysi fermentni bloklaydi?', options: ['Beta-laktamaza', 'PBP (transpeptidaza)', 'Lizotsim', 'DNK-giraza'], correct: 1, a: 'PBP peptid ko\'priklarni quradi; beta-laktam uni qaytmas bloklaydi.' }
+  ] });
+  if (action === 'answers') return Promise.resolve({ ok: true, today: 18, goal: 20, streak: 12 });
+  if (action === 'img') return Promise.resolve({ data: 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="220"><rect width="400" height="220" fill="#f4f2ff"/><rect x="40" y="40" width="320" height="40" rx="6" fill="#EF9F27"/><rect x="40" y="95" width="320" height="30" rx="6" fill="#D85A30"/><rect x="40" y="140" width="320" height="40" rx="6" fill="#ECEAE3"/><text x="200" y="66" font-size="16" text-anchor="middle" fill="#412402">1</text><text x="200" y="116" font-size="16" text-anchor="middle" fill="#fff">2</text><text x="200" y="166" font-size="16" text-anchor="middle" fill="#444">3</text></svg>') });
+}
+
+loadHome();
+</script>
+</body>
+</html>
