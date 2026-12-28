@@ -54,7 +54,7 @@ h2{font-size:18px;margin:0;font-weight:600;letter-spacing:-.3px}
 .arrow.fly g{animation:quiver .5s .52s ease-out}
 @keyframes quiver{0%,100%{transform:var(--q0)}20%{transform:var(--q1)}45%{transform:var(--q2)}70%{transform:var(--q3)}}
 .pct{font-weight:800;paint-order:stroke;stroke:rgba(20,14,10,.75);stroke-width:4px;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:pct 2.4s .05s cubic-bezier(.2,.7,.3,1) both;pointer-events:none}
-@keyframes pct{0%{opacity:0;transform:translateY(8px) scale(.5)}12%{opacity:1;transform:translateY(0) scale(1.2)}22%{transform:scale(1)}55%{opacity:1}100%{opacity:0;transform:translateY(-40px)}}
+@keyframes pct{0%{opacity:0;transform:translateY(8px) scale(.5)}12%{opacity:1;transform:translateY(0) scale(1.2)}22%{transform:scale(1)}55%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
 .hero{touch-action:pan-y}
 .hero2{display:flex;align-items:center;gap:16px;margin:4px 0 2px;position:relative;touch-action:pan-y}
 .hero2 .tw{flex:none;width:180px;height:180px;position:relative}
@@ -423,7 +423,7 @@ function targetArt(hits, opts) {
     const fresh = LANDED === h.id, X = x.toFixed(1), Y = y.toFixed(1), R = rot.toFixed(1);
     arrows += `<g class="arrow ${fresh ? 'quiv' : ''}" data-habit="${h.habit ? 1 : 0}"><g transform="translate(${X} ${Y}) rotate(${R})" style="--q0:translate(${X}px,${Y}px) rotate(${R}deg);--q1:translate(${X}px,${Y}px) rotate(${(rot + 5).toFixed(1)}deg);--q2:translate(${X}px,${Y}px) rotate(${(rot - 3.5).toFixed(1)}deg);--q3:translate(${X}px,${Y}px) rotate(${(rot + 1.5).toFixed(1)}deg)">${arrowInner(h.habit)}</g></g>`;
     if (fresh) {
-      const z = ZONES[h.z], ty = Math.max(26, y - 24), tx = Math.min(235, Math.max(40, x - 6));
+      const z = ZONES[h.z], ty = Math.max(62, y - 24), tx = Math.min(225, Math.max(48, x - 6));
       pct = `<text class="pct" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="34" fill="${h.z === 4 ? '#f4ede4' : z.c}">${z.p * 10}%</text>`;
     }
   });
@@ -484,6 +484,16 @@ function flyArrow(S, H, sc, rot, habitFly) {
   });
 }
 function unlockAudio() { try { if (!soundOn()) return; AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (_) {} }
+// Kechikib bosilganda: "Qachon bajardingiz?" — belgi keyin bosilgan bo'lsa, o'q haqiqiy vaqtga qarab uriladi
+function askWhen(title, dueD, dueT, L) {
+  return new Promise(res => {
+    if (L <= 60) return res('now');
+    const z = ZONES[zoneOf(L)], plan = dueT ? dueT : niceD(dueD) + ' kun oxiri';
+    const msg = `Reja: ${dueD === D.today ? '' : niceD(dueD) + ' '}${dueT || '23:59'}. Hozir belgilasangiz — ${lateText(L)} (${z.p * 10}%).\nIsh aslida o'z vaqtida qilingan bo'lsa, shuni tanlang.`;
+    if (tg && tg.showPopup && !DEMO) tg.showPopup({ title: 'Qachon bajardingiz?', message: msg.slice(0, 250), buttons: [{ id: 'ontime', type: 'default', text: '⏰ O\'z vaqtida (' + (dueT || 'kunida') + ')' }, { id: 'now', type: 'default', text: 'Hozir bajardim' }, { type: 'cancel' }] }, b => res(b || null));
+    else res(window.__whenAnswer || 'now');
+  });
+}
 async function shoot(id) {
   if (FLYING) return;
   unlockAudio();
@@ -494,8 +504,17 @@ async function shoot(id) {
   FLYING = true;
   let r = svg.getBoundingClientRect();
   if (r.top < 0 || r.bottom > window.innerHeight) { window.scrollTo({ top: 0, behavior: 'smooth' }); await sleep(420); r = svg.getBoundingClientRect(); }
-  const b = btn.getBoundingClientRect();
+  let b = btn.getBoundingClientRect();
+  const o = String(t.orig || '').split(' '), dueD = o[0] || t.date, dueT = o[0] ? (o[1] === '23:59' && !t.time ? '' : o[1]) : t.time;
   t.done = true; t.doneDate = D.today; t.doneTime = nowHM();
+  let atParam = '';
+  const L0 = lateMin(t);
+  if (L0 > 60) {
+    const ans = await askWhen(t.title, dueD, dueT, L0);
+    if (!ans) { t.done = false; t.doneDate = ''; t.doneTime = ''; FLYING = false; return; }
+    if (ans === 'ontime') { t.doneDate = dueD; t.doneTime = dueT || '23:59'; atParam = t.doneDate + ' ' + t.doneTime; }
+    b = btn.getBoundingClientRect(); r = svg.getBoundingClientRect();
+  }
   const z = zoneOf(lateMin(t)), hp = hitPoint({ id, z }), sc = r.width / 270;
   btn.classList.add('fired'); hap('i', 'light');
   playShot(z, FLIGHT / 1000);
@@ -503,7 +522,7 @@ async function shoot(id) {
   LANDED = id; renderToday(); LANDED = null; FLYING = false;
   hap('i', z <= 1 ? 'heavy' : 'medium'); if (z === 0) setTimeout(() => hap('n', 'success'), 120);
   const g = goalMap()[t.gid]; if (g) { g.done++; g.pct = Math.round(g.done / Math.max(1, g.total) * 100); }
-  try { const res = await api('toggle', { id: String(id), on: '1' }); if (res && res.doneTime) { t.doneDate = res.doneDate || t.doneDate; t.doneTime = res.doneTime; } } catch (e) { toast('⚠️ ' + e.message); }
+  try { const res = await api('toggle', Object.assign({ id: String(id), on: '1' }, atParam ? { at: atParam } : {})); if (res && res.doneTime) { t.doneDate = res.doneDate || t.doneDate; t.doneTime = res.doneTime; } } catch (e) { toast('⚠️ ' + e.message); }
 }
 async function undoTask(id) {
   const t = D.tasks.find(x => x.id === id); if (!t) return;
@@ -648,7 +667,7 @@ function renderToday() {
     h += `<div class="sec"><h2>Odatlar</h2><span>chellenj</span></div><div class="habs">` + hb.map(x => {
       const on = x.marks.includes(d), n = Math.min(habDoneN(x), x.len);
       return `<button class="hab ${on ? 'on' : ''}" onclick="shootHabit(${x.id},'${d}')"><div class="top">${icon(x.icon, 's')}<span class="chk ${on ? 'on z' + zoneOf(habitLate(x, d, (x.markAt || {})[d])) : ''}" id="hc${x.id}">${CHECK}</span></div>
-        <div class="t">${esc(x.title)}</div><div class="n">${n}/${x.len} kun${x.streak > 1 ? ' · 🔥' + x.streak : ''}</div><div class="pb"><i data-w="${n / x.len * 100}%"></i></div></button>`;
+        <div class="t">${esc(x.title)}</div><div class="n">${n}/${x.len} kun${x.streak > 1 ? ' · 🔥' + x.streak : ''}${on ? (() => { const L = habitLate(x, d, (x.markAt || {})[d]), z = zoneOf(L); return ' · ' + ZONES[z].p * 10 + '%' + (z > 0 ? ' — ' + lateText(L) : ''); })() : (x.time ? ' · ' + x.time : '')}</div><div class="pb"><i data-w="${n / x.len * 100}%"></i></div></button>`;
     }).join('') + `</div>`;
   }
   el.innerHTML = h;
@@ -692,7 +711,7 @@ function taskRow(t, gm, late) {
   const g = gm[t.gid], z = t.done ? zoneOf(lateMin(t)) : -1;
   return `<div class="trow ${t.done ? 'done' : ''}" id="t${t.id}">
     <span class="tm2 ${t.time ? '' : 'no'}">${t.time || '—'}</span>
-    <div class="bd" onclick="taskMenu(${t.id})"><div class="tt">${esc(t.title)}</div><div class="sb ${late ? 'late' : ''}">${late ? niceD(t.date) + ' · ' : ''}${g ? esc(g.title) : 'Alohida vazifa'}${t.done && z >= 0 ? ' · ' + ZONES[z].p * 10 + '%' : ''}</div></div>
+    <div class="bd" onclick="taskMenu(${t.id})"><div class="tt">${esc(t.title)}</div><div class="sb ${late ? 'late' : ''}">${late ? niceD(t.date) + ' · ' : ''}${g ? esc(g.title) : 'Alohida vazifa'}${t.done && z >= 0 ? ' · ' + ZONES[z].p * 10 + '%' + (z > 0 ? ' — ' + lateText(lateMin(t)) : '') : ''}</div></div>
     <button class="shot ${t.done ? 'on' : ''}" onclick="shoot(${t.id})" aria-label="Bajarildi"><span class="chk ${t.done ? 'on z' + z : ''}">${CHECK}</span></button></div>`;
 }
 function streakAll() {      // ketma-ket kunlar: kamida bitta ish bajarilgan
@@ -723,8 +742,15 @@ async function shootHabit(id, d) {
   FLYING = true;
   let r = svg.getBoundingClientRect();
   if (r.top < 0 || r.bottom > window.innerHeight) { window.scrollTo({ top: 0, behavior: 'smooth' }); await sleep(420); r = svg.getBoundingClientRect(); }
-  const b = btn.getBoundingClientRect();
-  const at = D.today + ' ' + nowHM();
+  let b = btn.getBoundingClientRect();
+  let at = D.today + ' ' + nowHM(), atParam = '';
+  const L0 = habitLate(h, d, at);
+  if (L0 > 60) {
+    const ans = await askWhen(h.title, d, h.time, L0);
+    if (!ans) { FLYING = false; return; }
+    if (ans === 'ontime') { at = d + ' ' + (h.time || '23:59'); atParam = at; }
+    b = btn.getBoundingClientRect(); r = svg.getBoundingClientRect();
+  }
   h.marks.push(d); h.markAt = h.markAt || {}; h.markAt[d] = at;
   if (d === D.today) h.streak = (h.streak || 0) + 1;
   const z = zoneOf(habitLate(h, d, at)), hp = hitPoint({ id: HK + id, z }), sc = r.width / 270;
@@ -733,7 +759,7 @@ async function shootHabit(id, d) {
   await flyArrow({ x: b.left + b.width / 2, y: b.top + b.height / 2 }, { x: r.left + hp.x * sc, y: r.top + hp.y * sc }, sc, hp.rot, true);
   LANDED = HK + id; renderToday(); LANDED = null; FLYING = false;
   hap('i', z <= 1 ? 'heavy' : 'medium');
-  try { const res = await api('habit', { id: String(id), date: d, on: '1' }); if (res && res.at) h.markAt[d] = res.at; } catch (e) { toast('⚠️ ' + e.message); }
+  try { const res = await api('habit', Object.assign({ id: String(id), date: d, on: '1' }, atParam ? { at: atParam } : {})); if (res && res.at) h.markAt[d] = res.at; } catch (e) { toast('⚠️ ' + e.message); }
 }
 async function toggleHabit(id, d) {
   const h = D.habits.find(x => x.id === id); if (!h) return;
@@ -785,16 +811,34 @@ function openPlan(text) {
     <button class="pill bz wide" onclick="makePlan()">✨ Reja tuzish</button>
     <p class="hint" style="text-align:center;margin:12px 0 0">🎙 Botga ovozli xabar yuborsangiz ham reja tuzaman</p>`);
 }
-function loading(t) { return `<div class="ld">${targetArt([]).replace(/class="art[^"]*"/, '')}<p>${t}</p></div>`; }
+function loading(t) { return `<div class="ld">${targetArt([]).replace(/class="art[^"]*"/, '')}<p id="ldt">${t}</p><p class="hint" id="lds" style="margin-top:6px"></p></div>`; }
+// AI kutish paytida nima bo'layotganini bosqichma-bosqich ko'rsatish
+let LDT = null;
+function planSteps(steps) {
+  clearInterval(LDT);
+  const t0 = Date.now(); let k = 0;
+  LDT = setInterval(() => {
+    const el = document.getElementById('ldt'), sc = document.getElementById('lds');
+    if (!el) { clearInterval(LDT); return; }
+    const sec = Math.floor((Date.now() - t0) / 1000);
+    if (sec > 0 && sec % 2 === 0 && k < steps.length - 1 && sec / 2 > k) { k++; el.textContent = steps[k]; }
+    sc.textContent = sec + ' s' + (sec >= 15 ? ' · Gemini bugun sekinroq, biroz kuting' : '');
+  }, 250);
+}
 async function makePlan(note) {
   const text = note === undefined ? ($('#pt') ? $('#pt').value.trim() : '') : '';
   if (note === undefined && !text) { toast('Avval maqsadingizni yozing'); return; }
-  $('#sheet').innerHTML = '<div class="grab"></div>' + loading(note !== undefined ? 'Rejani o\'zgartiryapman…' : 'Reja tuzyapman… odatda 10–30 soniya');
+  const steps = note !== undefined ? ['Izohingizni o\'qiyapman…', 'Rejani qayta tuzyapman…', 'Sanalarni moslayapman…', 'Deyarli tayyor…']
+    : ['Maqsadni tahlil qilyapman…', 'Bosqichlarga bo\'lyapman…', 'Vazifalarni kunlarga taqsimlayapman…', 'Yordamchi odatlarni tanlayapman…', 'Deyarli tayyor…'];
+  $('#sheet').innerHTML = '<div class="grab"></div>' + loading(steps[0]);
+  planSteps(steps);
   try {
     const r = note !== undefined ? await api('revise', { note }) : await api('plan', { text });
     if (r.log) { closeSheet(); toast('➕ ' + r.log.amount + ' ' + r.log.unit + ' qo\'shildi'); load(true); return; }
+    clearInterval(LDT);
     PLAN = r.plan; SKIP = new Set(); hap('n', 'success'); showPlan();
   } catch (e) {
+    clearInterval(LDT);
     $('#sheet').innerHTML = `<div class="grab"></div><div class="empty">⚠️ ${esc(e.message)}<br><br><button class="pill" onclick="openPlan(${JSON.stringify(text).replace(/"/g, '&quot;')})">Qaytadan</button></div>`;
   }
 }
