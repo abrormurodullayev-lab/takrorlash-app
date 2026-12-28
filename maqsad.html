@@ -84,15 +84,13 @@ svg.jig{animation:jig .6s cubic-bezier(.25,.7,.35,1)}
 .shot .chk{width:34px;height:34px;border-width:1.8px}
 .shot .chk svg{width:17px;height:17px}
 .shot:not(.on) .chk svg{opacity:0}
-.chk.z4{background:#4a423c;border-color:#6b625b}
 .shot.fired .chk{transform:scale(.82);border-color:var(--bronze);background:var(--soft)}
 .dtop{display:flex;align-items:center;gap:6px;margin:4px -6px 0 0}
 .dtop .days{margin:0 0 0 -18px}
 #fly{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:30;overflow:visible}
 .hero .art{transition:none;will-change:transform}
-.art.inL{animation:inL .38s cubic-bezier(.2,.8,.3,1) both}.art.inR{animation:inR .38s cubic-bezier(.2,.8,.3,1) both}
-@keyframes inL{from{transform:translateX(380px) rotate(40deg);opacity:0}to{transform:none;opacity:1}}
-@keyframes inR{from{transform:translateX(-380px) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
+.fadein{animation:fadein .35s .15s ease-out both}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .swh{position:absolute;right:18px;top:274px;font-size:11.5px;color:var(--hint);letter-spacing:.2px}
 .tgt{transform-box:fill-box;transform-origin:center}
 .tgt.hit{animation:thud .4s .5s ease-out}
@@ -126,9 +124,11 @@ svg.jig{animation:jig .6s cubic-bezier(.25,.7,.35,1)}
 .chk.on{background:var(--pill);border-color:var(--pill)}
 .chk.on svg{opacity:1}
 .chk.pop{animation:pop .35s}
-.chk.z0,.chk.z1{background:#e8bb4f;border-color:#e8bb4f}.chk.z2{background:#c8503f;border-color:#c8503f}.chk.z3{background:#3b6fa3;border-color:#3b6fa3}
-.chk.z4{background:#4a423c;border-color:#6b625b}.chk.z5{background:#efe5d3;border-color:#bdb2a2}
-.chk.z0 svg,.chk.z1 svg,.chk.z5 svg{stroke:#2a1a0b}.chk.z2 svg,.chk.z3 svg,.chk.z4 svg{stroke:#fff}
+.chk.z0{background:var(--z0);border-color:var(--zb0)}.chk.z0 svg{stroke:var(--zt0)}.chk.z1{background:var(--z1);border-color:var(--zb1)}.chk.z1 svg{stroke:var(--zt1)}.chk.z2{background:var(--z2);border-color:var(--zb2)}.chk.z2 svg{stroke:var(--zt2)}.chk.z3{background:var(--z3);border-color:var(--zb3)}.chk.z3 svg{stroke:var(--zt3)}.chk.z4{background:var(--z4);border-color:var(--zb4)}.chk.z4 svg{stroke:var(--zt4)}.chk.z5{background:var(--z5);border-color:var(--zb5)}.chk.z5 svg{stroke:var(--zt5)}
+.pal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.pal button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:18px;border:1.5px solid var(--line);font-size:12px;color:var(--hint)}
+.pal button.on{border-color:var(--bronze);color:var(--text);font-weight:600;background:var(--soft)}
+.pal svg{width:54px;height:54px}
 @keyframes pop{50%{transform:scale(1.25)}}
 .late{color:var(--bad)!important}
 /* odatlar */
@@ -349,9 +349,25 @@ const SVGI = {
 // ---------- NISHON ----------
 // Zona: 0 markaz (≤15 daq kech), 1 oltin (≤1 soat), 2 qizil (≤3 soat), 3 ko'k (≤6 soat), 4 qora (≤1 kun), 5 eng chekka (undan ham kech)
 const ZONES = [
-  { n: 'Markaz', d: 'o\'z vaqtida (15 daqiqagacha)', p: 10, c: '#f3cf6b' }, { n: 'Oltin halqa', d: '1 soatgacha kech', p: 9, c: '#e2b14a' },
-  { n: 'Qizil halqa', d: '1–3 soat kech', p: 7, c: '#c8503f' }, { n: 'Ko\'k halqa', d: '3–6 soat kech', p: 5, c: '#3b6fa3' },
-  { n: 'Qora halqa', d: '6–24 soat kech', p: 3, c: '#24201d' }, { n: 'Eng chekka', d: '1 kundan ko\'p kech', p: 1, c: '#efe5d3' }];
+  { n: 'Markaz', d: 'o\'z vaqtida (15 daqiqagacha)', p: 10 }, { n: '1-halqa', d: '1 soatgacha kech', p: 9 },
+  { n: '2-halqa', d: '1–3 soat kech', p: 7 }, { n: '3-halqa', d: '3–6 soat kech', p: 5 },
+  { n: '4-halqa', d: '6–24 soat kech', p: 3 }, { n: 'Eng chekka', d: '1 kundan ko\'p kech', p: 1 }];
+// Nishon ranglari: c[0] — markaz ... c[5] — eng chekka
+const PALS = {
+  bronza: { name: 'Bronza', c: ['#f7dea3', '#e2b56a', '#b9824a', '#7a502c', '#3a291d', '#efe3cf'] },
+  tun: { name: 'Tun va oltin', c: ['#f2d48f', '#caa35f', '#8d6c40', '#4a3f36', '#25201c', '#36302a'], line: 'rgba(242,212,143,.4)' },
+  tabiat: { name: 'Tabiat', c: ['#f3d27e', '#e0b057', '#c7764f', '#86a08f', '#4b5c53', '#eee8dc'] },
+  klassik: { name: 'Klassik', c: ['#f3cf6b', '#e8bb4f', '#c8503f', '#3b6fa3', '#24201d', '#efe5d3'] }
+};
+const lum = hex => { const n = parseInt(hex.slice(1), 16), r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255; return (0.299 * r + 0.587 * g + 0.114 * b) / 255; };
+let PAL = 'bronza';
+try { if (PALS[localStorage.getItem('pal')]) PAL = localStorage.getItem('pal'); } catch (_) {}
+function applyPal() {
+  const P = PALS[PAL], root = document.documentElement.style;
+  P.c.forEach((c, k) => { ZONES[k].c = c; root.setProperty('--z' + k, c); root.setProperty('--zt' + k, lum(c) > .55 ? '#2a1a0b' : '#fff'); root.setProperty('--zb' + k, lum(c) < .25 ? 'rgba(200,180,150,.45)' : c); });
+}
+applyPal();
+function setPal(k) { PAL = k; try { localStorage.setItem('pal', k); } catch (_) {} applyPal(); hap('s'); render(); if ($('#sheet').classList.contains('on')) openTarget(); }
 const BAND = [[0, 12], [13, 23], [26, 46], [50, 70], [74, 94], [98, 117]];   // har zonaning radius oralig'i (R=120)
 const absMin = (d, hm) => Math.round(pd(d).getTime() / 60000) - 720 + (hm ? +hm.slice(0, 2) * 60 + +hm.slice(3, 5) : 23 * 60 + 59);
 function lateMin(t) {
@@ -408,13 +424,38 @@ function playShot(zone, delay) {
     }
   } catch (_) {}
 }
+// Yog'och g'ildirak dumalashi: past shovqin + aylanish ritmi, oxirida yumshoq "tuk"
+function playRoll(dur) {
+  if (!soundOn()) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const ac = AC, t0 = ac.currentTime + 0.01, t1 = t0 + dur, out = ac.createGain();
+    out.gain.value = 0.55; out.connect(ac.destination);
+    const n = ac.createBufferSource(); n.buffer = noiseBuf(ac, dur + 0.2);
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(260, t0); bp.frequency.linearRampToValueAtTime(420, t0 + ROLL_OUT / 1000); bp.frequency.linearRampToValueAtTime(180, t1); bp.Q.value = 0.9;
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.9, t0 + 0.12); g.gain.setValueAtTime(0.9, t0 + ROLL_OUT / 1000 + 0.15); g.gain.exponentialRampToValueAtTime(0.0001, t1);
+    // aylanish ritmi — yog'och tolasi "tir-tir"
+    const am = ac.createGain(); am.gain.value = 0.6;
+    const lfo = ac.createOscillator(); lfo.type = 'triangle'; lfo.frequency.setValueAtTime(9, t0); lfo.frequency.linearRampToValueAtTime(14, t0 + ROLL_OUT / 1000); lfo.frequency.linearRampToValueAtTime(3, t1);
+    const ld = ac.createGain(); ld.gain.value = 0.4; lfo.connect(ld).connect(am.gain);
+    n.connect(bp).connect(lp).connect(am).connect(g).connect(out); n.start(t0); n.stop(t1 + 0.1); lfo.start(t0); lfo.stop(t1 + 0.1);
+    // to'xtagandagi yumshoq zarb
+    const b = ac.createOscillator(); b.type = 'sine'; b.frequency.setValueAtTime(120, t1 - 0.12); b.frequency.exponentialRampToValueAtTime(55, t1 + 0.05);
+    const bg = ac.createGain(); bg.gain.setValueAtTime(0.0001, t1 - 0.13); bg.gain.exponentialRampToValueAtTime(0.5, t1 - 0.11); bg.gain.exponentialRampToValueAtTime(0.0001, t1 + 0.12);
+    b.connect(bg).connect(out); b.start(t1 - 0.13); b.stop(t1 + 0.15);
+  } catch (_) {}
+}
 function toggleSound() { try { localStorage.setItem('snd', soundOn() ? '0' : '1'); } catch (_) {} hap('s'); openTarget(); if (soundOn()) playShot(0); }
 function targetArt(hits, opts) {
   opts = opts || {};
   const C = 135, ring = (r, f, st) => `<circle cx="${C}" cy="${C}" r="${r}" fill="${f}"${st ? ` stroke="${st}" stroke-width=".8"` : ''}/>`;
-  let t = ring(120, '#efe5d3') + ring(108, '#efe5d3', 'rgba(0,0,0,.28)') + ring(96, '#24201d', 'rgba(0,0,0,.3)') + ring(84, '#24201d', 'rgba(255,255,255,.35)')
-    + ring(72, '#3b6fa3', 'rgba(0,0,0,.25)') + ring(60, '#3b6fa3', 'rgba(255,255,255,.3)') + ring(48, '#c8503f', 'rgba(0,0,0,.25)') + ring(36, '#c8503f', 'rgba(255,255,255,.3)')
-    + ring(24, '#e8bb4f', 'rgba(0,0,0,.25)') + ring(12, '#f3cf6b', 'rgba(0,0,0,.3)')
+  const Pc = PALS[opts.pal || PAL], cz = Pc.c, ln = c => Pc.line || (lum(c) > .5 ? 'rgba(0,0,0,.26)' : 'rgba(255,255,255,.3)');
+  let t = ring(120, cz[5]) + ring(108, cz[5], ln(cz[5])) + ring(96, cz[4], ln(cz[5])) + ring(84, cz[4], ln(cz[4]))
+    + ring(72, cz[3], ln(cz[4])) + ring(60, cz[3], ln(cz[3])) + ring(48, cz[2], ln(cz[3])) + ring(36, cz[2], ln(cz[2]))
+    + ring(24, cz[1], ln(cz[2])) + ring(12, cz[0], ln(cz[1]))
     + `<path d="M${C - 3} ${C}h6M${C} ${C - 3}v6" stroke="rgba(0,0,0,.45)" stroke-width="1"/>`
     + `<circle cx="${C}" cy="${C}" r="120" fill="url(#shade)"/><circle cx="${C}" cy="${C}" r="121.5" fill="none" stroke="url(#bz)" stroke-width="5"/>`;
   let arrows = '', pct = '';
@@ -424,7 +465,7 @@ function targetArt(hits, opts) {
     arrows += `<g class="arrow ${fresh ? 'quiv' : ''}" data-habit="${h.habit ? 1 : 0}"><g transform="translate(${X} ${Y}) rotate(${R})" style="--q0:translate(${X}px,${Y}px) rotate(${R}deg);--q1:translate(${X}px,${Y}px) rotate(${(rot + 5).toFixed(1)}deg);--q2:translate(${X}px,${Y}px) rotate(${(rot - 3.5).toFixed(1)}deg);--q3:translate(${X}px,${Y}px) rotate(${(rot + 1.5).toFixed(1)}deg)">${arrowInner(h.habit)}</g></g>`;
     if (fresh) {
       const z = ZONES[h.z], ty = Math.max(62, y - 24), tx = Math.min(225, Math.max(48, x - 6));
-      pct = `<text class="pct" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="34" fill="${h.z === 4 ? '#f4ede4' : z.c}">${z.p * 10}%</text>`;
+      pct = `<text class="pct" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="34" fill="${lum(z.c) < .3 ? '#f4ede4' : z.c}">${z.p * 10}%</text>`;
     }
   });
   return `<svg class="art ${opts.cls || ''} ${opts.jig ? 'jig' : ''}" viewBox="0 0 270 270"><defs><filter id="sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".4"/></filter>
@@ -557,6 +598,8 @@ function openTarget() {
   const cnt = ZONES.map((_, k) => shots.filter(x => x.z === k).length);
   openSheet(`<h2>Nishon · ${d === D.today ? 'bugun' : longD(d)}</h2>
     <div class="hint">Har bajarilgan vazifa va odat — bitta o'q. Vaqtida bajarsangiz markazga, kechiksangiz chetroqqa tegadi. Muddati o'tgan vazifani boshqa kunga ko'chirish natijani o'zgartirmaydi — o'q asl muddatga qarab uriladi. Odat o'qlarining pati yashil.</div>
+    <div class="hint" style="margin-top:12px">Nishon rangi</div>
+    <div class="pal">${Object.entries(PALS).map(([k, p]) => `<button class="${PAL === k ? 'on' : ''}" onclick="setPal('${k}')">${targetArt([], { pal: k }).replace(/class="art[^"]*"/, '')}${p.name}</button>`).join('')}</div>
     <button class="chip" style="margin-top:10px" onclick="toggleSound()">${soundOn() ? '🔊 Ovoz yoqilgan' : '🔇 Ovoz o\'chirilgan'}</button>
     <div style="display:flex;justify-content:center;margin:14px 0 4px"><div style="width:230px;height:230px">${targetArt(dayHits(d)).replace(/class="art[^"]*"/, 'style="width:230px;height:230px;overflow:visible;display:block"')}</div></div>
     ${acc !== null ? `<div class="row between" style="margin-top:6px"><h2>🎯 Aniqlik: ${acc}/10</h2><span class="hint">${shots.length} ta o'q${left ? ' · ' + left + ' tasi kamonda' : ''}</span></div>` : '<div class="hint" style="text-align:center">Bu kunda hali o\'q otilmagan.</div>'}
@@ -651,7 +694,7 @@ function renderToday() {
     days += `<button class="${k === d ? 'on' : ''}" onclick="pickDay('${k}')">${k === D.today ? 'Bugun' : k === addD(D.today, -1) ? 'Kecha' : pd(k).getDate()}${has && k !== d ? '<i></i>' : ''}</button>`;
   }
   let h = `<div class="dtop"><div class="days">${days}</div><button class="icb" onclick="openCal()">${SVGI.cal}</button></div>
-    <div class="hero2" id="hero"><div class="tw">${targetArt(dayHits(d), { cls: ENTER > 0 ? 'inL' : ENTER < 0 ? 'inR' : '', jig: !!LANDED })}<button class="tbtn2" onclick="if(!SWIPED)openTarget()" aria-label="Nishon"></button></div>
+    <div class="hero2" id="hero"><div class="tw">${targetArt(dayHits(d), { jig: !!LANDED })}<button class="tbtn2" onclick="if(!SWIPED)openTarget()" aria-label="Nishon"></button></div>
       <div class="side"><div class="dl">${isT ? longD(d) : (d < D.today ? 'O\'tgan kun · ' : '') + longD(d)}</div>
         <div class="b2">${doneN}<span> / ${allN}</span></div><div class="dl">${hb.length ? 'ish bajarildi' : 'vazifa bajarildi'}</div>
         ${acc !== null ? `<div class="acc">🎯 ${acc}<small>/10 aniqlik</small></div>` : `<div class="dl" style="margin-top:12px">${allN ? 'Birinchi o\'qni oting 🏹' : ''}</div>`}
@@ -671,35 +714,65 @@ function renderToday() {
     }).join('') + `</div>`;
   }
   el.innerHTML = h;
+  if (ENTER) rollIn(ENTER);
   ENTER = 0;
   animate(el);
   bindSwipe();
   const on = el.querySelector('.days .on'); if (on && on.scrollIntoView) on.scrollIntoView({ inline: 'center', block: 'nearest' });
 }
 // ---------- nishonni surib kun almashtirish: chapga — keyingi kun, o'ngga — oldingi kun ----------
-let ENTER = 0, SWIPED = false;
+let ENTER = 0, SWIPED = false, ROLLING = false;
+// Nishon g'ildirakdek dumalaydi: siljish masofasi = aylanish yoyi (burchak = masofa / radius)
+const rollDeg = (dx, a) => dx / ((a ? a.getBoundingClientRect().width : 180) / 2) * 180 / Math.PI;
+const ROLL_OUT = 340, ROLL_IN = 720;
+function rollOut(a, fromDx, dir) {
+  const W = window.innerWidth + 60, to = -dir * W;
+  playRoll(ROLL_OUT / 1000 + ROLL_IN / 1000);
+  ROLLING = true;
+  const an = a.animate([{ transform: `translateX(${fromDx}px) rotate(${rollDeg(fromDx, a)}deg)` }, { transform: `translateX(${to}px) rotate(${rollDeg(to, a)}deg)` }],
+    { duration: ROLL_OUT * (1 - Math.min(.6, Math.abs(fromDx) / W)), easing: 'cubic-bezier(.45,0,.85,.55)', fill: 'forwards' });
+  an.onfinish = () => { SEL = addD(SEL, dir); ENTER = dir; renderToday(); };
+}
+function rollIn(dir) {
+  const a = document.querySelector('#hero .art'); if (!a) { ROLLING = false; return; }
+  const W = window.innerWidth + 60, from = dir * W, ov = -dir * 10;
+  const an = a.animate([
+    { transform: `translateX(${from}px) rotate(${rollDeg(from, a)}deg)`, easing: 'cubic-bezier(.15,.55,.35,1)' },
+    { transform: `translateX(${ov}px) rotate(${rollDeg(ov, a)}deg)`, offset: .8, easing: 'ease-in-out' },
+    { transform: 'translateX(0) rotate(0deg)' }], { duration: ROLL_IN });
+  an.onfinish = () => { ROLLING = false; };
+  document.querySelectorAll('#v-today .side, #v-today .sec, #v-today .tl, #v-today .habs, #v-today .empty').forEach(e => e.classList.add('fadein'));
+}
+function rollTo(k) {
+  if (ROLLING || k === SEL) return;
+  const a = document.querySelector('#hero .art');
+  if (!a) { SEL = k; renderToday(); return; }
+  unlockAudio(); hap('s');
+  const dir = k > SEL ? 1 : -1;
+  // bir necha kun oldinga/orqaga — baribir bitta dumalash, yangi kun to'g'ridan
+  ROLLING = true;
+  const W = window.innerWidth + 60, to = -dir * W;
+  playRoll(ROLL_OUT / 1000 + ROLL_IN / 1000);
+  const an = a.animate([{ transform: 'none' }, { transform: `translateX(${to}px) rotate(${rollDeg(to, a)}deg)` }], { duration: ROLL_OUT, easing: 'cubic-bezier(.45,0,.85,.55)', fill: 'forwards' });
+  an.onfinish = () => { SEL = k; ENTER = dir; renderToday(); };
+}
 function bindSwipe() {
   const hero = $('#hero'); if (!hero) return;
   let sx = 0, sy = 0, dx = 0, drag = false, down = false;
   const art = () => hero.querySelector('.art');
-  const start = (x, y) => { sx = x; sy = y; dx = 0; drag = false; down = true; SWIPED = false; };
+  const start = (x, y) => { if (ROLLING) return; sx = x; sy = y; dx = 0; drag = false; down = true; SWIPED = false; unlockAudio(); };
   const move = (x, y, e) => {
     if (!down) return;
     dx = x - sx; const dy = y - sy;
-    if (!drag && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.2) drag = true;
-    if (drag) { if (e && e.cancelable) e.preventDefault(); const a = art(); if (a) { a.style.transition = 'none'; a.style.transform = `translateX(${dx}px) rotate(${dx / 9}deg)`; } }
+    if (!drag && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) drag = true;
+    if (drag) { if (e && e.cancelable) e.preventDefault(); const a = art(); if (a) a.style.transform = `translateX(${dx}px) rotate(${rollDeg(dx, a)}deg)`; }
   };
   const end = () => {
     if (!down) return; down = false;
     const a = art(); if (!drag || !a) return;
     SWIPED = true; setTimeout(() => SWIPED = false, 350);
-    if (Math.abs(dx) > 60) {
-      const dir = dx < 0 ? 1 : -1;
-      hap('s');
-      a.style.transition = 'transform .22s ease-in, opacity .22s';
-      a.style.transform = `translateX(${dir > 0 ? -420 : 420}px) rotate(${dir > 0 ? -45 : 45}deg)`; a.style.opacity = '0';
-      setTimeout(() => { SEL = addD(SEL, dir); ENTER = dir; renderToday(); }, 200);
-    } else { a.style.transition = 'transform .35s cubic-bezier(.3,1.4,.5,1)'; a.style.transform = ''; }
+    if (Math.abs(dx) > 55) { hap('s'); a.style.transform = ''; rollOut(a, dx, dx < 0 ? 1 : -1); }
+    else { const an = a.animate([{ transform: `translateX(${dx}px) rotate(${rollDeg(dx, a)}deg)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.3,1.4,.5,1)' }); a.style.transform = ''; }
   };
   hero.addEventListener('touchstart', e => start(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
   hero.addEventListener('touchmove', e => move(e.touches[0].clientX, e.touches[0].clientY, e), { passive: false });
@@ -722,7 +795,7 @@ function streakAll() {      // ketma-ket kunlar: kamida bitta ish bajarilgan
   while (set[d]) { n++; d = addD(d, -1); }
   return n;
 }
-function pickDay(k) { hap('s'); SEL = k; renderToday(); }
+function pickDay(k) { if (VIEW === 'today' && document.querySelector('#hero .art')) rollTo(k); else { SEL = k; renderToday(); } }
 async function toggleTask(id) {
   const t = D.tasks.find(x => x.id === id); if (!t) return;
   t.done = !t.done; t.doneDate = t.done ? D.today : ''; t.doneTime = t.done ? nowHM() : '';
@@ -791,7 +864,7 @@ function openCal() {
   const base = pd(SEL), y = base.getFullYear(), m = base.getMonth();
   const first = new Date(y, m, 1, 12), n = new Date(y, m + 1, 0).getDate(), pad = (first.getDay() + 6) % 7;
   let g = ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'].map(x => `<div class="h">${x}</div>`).join('') + '<div></div>'.repeat(pad);
-  for (let i = 1; i <= n; i++) { const k = fd(new Date(y, m, i, 12)), has = dayTasks(k).length; g += `<button class="${k === SEL ? 't' : ''} ${has ? 'dot' : ''}" onclick="SEL='${k}';closeSheet();renderToday()">${i}</button>`; }
+  for (let i = 1; i <= n; i++) { const k = fd(new Date(y, m, i, 12)), has = dayTasks(k).length; g += `<button class="${k === SEL ? 't' : ''} ${has ? 'dot' : ''}" onclick="closeSheet();setTimeout(()=>pickDay('${k}'),180)">${i}</button>`; }
   openSheet(`<div class="row between"><h2>Kunni tanlang</h2><div class="row" style="gap:6px"><button class="icb" onclick="SEL='${addD(fd(first), -1)}';openCal()">${SVGI.back}</button><button class="icb" style="transform:scaleX(-1)" onclick="SEL='${fd(new Date(y, m + 1, 1, 12))}';openCal()">${SVGI.back}</button></div></div>
     <div class="hint" style="margin-top:2px">${MON[m]} ${y}</div><div class="mcal">${g}</div>`);
 }
