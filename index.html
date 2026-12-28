@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Takrorlash</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--r:22px;--good:#3fb950;--warn:#e0a32a;--bad:#ef5350}
+[data-theme="dark"]{--bg:#0c0c0e;--card:#17171a;--card2:#1f1f23;--line:rgba(255,255,255,.07);--text:#f3f1ec;--hint:#8e8b85;
+  --gold:#d6b36a;--gold2:#f0d79b;--goldsoft:rgba(214,179,106,.15);--pill:#f3f1ec;--pillt:#121212;--shadow:none}
+[data-theme="light"]{--bg:#f4f1ea;--card:#ffffff;--card2:#f7f4ed;--line:rgba(0,0,0,.06);--text:#17150f;--hint:#8b8579;
+  --gold:#a8842f;--gold2:#c8a14e;--goldsoft:rgba(168,132,47,.12);--pill:#17150f;--pillt:#ffffff;--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.04)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding-bottom:92px;min-height:100vh}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+.view{display:none;padding:14px 16px 10px;animation:fade .3s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:var(--r);padding:18px;margin-bottom:12px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.row{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}
+.hint{color:var(--hint);font-size:13px}
+h1{font-size:28px;margin:0;font-weight:600;letter-spacing:-.6px}
+h2{font-size:17px;margin:0;font-weight:600;letter-spacing:-.2px}
+.gold{color:var(--gold)}
+.avatar{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px}
+.pill{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px 22px;border-radius:99px;font-weight:600;font-size:16px;background:var(--pill);color:var(--pillt);width:100%;transition:transform .12s}
+.pill:active{transform:scale(.97)}
+.pill.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.pill.off{opacity:.45}
+/* kun lentasi */
+.days{display:flex;align-items:baseline;gap:18px;margin:18px 0 16px;overflow:hidden;white-space:nowrap}
+.days span{font-size:26px;font-weight:500;color:var(--hint);position:relative}
+.days span.done::after{content:"";position:absolute;left:50%;bottom:-6px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--gold)}
+.days b{font-size:32px;font-weight:600;letter-spacing:-.8px;border-bottom:2px solid var(--text);padding-bottom:2px}
+/* halqa */
+.ring{position:relative;flex:none}
+.ring svg{transform:rotate(-90deg);display:block}
+.ring .lbl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.ring .lbl b{font-size:30px;font-weight:600;letter-spacing:-1px}
+.ring .lbl small{font-size:12px;color:var(--hint);margin-top:3px}
+.trk{stroke:var(--card2)}.prg{stroke:var(--gold);transition:stroke-dashoffset 1s cubic-bezier(.3,1,.4,1)}
+.big{font-size:44px;font-weight:600;letter-spacing:-1.5px;line-height:1}
+/* seriya katakchalari */
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin-top:14px}
+.dot{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--hint)}
+.dot.y{border-color:var(--gold);color:var(--gold)}
+.dot.y svg{width:12px;height:12px}
+.dot.t{background:var(--pill);color:var(--pillt);border-color:var(--pill);font-weight:700}
+/* taqsimot qutilari */
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.box{border-radius:18px;padding:14px 8px;text-align:center;border:1px solid}
+.box b{display:block;font-size:26px;font-weight:600;letter-spacing:-.5px}
+.box span{font-size:12px;color:var(--hint)}
+.box.n{background:rgba(239,83,80,.08);border-color:rgba(239,83,80,.25)}.box.n b{color:var(--bad)}
+.box.l{background:rgba(224,163,42,.08);border-color:rgba(224,163,42,.25)}.box.l b{color:var(--warn)}
+.box.m{background:rgba(63,185,80,.08);border-color:rgba(63,185,80,.25)}.box.m b{color:var(--good)}
+/* mavzular */
+.chips{display:flex;gap:8px;overflow-x:auto;margin:14px -16px 14px;padding:0 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;padding:8px 15px;border-radius:99px;font-size:14px;color:var(--hint);font-weight:500}
+.chips button.on{background:var(--pill);color:var(--pillt);font-weight:600}
+.tp{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px 8px 8px;margin-bottom:10px;overflow:hidden;box-shadow:var(--shadow)}
+.tp .fill{position:absolute;left:0;top:0;bottom:0;background:var(--goldsoft);transition:width .8s cubic-bezier(.3,1,.4,1)}
+.tp .ic{position:relative;flex:none;width:40px;height:40px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:18px}
+.tp .tt{position:relative;flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp .rt{position:relative;flex:none;font-size:13px;color:var(--hint)}
+.tp .due{position:relative;flex:none;background:var(--gold);color:#17150f;font-weight:700;font-size:12px;padding:4px 10px;border-radius:99px}
+/* og'zaki savol-javob */
+.oral{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(140deg,var(--gold),transparent 55%) border-box;border:1px solid transparent}
+.orow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.orow .nm{flex:1;min-width:0}
+.orow .nm div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.orow .nm span{font-size:12px;color:var(--hint)}
+.mic{flex:none;width:42px;height:42px;border-radius:50%;background:var(--pill);color:var(--pillt);display:flex;align-items:center;justify-content:center}
+.mic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.mini{position:relative;width:40px;height:40px;flex:none}
+.mini svg{transform:rotate(-90deg)}
+.mini b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+/* statistika */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 10px;text-align:center;box-shadow:var(--shadow)}
+.tile b{display:block;font-size:22px;font-weight:600;letter-spacing:-.5px}
+.tile span{font-size:12px;color:var(--hint)}
+.seg{display:flex;background:var(--card2);border-radius:99px;padding:3px;margin-top:12px}
+.seg button{flex:1;padding:8px;border-radius:99px;font-size:13px;color:var(--hint);font-weight:500}
+.seg button.on{background:var(--card);color:var(--text);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.chart{width:100%;height:190px;display:block;margin-top:12px}
+.chart text{fill:var(--hint);font-size:10px}
+.rank{display:flex;align-items:center;gap:10px;padding:9px 0}
+.rank .no{width:20px;color:var(--hint);font-size:14px}
+.rank .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank .pc{font-weight:700;font-size:14px;width:44px;text-align:right}
+.rank .bar{width:70px;height:7px;border-radius:9px;background:var(--card2);overflow:hidden}
+.rank .bar i{display:block;height:100%;border-radius:9px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.cal .h{text-align:center;font-size:12px;color:var(--hint);padding-bottom:2px}
+.cal .d{aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;background:var(--card2);color:var(--hint)}
+.cal .d.x{background:transparent}
+.cal .d.f{color:#17150f;font-weight:600}
+.cal .d.t{outline:2px solid var(--gold);outline-offset:-2px;color:var(--text);font-weight:700}
+.nav2{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--hint)}
+/* pastki menyu */
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:6px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--hint);padding:8px 4px;border-radius:20px;transition:background .2s}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{background:var(--pill);color:var(--pillt);font-weight:600}
+/* o'qish */
+body.study{padding-bottom:20px}
+body.study nav{display:none}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.x{width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--hint);font-size:17px;flex:none}
+.pbar{flex:1;height:6px;border-radius:9px;background:var(--card2);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .5s}
+.cnt{font-weight:600;font-size:14px;min-width:44px;text-align:right}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--gold);background:var(--goldsoft);padding:5px 11px;border-radius:99px;margin:0 6px 12px 0}
+.pic{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:8px;margin-bottom:12px;text-align:center;min-height:60px}
+.pic img{max-width:100%;max-height:250px;border-radius:14px;display:block;margin:0 auto}
+.scene{perspective:1200px;margin-bottom:16px}
+.flip{position:relative;min-height:320px;transition:transform .6s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d;cursor:pointer;touch-action:pan-y}
+.flip.turn{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px 22px;display:flex;flex-direction:column;justify-content:center;text-align:center;box-shadow:var(--shadow)}
+.face.back{transform:rotateY(180deg);background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(140deg,var(--gold),transparent 60%) border-box;border:1px solid transparent}
+.face .k{position:absolute;top:18px;left:0;right:0;font-size:11px;color:var(--gold);font-weight:700;letter-spacing:1.6px}
+.face .q{font-size:21px;font-weight:600;line-height:1.35;letter-spacing:-.2px}
+.face .a{font-size:18px;line-height:1.5}
+.face .tap{position:absolute;bottom:18px;left:0;right:0;font-size:12px;color:var(--hint)}
+.stamp{pointer-events:none;position:absolute;top:24px;padding:4px 12px;border:3px solid;border-radius:10px;font-weight:800;font-size:15px;opacity:0}
+.stamp.y{left:18px;color:var(--good);transform:rotate(-12deg)}
+.stamp.n{right:18px;color:var(--bad);transform:rotate(12deg)}
+.grades{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gr{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:20px;border:1px solid var(--line);background:var(--card);transition:transform .12s}
+.gr:active{transform:scale(.96)}
+.gr .e{font-size:28px;line-height:1.1}
+.gr .t{font-weight:600;font-size:14px}
+.gr .s{font-size:11px;color:var(--hint)}
+.gr.g0{border-color:rgba(239,83,80,.35)}.gr.g1{border-color:rgba(224,163,42,.35)}.gr.g2{border-color:rgba(63,185,80,.35)}.gr.g3{border-color:var(--gold)}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;margin-bottom:12px;box-shadow:var(--shadow)}
+.qcard .kind{font-size:11px;color:var(--gold);font-weight:700;letter-spacing:1.4px;margin-bottom:10px}
+.qcard .q{font-size:18px;font-weight:600;line-height:1.42}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-bottom:9px;transition:background .2s,border-color .2s}
+.opt .L{flex:none;width:28px;height:28px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.opt.right{border-color:var(--good);background:rgba(63,185,80,.1)}.opt.right .L{background:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:rgba(239,83,80,.09)}.opt.wrong .L{background:var(--bad);color:#fff}
+.pair{display:flex;gap:10px}.pair .pill{flex:1}
+.pill.good{background:var(--good);color:#fff}.pill.bad{background:var(--bad);color:#fff}
+.explain{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:4px 0 12px;font-size:14px;border-left:3px solid var(--gold);animation:fade .25s}
+.done{text-align:center;padding-top:12px}
+.st3{display:flex;gap:10px;margin:18px 0 12px}.st3 div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.st3 b{display:block;font-size:22px}
+.empty{text-align:center;padding:50px 20px;color:var(--hint)}
+.skel{background:linear-gradient(90deg,var(--card),var(--card2),var(--card));background-size:200% 100%;animation:sk 1.2s infinite;border-radius:var(--r);height:120px;margin-bottom:12px}
+@keyframes sk{to{background-position:-200% 0}}
+</style>
+</head>
+<body>
+<section id="home" class="view on"><div class="skel" style="height:60px"></div><div class="skel" style="height:200px"></div><div class="skel"></div></section>
+<section id="topics" class="view"></section>
+<section id="stats" class="view"></section>
+<section id="study" class="view"></section>
+
+<nav>
+  <button class="on" data-v="home"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14.5l2 2 4-4"/></svg>Bugun</button>
+  <button data-v="topics"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Mavzular</button>
+  <button data-v="stats"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l3.5-4 3 2.5L19 8"/></svg>Statistika</button>
+</nav>
+
+<script>
+const tg = window.Telegram && Telegram.WebApp;
+const qs = new URLSearchParams(location.search);
+const API = qs.get('api');
+const DEMO = qs.has('demo') || !(tg && tg.initData);
+let DASH = null, RANGE = 7, CALM = 0, SUBJ = 'all';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const hap = (k, v) => { try { if (k === 'n') tg.HapticFeedback.notificationOccurred(v); else tg.HapticFeedback.impactOccurred(v || 'light'); } catch (_) {} };
+const DAYS = ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'];
+const MONTHS = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'];
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const GRADES = [['😵', 'Esimda yo\'q', 'ertaga'], ['😕', 'Qiyin bo\'ldi', 'tezroq'], ['🙂', 'Esladim', 'odatdagidek'], ['😎', 'Juda oson', 'ancha keyin']];
+
+// ---------- mavzu (Telegram'ga moslashadi) ----------
+function applyTheme() {
+  const t = qs.get('theme') || (tg && tg.colorScheme) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
+  try { const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(); tg.setHeaderColor(bg); tg.setBackgroundColor(bg); tg.setBottomBarColor && tg.setBottomBarColor(bg); } catch (_) {}
+}
+applyTheme();
+if (tg) { tg.ready(); tg.expand(); try { tg.onEvent('themeChanged', applyTheme); } catch (_) {} }
+
+async function api(action, params) {
+  if (DEMO) return demoApi(action, params || {});
+  const u = new URL(API);
+  u.searchParams.set('action', action);
+  u.searchParams.set('init', tg.initData);
+  Object.entries(params || {}).forEach(([k, v]) => u.searchParams.set(k, typeof v === 'string' ? v : JSON.stringify(v)));
+  const r = await fetch(u.toString(), { redirect: 'follow' });
+  const j = await r.json();
+  if (j.error) throw new Error(j.error);
+  return j;
+}
+
+// ---------- yordamchilar ----------
+function ring(pct, label, sub, size, w) {
+  size = size || 110; w = w || 10;
+  const r = size / 2 - w, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(1, pct / 100)));
+  return `<div class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}">
+    <circle class="trk" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="${w}"/>
+    <circle class="prg" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c}" data-off="${off}"/></svg>
+    <div class="lbl"><b>${label}</b>${sub ? `<small>${sub}</small>` : ''}</div></div>`;
+}
+function animate(root) {
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    root.querySelectorAll('.prg').forEach(p => p.style.strokeDashoffset = p.dataset.off);
+    root.querySelectorAll('[data-w]').forEach(el => el.style.width = el.dataset.w);
+  }));
+}
+const accColor = p => p >= 85 ? 'var(--good)' : p >= 70 ? 'var(--warn)' : 'var(--bad)';
+const daysUntil = d => { if (!d) return null; const a = new Date(d + 'T00:00:00'), b = new Date(); b.setHours(0, 0, 0, 0); return Math.round((a - b) / 864e5); };
+function subjIcon(name) {
+  const n = String(name).toLowerCase();
+  if (/gemat|qon|anem/.test(n)) return '🩸';
+  if (/mikro|bakter|virus/.test(n)) return '🦠';
+  if (/bio|kimyo/.test(n)) return '🧪';
+  if (/immun/.test(n)) return '🛡';
+  if (/anat|fiziol/.test(n)) return '🫀';
+  return '📘';
+}
+// eski serverdan kelgan ma'lumotni ham ko'tara oladi
+function daysOf(d) { return d.days || (d.heat || []).map(h => [h[0], h[1], h[3] != null ? h[3] : Math.round(h[1] * .8), h[2]]); }
+
+// ---------- BUGUN ----------
+async function loadHome() {
+  try { DASH = await api('dash'); renderHome(); renderTopics(); renderStats(); }
+  catch (e) {
+    $('#home').innerHTML = `<div class="card" style="text-align:center;margin-top:30px"><div style="font-size:42px">⚠️</div><h2 style="margin:8px 0">Ma'lumotni yuklab bo'lmadi</h2>
+      <p class="hint">${esc(e.message === 'auth' ? 'Ilovani bot ichidagi "📱 Ilova" tugmasi orqali oching.' : e.message)}</p><button class="pill" onclick="loadHome()">Qayta urinish</button></div>`;
+  }
+}
+
+function renderHome() {
+  const d = DASH, days = daysOf(d), today = days[days.length - 1];
+  const gp = d.goal ? d.today / d.goal * 100 : 0;
+  const strip = days.slice(-5, -1).map(x => `<span class="${x[1] ? 'done' : ''}">${+x[0].slice(8)}</span>`).join('');
+  // shu oyning katakchalari (ko'pi bilan 30)
+  const now = new Date(), month = today[0].slice(0, 7);
+  const mdays = days.filter(x => x[0].slice(0, 7) === month);
+  const dots = mdays.map(x => {
+    const isT = x[0] === today[0];
+    return `<div class="dot ${isT ? 't' : x[1] ? 'y' : ''}">${isT ? +x[0].slice(8) : x[1] ? CHECK : +x[0].slice(8)}</div>`;
+  }).join('');
+  const studied = mdays.filter(x => x[1]).length;
+  $('#home').innerHTML = `
+    <div class="row between">
+      <div class="avatar">${esc((d.name || 'A')[0].toUpperCase())}</div>
+      <span class="chip">🔥 <span>${d.streak}</span></span>
+    </div>
+    <div class="days">${strip}<b>Bugun</b></div>
+
+    <div class="card">
+      <div class="row between">
+        <div>
+          <div class="hint">Bugungi maqsad</div>
+          <div class="big" style="margin:8px 0 6px">${d.today}<span class="hint" style="font-size:20px;font-weight:500"> / ${d.goal}</span></div>
+          <div class="hint">${d.today >= d.goal ? '<span class="gold">Bajarildi ✦</span>' : (d.goal - d.today) + ' ta kartochka qoldi'}</div>
+        </div>
+        ${ring(gp, Math.min(100, Math.round(gp)) + '%', '', 104, 9)}
+      </div>
+      <div class="row" style="margin-top:18px;gap:10px">
+        ${d.dueNow ? `<button class="pill" onclick="startStudy('due')">Takrorlash · ${d.dueNow}</button>` : `<button class="pill off">Bugungi takror bajarildi</button>`}
+        ${d.counts.weak ? `<button class="pill ghost" style="width:auto;flex:none" onclick="startStudy('weak')">🎯 ${d.counts.weak}</button>` : ''}
+      </div>
+      <div class="hint" style="margin-top:12px;text-align:center">📅 Ertaga: ${d.dueTom} ta kartochka</div>
+    </div>
+
+    <div class="card">
+      <div class="row between"><h2>🔥 ${d.streak} kunlik seriya</h2><span class="hint">${MONTHS[now.getMonth()]}: ${studied} kun</span></div>
+      <div class="dots">${dots}</div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-bottom:12px">O'zlashtirish</h2>
+      <div class="boxes">
+        <div class="box n"><b>${d.counts.fresh}</b><span>Yangi</span></div>
+        <div class="box l"><b>${d.counts.learning}</b><span>O'rganilmoqda</span></div>
+        <div class="box m"><b>${d.counts.mastered}</b><span>O'zlashtirilgan</span></div>
+      </div>
+    </div>`;
+  animate($('#home'));
+}
+
+// ---------- MAVZULAR ----------
+function renderTopics() {
+  const d = DASH;
+  const subs = d.subjects || [];
+  const list = subs.flatMap(s => s.topics.map(t => Object.assign({ subject: s.name }, t))).filter(t => SUBJ === 'all' || t.subject === SUBJ);
+  $('#topics').innerHTML = `
+    <div class="row between"><h1>Mavzular</h1><span class="hint">${list.length} ta</span></div>
+    <div class="chips"><button class="${SUBJ === 'all' ? 'on' : ''}" onclick="setSubj('all')">Hammasi</button>
+      ${subs.map(s => `<button class="${SUBJ === s.name ? 'on' : ''}" onclick="setSubj(${JSON.stringify(s.name).replace(/"/g, '&quot;')})">${esc(s.name)}</button>`).join('')}</div>
+    ${oralCard()}
+    <h2 style="margin:18px 2px 12px">Takrorlash</h2>
+    ${list.length ? list.map(t => {
+      const dn = daysUntil(t.next);
+      const right = t.due ? `<span class="due">${t.due}</span>` : `<span class="rt">${dn ? dn + ' kundan keyin' : '✓'}</span>`;
+      return `<button class="tp" onclick='topicMenu(${t.id}, ${JSON.stringify(t.title).replace(/'/g, '&#39;')}, ${t.due})'>
+        <span class="fill" style="width:0" data-w="${t.mastery}%"></span>
+        <span class="ic">${subjIcon(t.subject)}</span><span class="tt">${esc(t.title)}</span>${right}</button>`;
+    }).join('') : `<div class="empty">Hali mavzu yo'q.<br>Botga konspekt yoki PDF yuboring 📎</div>`}
+    <p class="hint" style="text-align:center">Fon chizig'i — o'zlashtirish darajasi</p>`;
+  animate($('#topics'));
+}
+const MIC = '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
+function miniRing(p) {
+  const r = 16, c = 2 * Math.PI * r, off = c * (1 - (p || 0) / 100);
+  return `<div class="mini"><svg width="40" height="40"><circle class="trk" cx="20" cy="20" r="${r}" fill="none" stroke-width="4"/>
+    <circle class="prg" cx="20" cy="20" r="${r}" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c}" data-off="${off}" style="stroke:${p == null ? 'var(--card2)' : accColor(p)}"/></svg><b>${p == null ? '—' : p + '%'}</b></div>`;
+}
+function oralCard() {
+  const items = (DASH.oral || []).filter(o => SUBJ === 'all' || o.subject === SUBJ);
+  if (!items.length) return '';
+  return `<div class="card oral">
+    <div class="row between"><h2>🎙 Og'zaki savol-javob</h2><span class="chip" style="padding:4px 10px;font-size:12px">cheklanmagan</span></div>
+    <p class="hint" style="margin:6px 0 10px">Mavzuning mohiyati haqida savol botga keladi — 🎤 ovozli javob berasiz, AI baholab, mavzuni qanchalik tushunganingizni ko'rsatadi.</p>
+    ${items.map(o => `<div class="orow">${miniRing(o.avg)}
+      <div class="nm"><div>${esc(o.title)}</div><span>${o.n ? 'Tushunish · ' + o.n + ' ta javob' : 'Hali javob yo\'q'}</span></div>
+      <button class="mic" aria-label="Og'zaki savol" onclick='oral(${o.id}, ${JSON.stringify(o.title).replace(/'/g, '&#39;')})'>${MIC}</button></div>`).join('')}
+    <p class="hint" style="margin:8px 0 0;font-size:12px">Foiz — so'nggi 5 ta og'zaki javobingiz o'rtachasi</p>
+  </div>`;
+}
+async function oral(id, title) {
+  hap('i', 'medium');
+  const go = async () => {
+    try { await api('oral', { tid: String(id) }); hap('n', 'success'); if (tg && !DEMO) tg.close(); else alert('Savol botga yuborildi'); }
+    catch (e) { if (tg && tg.showAlert && !DEMO) tg.showAlert('Xato: ' + e.message); }
+  };
+  if (tg && tg.showConfirm && !DEMO) tg.showConfirm(`«${String(title).slice(0, 60)}» bo'yicha og'zaki savol botga yuboriladi. Javobni bot chatida ovozli xabar bilan berasiz.`, ok => { if (ok) go(); });
+  else go();
+}
+function setSubj(s) { SUBJ = s; hap('i'); renderTopics(); }
+function topicMenu(id, title, due) {
+  const go = b => { if (b === 'r') startStudy('topic', id); if (b === 'p') startStudy('practice', id); };
+  if (tg && tg.showPopup && !DEMO) {
+    tg.showPopup({ title: String(title).slice(0, 60), message: due ? `Bugun ${due} ta kartochka takrorlanadi.` : 'Bugun takrorlash shart emas.',
+      buttons: due ? [{ id: 'r', type: 'default', text: 'Takrorlash' }, { id: 'p', type: 'default', text: 'Mashq' }, { type: 'cancel' }]
+                   : [{ id: 'p', type: 'default', text: 'Mashq qilish' }, { type: 'cancel' }] }, go);
+  } else go(due ? 'r' : 'p');
+}
+
+// ---------- STATISTIKA ----------
+function trendSvg(days, range) {
+  let pts = days.slice(-range);
+  const bucket = range > 31 ? 7 : 1;                 // uzun davrda haftalik o'rtacha
+  if (bucket > 1) { const out = []; for (let i = 0; i < pts.length; i += bucket) { const g = pts.slice(i, i + bucket); const c = g.reduce((a, x) => a + x[1], 0), o = g.reduce((a, x) => a + x[2], 0); out.push([g[0][0], c, o]); } pts = out; }
+  const W = 340, H = 180, L = 8, R = 36, T = 12, B = 24;
+  const xs = i => L + (W - L - R) * (pts.length > 1 ? i / (pts.length - 1) : .5);
+  const ys = p => T + (H - T - B) * (1 - p / 100);
+  const valid = pts.map((p, i) => p[1] ? [xs(i), ys(p[2] / p[1] * 100)] : null).filter(Boolean);
+  let path = '', area = '';
+  if (valid.length) {
+    path = 'M' + valid[0].join(',');
+    for (let i = 1; i < valid.length; i++) { const [x0, y0] = valid[i - 1], [x1, y1] = valid[i], cx = (x0 + x1) / 2; path += ` C${cx},${y0} ${cx},${y1} ${x1},${y1}`; }
+    area = path + ` L${valid[valid.length - 1][0]},${H - B} L${valid[0][0]},${H - B} Z`;
+  }
+  const grid = [0, 25, 50, 75, 100].map(p => `<line x1="${L}" x2="${W - R}" y1="${ys(p)}" y2="${ys(p)}" stroke="var(--line)" ${p === 75 ? 'stroke-dasharray="4 4"' : ''}/><text x="${W - R + 6}" y="${ys(p) + 3}">${p}%</text>`).join('');
+  const lbls = [0, Math.floor((pts.length - 1) / 2), pts.length - 1].filter((v, i, a) => a.indexOf(v) === i)
+    .map((i, k, arr) => `<text x="${xs(i)}" y="${H - 6}" text-anchor="${k === 0 ? 'start' : k === arr.length - 1 && arr.length > 1 ? 'end' : 'middle'}">${pts[i] ? +pts[i][0].slice(8) + ' ' + MONTHS[+pts[i][0].slice(5, 7) - 1].slice(0, 3).toLowerCase() : ''}</text>`).join('');
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+    <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--gold)" stop-opacity=".45"/><stop offset="1" stop-color="var(--gold)" stop-opacity="0"/></linearGradient></defs>
+    ${grid}${area ? `<path d="${area}" fill="url(#ga)"/>` : ''}${path ? `<path d="${path}" fill="none" stroke="var(--gold)" stroke-width="2.2"/>` : ''}
+    ${valid.map(v => `<circle cx="${v[0]}" cy="${v[1]}" r="${pts.length > 20 ? 0 : 3}" fill="var(--gold)"/>`).join('')}${lbls}
+    ${valid.length ? '' : `<text x="${W / 2 - 14}" y="${H / 2}" text-anchor="middle" style="font-size:12px">Bu davrda javob yo'q</text>`}</svg>`;
+}
+
+function calendar(days, offset) {
+  const now = new Date(); const m = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+  const ym = m.getFullYear() + '-' + String(m.getMonth() + 1).padStart(2, '0');
+  const map = {}; days.forEach(x => map[x[0]] = x[1]);
+  const max = Math.max(1, ...days.map(x => x[1]));
+  const first = (m.getDay() + 6) % 7, n = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+  const todayKey = days[days.length - 1][0];
+  let cells = DAYS.map(x => `<div class="h">${x}</div>`).join('') + '<div class="d x"></div>'.repeat(first);
+  for (let i = 1; i <= n; i++) {
+    const key = ym + '-' + String(i).padStart(2, '0'), v = map[key] || 0;
+    const st = v ? `background:var(--gold);opacity:${(.45 + .55 * Math.min(1, v / max)).toFixed(2)}` : '';
+    cells += `<div class="d ${v ? 'f' : ''} ${key === todayKey ? 't' : ''}" style="${st}">${i}</div>`;
+  }
+  return { title: MONTHS[m.getMonth()] + ' ' + m.getFullYear(), html: cells };
+}
+
+function renderStats() {
+  const d = DASH, c = d.counts, days = daysOf(d);
+  const cal = calendar(days, CALM);
+  const ranking = d.ranking || [];
+  $('#stats').innerHTML = `
+    <h1>Statistika</h1>
+    <div class="tiles">
+      <div class="tile"><b class="gold">${d.avg != null ? d.avg + '%' : '—'}</b><span>O'rtacha</span></div>
+      <div class="tile"><b>${d.answers != null ? d.answers : '—'}</b><span>Javoblar</span></div>
+      <div class="tile"><b>${d.seenPct != null ? d.seenPct + '%' : '—'}</b><span>Ko'rilgan</span></div>
+      <div class="tile"><b>🔥 ${d.streak}</b><span>Seriya</span></div>
+      <div class="tile"><b>${d.mastery}%</b><span>O'zlashtirish</span></div>
+      <div class="tile"><b>${c.total}</b><span>Kartochka</span></div>
+    </div>
+
+    <div class="card">
+      <h2>Natija dinamikasi</h2>
+      ${trendSvg(days, RANGE)}
+      <div class="seg">${[[7, '1H'], [30, '1O'], [90, '3O'], [365, 'Hammasi']].map(([v, l]) => `<button class="${RANGE === v ? 'on' : ''}" onclick="setRange(${v})">${l}</button>`).join('')}</div>
+    </div>
+
+    <div class="card">
+      <div class="row between"><button class="nav2" onclick="setCal(-1)">‹</button><h2>${cal.title}</h2><button class="nav2" onclick="setCal(1)" ${CALM >= 0 ? 'style="opacity:.3" disabled' : ''}>›</button></div>
+      <div class="cal">${cal.html}</div>
+      <div class="row hint" style="justify-content:center;gap:14px;margin-top:12px;font-size:12px">
+        <span class="row" style="gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:var(--card2)"></span>Takror yo'q</span>
+        <span class="row" style="gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:var(--gold)"></span>Takrorlandi</span></div>
+    </div>
+
+    ${ranking.length ? `<div class="card"><h2 style="margin-bottom:4px">Mavzular reytingi</h2>
+      ${ranking.map((r, i) => `<div class="rank"><span class="no">${i + 1}.</span><span class="nm">${esc(r.title)}</span>
+        <span class="pc" style="color:${accColor(r.acc)}">${r.acc}%</span><span class="bar"><i style="width:0;background:${accColor(r.acc)}" data-w="${r.acc}%"></i></span></div>`).join('')}
+      <p class="hint" style="margin:6px 0 0">To'g'ri javoblar foizi bo'yicha</p></div>` : ''}
+
+    <div class="card">
+      <h2 style="margin-bottom:12px">Kartochkalar taqsimoti</h2>
+      <div class="boxes">
+        <div class="box n"><b>${c.fresh}</b><span>Yangi</span></div>
+        <div class="box l"><b>${c.learning}</b><span>O'rganilmoqda</span></div>
+        <div class="box m"><b>${c.mastered}</b><span>O'zlashtirilgan</span></div>
+      </div>
+      <p class="hint" style="margin:10px 0 0;text-align:center">⚠️ Zaif: ${c.weak} ta · 📅 Ertaga: ${d.dueTom} ta</p>
+    </div>`;
+  animate($('#stats'));
+}
+function setRange(v) { RANGE = v; hap('i'); renderStats(); }
+function setCal(k) { CALM = Math.min(0, Math.max(-11, CALM + k)); hap('i'); renderStats(); }
+
+// ---------- O'QISH ----------
+let S = null;
+async function startStudy(mode, tid) {
+  hap('i', 'medium');
+  show('study');
+  document.body.classList.add('study');
+  $('#study').innerHTML = '<div class="skel" style="height:40px"></div><div class="skel" style="height:320px"></div>';
+  if (tg) { tg.BackButton.show(); tg.BackButton.onClick(quitStudy); }
+  try {
+    const r = await api('cards', { mode, tid: String(tid || 0) });
+    if (!r.cards.length) { $('#study').innerHTML = `<div class="empty"><div style="font-size:48px">✦</div><h2 style="color:var(--text);margin:10px 0">Hozircha kartochka yo'q</h2><button class="pill" onclick="quitStudy()">Bosh sahifa</button></div>`; return; }
+    S = { mode, practice: r.practice, cards: r.cards, i: 0, ok: 0, n: 0, answers: [], done: {}, requeued: {} };
+    renderCard();
+  } catch (e) { $('#study').innerHTML = `<div class="card" style="text-align:center"><h2>Xato</h2><p class="hint">${esc(e.message)}</p><button class="pill" onclick="quitStudy()">Orqaga</button></div>`; }
+}
+function topBar() {
+  return `<div class="top"><button class="x" onclick="quitStudy()">✕</button><div class="pbar"><i style="width:${S.i / S.cards.length * 100}%"></i></div><span class="cnt">${Math.min(S.i + 1, S.cards.length)}/${S.cards.length}</span></div>`;
+}
+function renderCard() {
+  if (S.i >= S.cards.length) return finishStudy();
+  const c = S.cards[S.i];
+  const tags = (S.done[c.id] ? '<span class="tag" style="color:var(--warn);background:rgba(224,163,42,.12)">🔁 Qayta</span>' : '') + `<span class="tag">${esc(c.topic)}</span>`;
+  const pic = c.img ? `<div class="pic"><img id="pic" alt=""><span class="hint" id="picMsg">Rasm yuklanmoqda…</span></div>` : '';
+  if (c.type === 'flash') {
+    $('#study').innerHTML = `${topBar()}${tags}${pic}
+      <div class="scene"><div class="flip" id="flip">
+        <div class="face"><div class="k">SAVOL</div><div class="q">${esc(c.q)}</div><div class="tap">Javobni ko'rish uchun bosing</div></div>
+        <div class="face back"><div class="k">JAVOB</div><div class="a">${esc(c.a)}</div><div class="tap">← esimda yo'q · esladim →</div>
+          <div class="stamp y">ESLADIM</div><div class="stamp n">ESIMDA YO'Q</div></div>
+      </div></div>
+      <div id="rate" style="visibility:hidden">
+        <p class="hint" style="text-align:center;margin:0 0 10px">Qanchalik oson esladingiz?</p>
+        <div class="grades">${GRADES.map((g, k) => `<button class="gr g${k}" onclick="rate(${k})"><span class="e">${g[0]}</span><span class="t">${g[1]}</span><span class="s">${g[2]}</span></button>`).join('')}</div>
+      </div>`;
+    const f = $('#flip');
+    f.onclick = () => { if (f.dataset.drag) return; f.classList.toggle('turn'); $('#rate').style.visibility = 'visible'; hap('i'); };
+    swipe(f);
+  } else {
+    const kind = c.type === 'case' ? '🩺 KLINIK VAZIYAT' : c.type === 'tf' ? '⚖️ TO\'G\'RIMI?' : 'TEST';
+    const opts = c.type === 'tf'
+      ? `<div class="pair">${['To\'g\'ri', 'Noto\'g\'ri'].map((o, k) => `<button class="pill ${k ? 'bad' : 'good'} opt-tf" data-k="${k}" onclick="pick(${k})">${o}</button>`).join('')}</div>`
+      : c.options.map((o, k) => `<button class="opt" data-k="${k}" onclick="pick(${k})"><span class="L">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`).join('');
+    $('#study').innerHTML = `${topBar()}${tags}${pic}<div class="qcard"><div class="kind">${kind}</div><div class="q">${esc(c.q)}</div></div>${opts}<div id="after"></div>`;
+  }
+  if (c.img) setTimeout(() => loadPic(c.id), 0);
+}
+const PICS = {};
+async function loadPic(id) {
+  try {
+    if (!PICS[id]) PICS[id] = (await api('img', { id: String(id) })).data;
+    const im = $('#pic'), msg = $('#picMsg');
+    if (im && S && S.cards[S.i] && S.cards[S.i].id === id) { im.src = PICS[id]; if (msg) msg.remove(); }
+  } catch (e) { const msg = $('#picMsg'); if (msg) msg.textContent = 'Rasmni yuklab bo\'lmadi'; }
+}
+// O'ngga surish — 🙂 Esladim, chapga — 😵 Esimda yo'q
+function swipe(el) {
+  let x0 = null, dx = 0;
+  el.addEventListener('touchstart', e => { if (!el.classList.contains('turn')) return; x0 = e.touches[0].clientX; el.style.transition = 'none'; }, { passive: true });
+  el.addEventListener('touchmove', e => {
+    if (x0 === null) return;
+    dx = e.touches[0].clientX - x0;
+    if (Math.abs(dx) > 8) el.dataset.drag = '1';
+    el.style.transform = `rotateY(180deg) translateX(${-dx}px) rotate(${-dx / 22}deg)`;
+    el.querySelector('.stamp.y').style.opacity = Math.max(0, dx / 100);
+    el.querySelector('.stamp.n').style.opacity = Math.max(0, -dx / 100);
+  }, { passive: true });
+  el.addEventListener('touchend', () => {
+    if (x0 === null) return;
+    el.style.transition = '';
+    if (Math.abs(dx) > 90) { el.style.transform = `rotateY(180deg) translateX(${-Math.sign(dx) * 500}px) rotate(${-dx / 10}deg)`; setTimeout(() => rate(dx > 0 ? 2 : 0), 180); }
+    else { el.style.transform = ''; el.querySelectorAll('.stamp').forEach(s => s.style.opacity = 0); }
+    x0 = null; dx = 0; setTimeout(() => delete el.dataset.drag, 50);
+  });
+}
+function pick(k) {
+  const c = S.cards[S.i], good = k === c.correct;
+  if (c.type === 'tf') document.querySelectorAll('.opt-tf').forEach(b => { b.disabled = true; if (+b.dataset.k !== c.correct) b.style.opacity = .3; });
+  else document.querySelectorAll('.opt').forEach(b => { b.disabled = true; const kk = +b.dataset.k; if (kk === c.correct) b.classList.add('right'); else if (kk === k) b.classList.add('wrong'); });
+  hap('n', good ? 'success' : 'error');
+  record(c, good ? 2 : 0);
+  if (good) { setTimeout(() => { S.i++; renderCard(); }, 650); return; }
+  $('#after').innerHTML = `${c.a ? `<div class="explain">💡 ${esc(c.a)}</div>` : ''}${c.type === 'tf' ? `<div class="explain">To'g'ri javob: <b>${esc(c.options[c.correct])}</b></div>` : ''}<button class="pill" onclick="S.i++;renderCard()">Keyingi →</button>`;
+}
+function rate(g) {
+  const c = S.cards[S.i];
+  hap('n', g === 0 ? 'warning' : 'success');
+  record(c, g);
+  S.i++;
+  renderCard();
+}
+function record(c, g) {
+  const good = g >= 1;
+  if (!S.done[c.id]) {
+    S.done[c.id] = 1; S.n++; if (good) S.ok++;
+    S.answers.push({ id: c.id, grade: g, good: good, practice: S.practice });
+    if (S.answers.length >= 10) flush();
+  }
+  if (g === 0 && !S.requeued[c.id]) { S.requeued[c.id] = 1; S.cards.push(c); }
+}
+let sending = Promise.resolve(null);
+function flush() {
+  if (!S || !S.answers.length) return sending;
+  const batch = S.answers.splice(0);
+  sending = sending.then(() => api('answers', { data: batch })).catch(() => { S && S.answers.unshift(...batch); return null; });
+  return sending;
+}
+async function finishStudy() {
+  const pct = S.n ? Math.round(S.ok / S.n * 100) : 0;
+  const label = pct >= 90 ? "A'lo" : pct >= 70 ? 'Yaxshi' : pct >= 50 ? 'Yomon emas' : 'Mashq qilamiz';
+  $('#study').innerHTML = `<div class="done">
+    <div style="display:flex;justify-content:center;margin-top:10px">${ring(pct, pct + '%', label, 170, 12)}</div>
+    <div class="st3"><div><span class="hint">Esladim</span><b style="color:var(--good)">${S.ok}</b></div>
+      <div><span class="hint">Esimda yo'q</span><b style="color:var(--bad)">${S.n - S.ok}</b></div>
+      <div><span class="hint">Seriya</span><b id="dStreak">🔥 …</b></div></div>
+    <div class="card" id="dGoal" style="text-align:left"><span class="hint">Natijalar saqlanmoqda…</span></div>
+    ${S.practice ? '<p class="hint">Mashq rejimi — takror jadvali o\'zgarmadi.</p>' : `<div class="card" style="text-align:left">
+      <h2>🎯 Yakuniy savol</h2><p class="hint" style="margin:6px 0 14px">Mavzuning mohiyati haqida chuqur savol botga yuboriladi — 🎙 ovozli xabar bilan javob berasiz, bot tahlil qiladi.</p>
+      <button class="pill" id="essBtn" onclick="essence()">🎙 Javob berish</button></div>`}
+    <button class="pill ghost" onclick="quitStudy()">Bosh sahifa</button></div>`;
+  animate($('#study'));
+  hap('n', 'success');
+  const r = await flush();
+  if (r && r.ok) {
+    $('#dStreak').textContent = '🔥 ' + r.streak;
+    $('#dGoal').innerHTML = `<div class="row between" style="margin-bottom:10px"><h2>Bugungi maqsad</h2><b>${r.today}/${r.goal}</b></div>
+      <div class="pbar" style="height:8px"><i style="width:${Math.min(100, r.today / r.goal * 100)}%"></i></div>${r.today >= r.goal ? '<div class="gold" style="margin-top:10px;font-weight:600">Maqsad bajarildi ✦</div>' : ''}`;
+  } else if (!DEMO) $('#dGoal').innerHTML = '<span class="hint">⚠️ Internet uzildi — natijalar keyingi safar saqlanadi.</span>';
+}
+async function essence() {
+  const b = $('#essBtn');
+  b.textContent = 'Savol tayyorlanmoqda…'; b.classList.add('off'); b.onclick = null;
+  const cnt = {};
+  Object.keys(S.done).forEach(id => { const c = S.cards.find(x => x.id === +id); if (c) cnt[c.tid] = (cnt[c.tid] || 0) + 1; });
+  const tids = Object.keys(cnt).sort((a, b2) => cnt[b2] - cnt[a]).map(Number);
+  try { await flush(); await api('finish', { tids }); hap('n', 'success'); b.textContent = '✓ Savol botga yuborildi'; if (tg && !DEMO) setTimeout(() => tg.close(), 900); }
+  catch (e) { b.textContent = 'Xato: ' + e.message; }
+}
+async function quitStudy() {
+  if (S && S.answers.length) await flush();
+  S = null;
+  if (tg) { tg.BackButton.offClick(quitStudy); tg.BackButton.hide(); }
+  document.body.classList.remove('study');
+  show('home');
+  loadHome();
+}
+function show(v) {
+  document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === v));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  window.scrollTo(0, 0);
+  if (DASH && v !== 'study') animate($('#' + v));
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => { hap('i'); show(b.dataset.v); });
+
+// ---------- DEMO (brauzerda ko'rish uchun) ----------
+function demoApi(action) {
+  const day = k => { const d = new Date(); d.setDate(d.getDate() - k); return d; };
+  const key = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  if (action === 'dash') {
+    const days = [];
+    for (let k = 364; k >= 0; k--) { const d = day(k); const v = k > 40 ? 0 : (k % 6 === 4 ? 0 : 12 + Math.round(Math.abs(Math.sin(k * 1.3)) * 30)); days.push([key(d), v, Math.round(v * (.74 + .16 * Math.abs(Math.cos(k)))), (d.getDay() + 6) % 7 + 1]); }
+    return Promise.resolve({ v: 2, name: 'Alisher', goal: 20, today: 14, streak: 12, dueNow: 23, dueTom: 9, days, avg: 82, answers: 1147, seenPct: 71, mastery: 46,
+      counts: { total: 148, mastered: 31, learning: 86, fresh: 31, weak: 7 },
+      oral: [{ id: 2, title: 'Anemiyalar — bolalar laboratoriyasi qo\'llanmasi', subject: 'Gematologiya', avg: 64, n: 7 }, { id: 4, title: 'Eritrotsit indekslari', subject: 'Gematologiya', avg: null, n: 0 }, { id: 1, title: 'Bakteriya hujayrasi', subject: 'Mikrobiologiya', avg: 88, n: 4 }, { id: 3, title: 'Bakteriyalarning kislorodga munosabati', subject: 'Mikrobiologiya', avg: 72, n: 2 }],
+      ranking: [{ id: 1, title: 'Bakteriya hujayrasi', acc: 92 }, { id: 4, title: 'Eritrotsit indekslari', acc: 84 }, { id: 3, title: 'Bakteriyalarning kislorodga munosabati', acc: 76 }, { id: 2, title: 'Anemiyalar — bolalar laboratoriyasi', acc: 64 }],
+      subjects: [
+        { name: 'Gematologiya', mastery: 38, cards: 72, topics: [{ id: 2, title: 'Anemiyalar — bolalar laboratoriyasi qo\'llanmasi', mastery: 34, cards: 48, due: 15, next: '' }, { id: 4, title: 'Eritrotsit indekslari', mastery: 58, cards: 24, due: 0, next: key(day(-4)) }] },
+        { name: 'Mikrobiologiya', mastery: 61, cards: 76, topics: [{ id: 1, title: 'Bakteriya hujayrasi', mastery: 81, cards: 46, due: 5, next: '' }, { id: 3, title: 'Bakteriyalarning kislorodga munosabati', mastery: 22, cards: 30, due: 0, next: key(day(-11)) }] }
+      ] });
+  }
+  if (action === 'cards') return Promise.resolve({ practice: false, cards: [
+    { id: 2, tid: 1, topic: 'Bakteriya hujayrasi', type: 'flash', q: 'Mureinning eng asosiy vazifasi nima?', a: 'Osmotik himoya: hujayrani ichki bosimdan yorilib ketishdan saqlaydi.' },
+    { id: 1, tid: 2, topic: 'Anemiyalar', type: 'case', q: '3 yoshli bola. Hb 86 g/l, MCV 64 fl, MCH 19 pg, ferritin 6 ng/ml. Eng ehtimolli tashxis?', options: ['Temir tanqisligi anemiyasi', 'B12 tanqisligi anemiyasi', 'Talassemiya minor', 'Aplastik anemiya'], correct: 0, a: 'Past MCV + past ferritin — temir tanqisligining klassik belgisi.' },
+    { id: 3, tid: 2, topic: 'Anemiyalar', type: 'tf', q: 'B12 tanqisligi mikrotsitar anemiya chaqiradi.', options: ["To'g'ri", "Noto'g'ri"], correct: 1, a: 'B12 tanqisligi makrotsitar anemiya beradi.' }
+  ] });
+  if (action === 'answers') return Promise.resolve({ ok: true, today: 17, goal: 20, streak: 12 });
+  if (action === 'finish') return Promise.resolve({ ok: true });
+  if (action === 'oral') return Promise.resolve({ ok: true });
+  if (action === 'img') return Promise.resolve({ data: '' });
+}
+loadHome();
+</script>
+</body>
+</html>
