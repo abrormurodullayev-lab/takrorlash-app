@@ -449,7 +449,7 @@ async function startStudy(mode, tid) {
   try {
     const r = await api('cards', { mode, tid: String(tid || 0) });
     if (!r.cards.length) { $('#study').innerHTML = `<div class="empty"><div style="font-size:48px">✦</div><h2 style="color:var(--text);margin:10px 0">Hozircha kartochka yo'q</h2><button class="pill" onclick="quitStudy()">Bosh sahifa</button></div>`; return; }
-    S = { mode, practice: r.practice, cards: r.cards, i: 0, ok: 0, n: 0, answers: [], done: {}, requeued: {} };
+    S = { mode, practice: r.practice, cards: r.cards.map(mix), i: 0, ok: 0, n: 0, answers: [], done: {}, requeued: {} };
     renderCard();
   } catch (e) { $('#study').innerHTML = `<div class="card" style="text-align:center"><h2>Xato</h2><p class="hint">${esc(e.message)}</p><button class="pill" onclick="quitStudy()">Orqaga</button></div>`; }
 }
@@ -485,6 +485,18 @@ function renderCard() {
   if (c.img) setTimeout(() => loadPic(c.id), 0);
 }
 const PICS = {};
+// test va klinik masala variantlarini har safar aralashtiramiz (to'g'ri javob avvalgi o'rnida qolmasin)
+const LASTPOS = {};
+function mix(c) {
+  if ((c.type !== 'test' && c.type !== 'case') || !c.options || c.options.length < 2) return c;
+  const prev = LASTPOS[c.id];
+  let p, t = 0;
+  do { p = c.options.map((_, k) => k); for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } t++; }
+  while (t < 12 && p.indexOf(c.correct) === prev);
+  const out = Object.assign({}, c, { options: p.map(k => c.options[k]), correct: p.indexOf(c.correct) });
+  LASTPOS[c.id] = out.correct;
+  return out;
+}
 async function loadPic(id) {
   try {
     if (!PICS[id]) PICS[id] = (await api('img', { id: String(id) })).data;
@@ -507,7 +519,7 @@ function swipe(el) {
   el.addEventListener('touchend', () => {
     if (x0 === null) return;
     el.style.transition = '';
-    if (Math.abs(dx) > 90) { el.style.transform = `rotateY(180deg) translateX(${-Math.sign(dx) * 500}px) rotate(${-dx / 10}deg)`; setTimeout(() => rate(dx > 0 ? 2 : 0), 180); }
+    if (Math.abs(dx) > 90) { const g = dx > 0 ? 2 : 0; el.style.transform = `rotateY(180deg) translateX(${-Math.sign(dx) * 500}px) rotate(${-dx / 10}deg)`; setTimeout(() => rate(g), 180); }   // baho darhol olinadi (dx pastda nolga tushadi)
     else { el.style.transform = ''; el.querySelectorAll('.stamp').forEach(s => s.style.opacity = 0); }
     x0 = null; dx = 0; setTimeout(() => delete el.dataset.drag, 50);
   });
@@ -535,7 +547,7 @@ function record(c, g) {
     S.answers.push({ id: c.id, grade: g, good: good, practice: S.practice });
     if (S.answers.length >= 10) flush();
   }
-  if (g === 0 && !S.requeued[c.id]) { S.requeued[c.id] = 1; S.cards.push(c); }
+  if (g === 0 && !S.requeued[c.id]) { S.requeued[c.id] = 1; S.cards.push(mix(c)); }
 }
 let sending = Promise.resolve(null);
 function flush() {
