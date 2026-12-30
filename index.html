@@ -154,8 +154,8 @@ body.study nav{display:none}
 .skel{background:linear-gradient(90deg,var(--card),var(--card2),var(--card));background-size:200% 100%;animation:sk 1.2s infinite;border-radius:var(--r);height:120px;margin-bottom:12px}
 @keyframes sk{to{background-position:-200% 0}}
 /* ===== v12: nishon, nayzalar, yutuqlar ===== */
-[data-theme="dark"]{--stl1:#f5f2ea;--stl2:#8e959e;--z5:#17130f;--z4:#2b241b;--z3:#191510;--z2:#30281d;--z1:#4a3b26;--zl:rgba(222,186,112,.7);--bez1:#f3dc9c;--bez2:#8a6420;--bez3:#3a2a12;--shaft:#e9dcc0;--fl1:#d6b36a;--fl2:#8c6a2a}
-[data-theme="light"]{--stl1:#f2efe8;--stl2:#6f7780;--z5:#f6f0e4;--z4:#e2d3b6;--z3:#f3ebdc;--z2:#d8c39c;--z1:#bb9a63;--zl:rgba(120,88,30,.55);--bez1:#f6e2a6;--bez2:#a8842f;--bez3:#5a4015;--shaft:#5b4a33;--fl1:#b08a3a;--fl2:#6d521d}
+[data-theme="dark"]{--z5:#17130f;--z4:#2b241b;--z3:#191510;--z2:#30281d;--z1:#4a3b26;--zl:rgba(222,186,112,.7);--bez1:#f3dc9c;--bez2:#8a6420;--bez3:#3a2a12;--shaft:#e9dcc0;--fl1:#d6b36a;--fl2:#8c6a2a}
+[data-theme="light"]{--z5:#f6f0e4;--z4:#e2d3b6;--z3:#f3ebdc;--z2:#d8c39c;--z1:#bb9a63;--zl:rgba(120,88,30,.55);--bez1:#f6e2a6;--bez2:#a8842f;--bez3:#5a4015;--shaft:#5b4a33;--fl1:#b08a3a;--fl2:#6d521d}
 .zc0{--zc:#f0cd6e}.zc1{--zc:#d9aa52}.zc2{--zc:#bf8a40}.zc3{--zc:#9a7246}.zc4{--zc:#7a6450}.zc5{--zc:#64584c}
 .hdr{display:flex;align-items:center;gap:10px}
 .hdr .sp{flex:1}
@@ -168,6 +168,8 @@ body.study nav{display:none}
 .dstrip .dd i.z{background:var(--zc)}
 .dstrip .dd.on{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
 .dstrip .dd.on b{color:var(--gold)}
+.dstrip .dd.tmr{border:1px dashed rgba(214,179,106,.5)}
+.dstrip .dd i.plus{width:auto;height:auto;background:none;color:var(--gold);font-style:normal;font-size:12px;line-height:6px;font-weight:700}
 .hero{position:relative;display:flex;align-items:center;gap:6px;margin:4px -6px 6px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .tgw{position:relative;width:212px;height:212px;flex:none}
 .tgw svg.tgt{width:100%;height:100%;overflow:visible;display:block}
@@ -277,6 +279,34 @@ body.study nav{display:none}
 .tag.hard{color:#b98be0;background:rgba(185,139,224,.13)}
 .studydone .zonepred{font-size:14px;color:var(--gold);font-weight:600;margin-top:6px}
 .shoot{background:linear-gradient(180deg,#f6dc93,#c9962f);color:#241703;font-size:17px}
+/* v13: terilar, kombo, tortish, kun kartochkasi */
+:root{--c0a:#fff4c8;--c0b:#e8c066;--c0c:#8f6420}
+[data-skin="kumush"]{--z5:#14171b;--z4:#262b31;--z3:#171a1f;--z2:#2c3238;--z1:#454d56;--zl:rgba(214,224,236,.6);--bez1:#ffffff;--bez2:#9aa3ad;--bez3:#3a4048;--c0a:#ffffff;--c0b:#cfd6de;--c0c:#6d7680;--fl1:#cfd6de;--fl2:#7d8794}
+[data-skin="chempion"]{--z5:#070707;--z4:#141210;--z3:#080808;--z2:#17140f;--z1:#221d14;--zl:rgba(255,206,92,.95);--bez1:#fff0b8;--bez2:#c99a2e;--bez3:#4a3507;--c0a:#fffbe6;--c0b:#ffd24a;--c0c:#a86a00;--fl1:#ffd24a;--fl2:#a8731c;--shaft:#f3e6c4}
+[data-skin="chempion"] svg.tgt{filter:drop-shadow(0 0 14px rgba(255,200,80,.28))}
+.skinsel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 18px}
+.skinsel button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.skinsel button.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(214,179,106,.35)}
+.skinsel button.lock .mt{filter:grayscale(1) opacity(.4)}
+.skinsel .mt{width:70px;height:70px}
+.skinsel .mt svg{width:100%;height:100%}
+.skinsel b{font-size:13px}.skinsel span{font-size:11px;color:var(--hint)}
+.combo{position:fixed;z-index:55;pointer-events:none;transform:translate(-50%,-50%);text-align:center;animation:cmb 1.6s cubic-bezier(.2,1.4,.4,1) forwards}
+.combo b{display:block;font-size:54px;font-weight:900;line-height:1;color:#ffe08a;text-shadow:0 0 18px rgba(255,190,60,.8),0 3px 0 #8a5a10}
+.combo span{font-size:15px;font-weight:800;letter-spacing:3px;color:#fff3c8;text-shadow:0 0 10px rgba(255,170,40,.9)}
+@keyframes cmb{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}35%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-95%) scale(1)}}
+.trow.pulling{transform:none!important;border-color:var(--gold)}
+.trow.pulling .shot.ready{animation:none;box-shadow:0 0 0 6px rgba(240,200,100,.35)}
+.trow .rdy small{font-weight:500;color:var(--hint)}
+#dcard{position:fixed;inset:0;z-index:85;background:rgba(4,3,2,.88);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;transition:opacity .3s}
+#dcard.on{opacity:1}
+#dcard .dc-in{width:100%;max-width:420px;transform:scale(.92);transition:transform .4s cubic-bezier(.2,1.3,.4,1)}
+#dcard.on .dc-in{transform:none}
+#dcard .dc-img svg{width:100%;height:auto;display:block;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#dcard .dc-btns{display:flex;gap:10px;margin-top:14px}
+#dcard .dc-btns .pill{flex:1}
+.fullbar{width:100%;text-align:left;cursor:pointer}
+.fullbar .go{margin-left:auto;font-size:13px;color:var(--gold)}
 </style>
 </head>
 <body>
@@ -364,9 +394,10 @@ async function loadHome(keepDay) {
     if (!keepDay) { DAY = null; closeSheet(true); }
     if (DASH.plan && !ls.get('seenInit')) {                 // birinchi ochilish: avval bajarilganlar uchun nayza uchmaydi
       const seen = ls.get('seen', {});
-      (DASH.hist || []).concat([DASH.plan]).forEach(h => h.tasks.forEach(t => { if (t.done) seen[h.d + '|' + t.k] = 1; }));
+      allDays().concat([DASH.plan]).forEach(h => h.tasks.forEach(t => { if (t.done) seen[seenKey(h.d, t)] = 1; }));
       ls.set('seen', seen);
     }
+    applySkin();
     renderHome(); renderTopics(); renderStats(); renderAch();
     if (!BUSY && !READY.length) celebrate();
   }
@@ -438,7 +469,12 @@ const ZNAME = ['Markaz', '1-halqa', '2-halqa', '3-halqa', '4-halqa', 'Chekka'];
 const WD = ['Ya', 'Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh'];
 let DAY = null, BUSY = false, SOUND = ls.get('snd', true);
 const todayKey = () => DASH && DASH.plan ? DASH.plan.d : '';
-const histDay = k => (DASH.hist || []).find(h => h.d === k) || (k === todayKey() ? DASH.plan : null);
+const histDay = k => (DASH.ahead && k === DASH.ahead.d ? DASH.ahead : null) || (DASH.hist || []).find(h => h.d === k) || (k === todayKey() ? DASH.plan : null);
+const tomorrowKey = () => { const d = new Date(todayKey() + 'T12:00:00'); d.setDate(d.getDate() + 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const isActive = k => k === todayKey() || !!(DASH.ahead && k === DASH.ahead.d);
+const allDays = () => (DASH.hist || []).concat(DASH.ahead ? [DASH.ahead] : []);
+const seenKey = (d, t) => d + '|' + t.k + '|' + (t.att || '0');
+const curDay = () => histDay(DAY) || DASH.plan;
 const splitTitle = t => { const m = String(t || '').match(/^(\S+)\s+(.*)$/); return m ? [m[1], m[2]] : ['📚', String(t || '')]; };
 const fmtD = k => { const d = new Date(k + 'T12:00:00'); return d.getDate() + '-' + MONTHS[d.getMonth()].toLowerCase(); };
 function hsh(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; }
@@ -451,32 +487,30 @@ function hitPoint(day, t, i, n) {
   const a = hsh(day + 'base') * 6.283 + i * 6.283 / Math.max(n, 5) + (hsh(day + t.k) - 0.5) * 0.5;
   return [100 + rr * Math.cos(a), 100 + rr * Math.sin(a)];
 }
-// NAYZA: uchi (0,0) da, sopi +x tomonga cho'zilgan. Po'lat barg shaklidagi tig', oltin halqa, yog'och sop
-function arrowG(x, y, rot, scale, id) {
+function arrowG(x, y, rot, scale, id) {           // uchi (0,0) da, dumi +x tomonda
   return `<g ${id ? `id="${id}"` : ''} class="spr" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}" data-r="${rot.toFixed(4)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(rot * 180 / Math.PI).toFixed(1)}) scale(${scale || 1})">
-    <line x1="14" y1="0" x2="82" y2="0" stroke="rgba(0,0,0,.33)" stroke-width="3.4" transform="translate(1.6 2)"/>
-    <line x1="18" y1="0" x2="81" y2="0" stroke="var(--shaft)" stroke-width="2.7" stroke-linecap="round"/>
-    <line x1="25" y1="-.75" x2="78" y2="-.75" stroke="rgba(255,255,255,.28)" stroke-width=".7"/>
-    <rect x="78.5" y="-1.9" width="4.2" height="3.8" rx="1.3" fill="var(--bez2)"/>
-    <rect x="17.6" y="-2" width="6.6" height="4" rx=".8" fill="var(--bez2)"/>
-    <path d="M19.4 -2 V2 M21 -2 V2 M22.6 -2 V2" stroke="rgba(0,0,0,.35)" stroke-width=".45"/>
-    <path d="M0 0 C3.5 -2.3 8.6 -3.8 15 -1.8 L18 -1.5 L18 1.5 L15 1.8 C8.6 3.8 3.5 2.3 0 0Z" fill="var(--stl2)"/>
-    <path d="M0 0 C3.5 -2.3 8.6 -3.8 15 -1.8 L18 -1.5 L18 0Z" fill="var(--stl1)"/>
-    <line x1="1.5" y1="0" x2="17.5" y2="0" stroke="rgba(0,0,0,.28)" stroke-width=".5"/></g>`;
+    <line x1="1" y1="0" x2="54" y2="0" stroke="rgba(0,0,0,.35)" stroke-width="3.2" transform="translate(1.5 1.8)"/>
+    <line x1="1" y1="0" x2="54" y2="0" stroke="var(--shaft)" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="8" y1="-.6" x2="50" y2="-.6" stroke="rgba(255,255,255,.35)" stroke-width=".7"/>
+    <path d="M44 0 L58 -6.5 L62 -6.5 L52 0Z" fill="var(--fl1)"/><path d="M44 0 L58 6.5 L62 6.5 L52 0Z" fill="var(--fl2)"/>
+    <path d="M47 0 L60 -2 L60 2Z" fill="var(--fl1)" opacity=".8"/>
+    <rect x="52" y="-1.6" width="4" height="3.2" rx="1" fill="var(--bez2)"/></g>`;
 }
-// tekkandan keyin nayza sopi tebranadi
+// tekkandan keyin o'qning dum tomoni ozgina qimirlab, to'xtaydi (uchi nishonda qadalgan)
 function wobble(g) {
   if (!g) return;
   const x = +g.dataset.x, y = +g.dataset.y, r = +g.dataset.r * 180 / Math.PI, t0 = performance.now();
   const step = now => {
-    const u = (now - t0) / 900; if (u >= 1) { g.setAttribute('transform', `translate(${x} ${y}) rotate(${r.toFixed(1)})`); return; }
-    const a = 7 * Math.exp(-4.2 * u) * Math.sin(u * 2 * Math.PI * 5.5);
+    const u = (now - t0) / 750;
+    if (u >= 1) { g.setAttribute('transform', `translate(${x} ${y}) rotate(${r.toFixed(1)})`); return; }
+    const a = 4 * Math.exp(-4.5 * u) * Math.sin(u * 2 * Math.PI * 7);
     g.setAttribute('transform', `translate(${x} ${y}) rotate(${(r + a).toFixed(2)})`);
     requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
 }
-function targetSVG(day, tasks, skip) {
+function targetSVG(day, tasks, skip, pre) {
+  pre = pre || '';
   const done = (tasks || []).filter(t => t.done);
   let rings = '';
   for (let z = 5; z >= 1; z--) rings += `<circle cx="100" cy="100" r="${ZR[z]}" style="fill:var(--z${z})"/><circle cx="100" cy="100" r="${ZR[z]}" fill="none" style="stroke:var(--zl)" stroke-width=".7"/>`;
@@ -489,16 +523,16 @@ function targetSVG(day, tasks, skip) {
     return `<g class="arw" data-k="${t.k}"><ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="2.4" ry="1.7" fill="rgba(0,0,0,.6)"/>${arrowG(x, y, rot)}</g>`;
   }).join('');
   return `<svg class="tgt" viewBox="-10 -10 220 220"><defs>
-      <radialGradient id="gz0" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fff4c8"/><stop offset=".45" stop-color="#e8c066"/><stop offset="1" stop-color="#8f6420"/></radialGradient>
-      <linearGradient id="gbz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--bez1)"/><stop offset=".5" style="stop-color:var(--bez2)"/><stop offset="1" style="stop-color:var(--bez3)"/></linearGradient>
-      <radialGradient id="gsh" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>
-      <filter id="tsh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-opacity=".35"/></filter></defs>
-    <g filter="url(#tsh)"><circle cx="100" cy="100" r="99" fill="url(#gbz)"/></g>
+      <radialGradient id="${pre}gz0" cx=".42" cy=".38" r=".7"><stop offset="0" style="stop-color:var(--c0a)"/><stop offset=".45" style="stop-color:var(--c0b)"/><stop offset="1" style="stop-color:var(--c0c)"/></radialGradient>
+      <linearGradient id="${pre}gbz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--bez1)"/><stop offset=".5" style="stop-color:var(--bez2)"/><stop offset="1" style="stop-color:var(--bez3)"/></linearGradient>
+      <radialGradient id="${pre}gsh" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>
+      <filter id="${pre}tsh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-opacity=".35"/></filter></defs>
+    <g filter="url(#${pre}tsh)"><circle cx="100" cy="100" r="99" fill="url(#${pre}gbz)"/></g>
     <circle cx="100" cy="100" r="93" style="fill:var(--z5)"/>
     ${ticks}${rings}
-    <circle cx="100" cy="100" r="${ZR[0]}" fill="url(#gz0)"/><circle cx="100" cy="100" r="5.5" fill="none" stroke="rgba(90,60,10,.55)" stroke-width=".8"/>
+    <circle cx="100" cy="100" r="${ZR[0]}" fill="url(#${pre}gz0)"/><circle cx="100" cy="100" r="5.5" fill="none" stroke="rgba(90,60,10,.55)" stroke-width=".8"/>
     <circle cx="100" cy="100" r="1.4" fill="rgba(90,60,10,.7)"/>
-    <circle cx="100" cy="100" r="93" fill="url(#gsh)"/>
+    <circle cx="100" cy="100" r="93" fill="url(#${pre}gsh)"/>
     <g id="arws">${arrows}</g></svg>`;
 }
 
@@ -513,66 +547,52 @@ function unlockAudio() { const a = audio(); if (!a) return; const b = a.createBu
 document.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
 document.addEventListener('mousedown', unlockAudio, { once: true });
 function noiseBuf(a, dur) { const n = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2); return b; }
-// NAYZA ZARBI: og'ir "tuk" + nishon taxtasining gumburlashi + sopning tebranib g'uvillashi.
-// Markazga tekkanda zarb eng tiniq, po'lat tig' jaranglaydi va oltin "dzing" qo'shiladi; chetga tekkan sari bo'g'iq va qisqa
+// zone 0 — tiniq jaranglagan zarb + oltin "dzing"; chetga tekkan sari bo'g'iq va past
 function playHit(zone) {
   if (!SOUND) return;
   const a = audio(); if (!a) return;
   const t = a.currentTime + 0.01, out = a.createDynamicsCompressor(); out.connect(a.destination);
-  const master = a.createGain(); master.gain.value = 1; master.connect(out);
-  const k = 1 - zone * 0.13;                                         // zarb kuchi
-  // 1) tig' kirishi — qisqa qarsillash
-  const cr = a.createBufferSource(); cr.buffer = noiseBuf(a, 0.025);
-  const hp = a.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1800;
-  const cg = a.createGain(); cg.gain.setValueAtTime(0.75 * k, t); cg.gain.exponentialRampToValueAtTime(0.001, t + 0.025);
-  cr.connect(hp); hp.connect(cg); cg.connect(master); cr.start(t);
-  // 2) og'ir "tuk" — taxta gumburlashi
+  const master = a.createGain(); master.gain.value = 0.9; master.connect(out);
+  const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = [16000, 9000, 6000, 4000, 2600, 1700][zone]; lp.connect(master);
+  // zarb (shovqin)
+  const ns = a.createBufferSource(); ns.buffer = noiseBuf(a, 0.05);
+  const bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = [4200, 3600, 3000, 2400, 1800, 1300][zone]; bp.Q.value = 0.9;
+  const ng = a.createGain(); ng.gain.setValueAtTime(0.9, t); ng.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+  ns.connect(bp); bp.connect(ng); ng.connect(lp); ns.start(t);
+  // past "tuk" — nayza kirishi
   const th = a.createOscillator(), tg2 = a.createGain(); th.type = 'sine';
-  th.frequency.setValueAtTime(150, t); th.frequency.exponentialRampToValueAtTime(48, t + 0.2);
-  tg2.gain.setValueAtTime(0.95 * k, t); tg2.gain.exponentialRampToValueAtTime(0.001, t + 0.24); th.connect(tg2); tg2.connect(master); th.start(t); th.stop(t + 0.26);
-  const bd = a.createBufferSource(); bd.buffer = noiseBuf(a, 0.12);
-  const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = [1100, 950, 850, 750, 650, 550][zone];
-  const bg = a.createGain(); bg.gain.setValueAtTime(0.85 * k, t); bg.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
-  bd.connect(lp); lp.connect(bg); bg.connect(master); bd.start(t);
-  // 3) sopning tebranishi — "g'uvv-v-v" (amplituda to'lqinlanadi)
-  const dur = [1.0, 0.85, 0.7, 0.55, 0.42, 0.32][zone], f = [112, 106, 100, 94, 88, 82][zone];
-  const tw = a.createOscillator(); tw.type = 'triangle'; tw.frequency.setValueAtTime(f * 1.04, t + 0.02); tw.frequency.exponentialRampToValueAtTime(f, t + dur);
-  const tf = a.createBiquadFilter(); tf.type = 'lowpass'; tf.frequency.value = 900;
-  const env = a.createGain(); env.gain.setValueAtTime(0, t); env.gain.linearRampToValueAtTime(0.38 * k, t + 0.03); env.gain.exponentialRampToValueAtTime(0.001, t + dur);
-  const am = a.createGain(); am.gain.value = 0.55;
-  const lfo = a.createOscillator(), depth = a.createGain(); lfo.frequency.setValueAtTime(17, t); lfo.frequency.linearRampToValueAtTime(11, t + dur); depth.gain.value = 0.45;
-  lfo.connect(depth); depth.connect(am.gain);
-  tw.connect(tf); tf.connect(am); am.connect(env); env.connect(master);
-  tw.start(t + 0.02); tw.stop(t + dur + 0.05); lfo.start(t); lfo.stop(t + dur + 0.05);
-  // 4) markaz: po'lat tig' jarangi + oltin "dzing"
-  if (zone <= 1) {
-    [[1980, 0.07, 0.7], [2970, 0.04, 0.5]].forEach(([fq, v, d]) => {
-      const o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.value = fq;
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * (zone ? 0.5 : 1), t + 0.004); g.gain.exponentialRampToValueAtTime(0.0005, t + d);
-      o.connect(g); g.connect(master); o.start(t); o.stop(t + d + 0.05);
-    });
-  }
-  if (zone === 0) {
-    [[2637, 0], [2651, 0], [3951, 0.11]].forEach(([fq, dl], j) => {
-      const o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.value = fq;
-      g.gain.setValueAtTime(0, t + 0.12 + dl); g.gain.linearRampToValueAtTime(j === 2 ? 0.04 : 0.07, t + 0.13 + dl); g.gain.exponentialRampToValueAtTime(0.0006, t + 1.4 + dl);
-      o.connect(g); g.connect(master); o.start(t + 0.12 + dl); o.stop(t + 1.5 + dl);
+  th.frequency.setValueAtTime(180, t); th.frequency.exponentialRampToValueAtTime(70, t + 0.09);
+  tg2.gain.setValueAtTime(0.55, t); tg2.gain.exponentialRampToValueAtTime(0.001, t + 0.12); th.connect(tg2); tg2.connect(lp); th.start(t); th.stop(t + 0.14);
+  // metall plastinka partiallari (garmonik emas)
+  const f0 = [740, 659, 587, 523, 440, 370][zone], dur = [2.2, 1.5, 1.05, 0.7, 0.45, 0.3][zone];
+  [[1, 0.42], [2.76, 0.24], [5.40, 0.13], [8.93, 0.07]].forEach(([m, g], k) => {
+    const o = a.createOscillator(), gg = a.createGain(); o.type = 'sine'; o.frequency.value = f0 * m * (1 + (Math.random() - 0.5) * 0.004);
+    const d = dur / (1 + k * 0.6);
+    gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(g, t + 0.004); gg.gain.exponentialRampToValueAtTime(0.0008, t + d);
+    o.connect(gg); gg.connect(lp); o.start(t); o.stop(t + d + 0.05);
+  });
+  // o'q dumining titrashi — "brrr"
+  const fl = a.createOscillator(), fg = a.createGain(), fa = a.createGain(), lfo = a.createOscillator(), dp = a.createGain();
+  fl.type = 'triangle'; fl.frequency.value = 210 - zone * 12;
+  lfo.frequency.value = 24; dp.gain.value = 0.5; fa.gain.value = 0.5; lfo.connect(dp); dp.connect(fa.gain);
+  fg.gain.setValueAtTime(0, t + 0.03); fg.gain.linearRampToValueAtTime(0.11 * (1 - zone * 0.12), t + 0.05); fg.gain.exponentialRampToValueAtTime(0.0008, t + 0.55);
+  fl.connect(fa); fa.connect(fg); fg.connect(lp); fl.start(t + 0.03); fl.stop(t + 0.6); lfo.start(t + 0.03); lfo.stop(t + 0.6);
+  if (zone === 0) {                                          // oltin "dzing"
+    [[2637, 0], [2651, 0.0], [3951, 0.11]].forEach(([f, dl], k) => {
+      const o = a.createOscillator(), gg = a.createGain(); o.type = 'sine'; o.frequency.value = f;
+      gg.gain.setValueAtTime(0, t + 0.09 + dl); gg.gain.linearRampToValueAtTime(k === 2 ? 0.05 : 0.09, t + 0.1 + dl); gg.gain.exponentialRampToValueAtTime(0.0006, t + 1.5 + dl);
+      o.connect(gg); gg.connect(master); o.start(t + 0.09 + dl); o.stop(t + 1.6 + dl);
     });
   }
 }
-// NAYZA OTISH: og'ir, past shuvillash — havoni yorib o'tadi
 function playWhoosh(dur) {
   if (!SOUND) return;
   const a = audio(); if (!a) return;
   const t = a.currentTime, s = a.createBufferSource(); s.buffer = noiseBuf(a, dur);
-  const f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 0.9;
-  f.frequency.setValueAtTime(260, t); f.frequency.exponentialRampToValueAtTime(1150, t + dur * 0.75); f.frequency.exponentialRampToValueAtTime(700, t + dur);
-  const g = a.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.6, t + dur * 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  const f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.4;
+  f.frequency.setValueAtTime(500, t); f.frequency.exponentialRampToValueAtTime(2400, t + dur * 0.8);
+  const g = a.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + dur * 0.5); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   s.connect(f); f.connect(g); g.connect(a.destination); s.start(t);
-  const o = a.createOscillator(), og = a.createGain(); o.type = 'sine';           // past g'uvillash
-  o.frequency.setValueAtTime(70, t); o.frequency.exponentialRampToValueAtTime(130, t + dur * 0.7);
-  og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.12, t + dur * 0.6); og.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  o.connect(og); og.connect(a.destination); o.start(t); o.stop(t + dur + 0.05);
 }
 function playFanfare() {                                     // yutuq kuyi
   if (!SOUND) return;
@@ -633,30 +653,32 @@ function sparks(x, y, zone, opts) {
 
 // ---------- NAYZA UCHISHI ----------
 function svgToScreen(svg, x, y) { const r = svg.getBoundingClientRect(), s = r.width / 220; return [r.left + (x + 10) * s, r.top + (y + 10) * s, s]; }
-async function flyArrow(k) {
-  const d = DASH.plan, done = d.tasks.filter(t => t.done), i = done.findIndex(t => t.k === k);
+async function flyArrow(k, o) {
+  o = o || {};
+  const d = curDay(), done = d.tasks.filter(t => t.done), i = done.findIndex(t => t.k === k);
   if (i < 0) return;
   const t = done[i], svg = document.querySelector('#home svg.tgt'), btn = document.querySelector(`.trow[data-k="${k}"] .shot`);
   if (!svg) return;
   const [hx, hy] = hitPoint(d.d, t, i, done.length);
   const [ex, ey, sc] = svgToScreen(svg, hx, hy);
   const br = btn ? btn.getBoundingClientRect() : { left: innerWidth - 40, top: innerHeight - 120, width: 0, height: 0 };
-  const sx = br.left + br.width / 2, sy = br.top + br.height / 2;
-  const cx = (sx + ex) / 2 + 40, cy = Math.min(sy, ey) - 110;          // egri traektoriya
+  const sx = o.sx || br.left + br.width / 2, sy = o.sy || br.top + br.height / 2;
+  const L = Math.hypot(ex - sx, ey - sy), lift = Math.min(40, L * 0.09);    // haqiqiy o'qdek yengil yoy
+  const cx = (sx + ex) / 2, cy = (sy + ey) / 2 - lift;
   let ov = document.getElementById('fly');
   if (!ov) { ov = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); ov.id = 'fly'; document.body.appendChild(ov); }
   ov.setAttribute('viewBox', `0 0 ${innerWidth} ${innerHeight}`); ov.setAttribute('width', innerWidth); ov.setAttribute('height', innerHeight);
   ov.innerHTML = `<path id="trail" fill="none" stroke="rgba(240,205,110,.55)" stroke-width="2" stroke-linecap="round"/>${arrowG(sx, sy, 0, sc * 1.25, 'fa')}`;
   const fa = ov.querySelector('#fa'), trail = ov.querySelector('#trail');
   if (btn) btn.style.visibility = 'hidden';
-  const D = 600, t0 = performance.now(), pts = [];
-  hap('i', 'medium'); playWhoosh(0.6);
+  const D = o.power ? Math.round(430 - o.power * 170) : 420, t0 = performance.now(), pts = [];
+  hap('i', 'medium'); playWhoosh(0.5);
   await new Promise(res => {
     const step = now => {
-      let u = Math.min(1, (now - t0) / D); const e = u < 1 ? 1 - Math.pow(1 - u, 2.2) : 1;
+      let u = Math.min(1, (now - t0) / D); const e = u < 1 ? u * (0.75 + 0.25 * u) : 1;
       const x = (1 - e) * (1 - e) * sx + 2 * (1 - e) * e * cx + e * e * ex, y = (1 - e) * (1 - e) * sy + 2 * (1 - e) * e * cy + e * e * ey;
       const vx = 2 * (1 - e) * (cx - sx) + 2 * e * (ex - cx), vy = 2 * (1 - e) * (cy - sy) + 2 * e * (ey - cy);
-      const s = sc * (1.25 - 0.25 * e);
+      const s = sc * (1.12 - 0.12 * e);
       fa.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(Math.atan2(vy, vx) * 180 / Math.PI - 180).toFixed(1)}) scale(${s.toFixed(3)})`);
       pts.push([x, y]); if (pts.length > 14) pts.shift();
       trail.setAttribute('d', 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L'));
@@ -667,16 +689,18 @@ async function flyArrow(k) {
   ov.innerHTML = '';
   // nishonga qadaldi
   const g = document.querySelector('#home #arws');
-  if (g && !g.querySelector(`.arw[data-k="${k}"]`)) {
+  if (g) g.querySelectorAll(`.arw[data-k="${k}"]`).forEach(x => x.remove());
+  if (g) {
     const rot = ARROW_DIR + (hsh(d.d + k + 'a') - 0.5) * 0.22;
-    g.insertAdjacentHTML('beforeend', `<g class="arw" data-k="${k}"><ellipse cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" rx="2.6" ry="1.9" fill="rgba(0,0,0,.6)"/>${arrowG(hx, hy, rot)}</g>`);
+    g.insertAdjacentHTML('beforeend', `<g class="arw" data-k="${k}"><ellipse cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" rx="2.4" ry="1.7" fill="rgba(0,0,0,.6)"/>${arrowG(hx, hy, rot)}</g>`);
     wobble(g.querySelector(`.arw[data-k="${k}"] .spr`));
   }
   impact(t, ex, ey);
+  if (o.combo >= 2) comboFx(o.combo, ex, ey);
   if (btn) { btn.className = 'shot hit zc' + t.zone; btn.innerHTML = t.acc + '%'; btn.style.visibility = ''; btn.animate && btn.animate([{ transform: 'scale(.4)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 380, easing: 'ease-out' }); }
   const sub = document.querySelector(`.trow[data-k="${k}"] .tm > span`);
   if (sub) sub.textContent = sub.textContent.replace(' · bajarildi', ' · ' + ZNAME[t.zone].toLowerCase());
-  const seen = ls.get('seen', {}); seen[d.d + '|' + k] = 1; ls.set('seen', seen);
+  const seen = ls.get('seen', {}); seen[seenKey(d.d, t)] = 1; ls.set('seen', seen);
   updateSide();
   await sleep(650);
 }
@@ -713,39 +737,43 @@ function renderHome() {
   const d0 = DASH;
   if (!d0.plan) return renderHomeOld();
   if (!DAY || !histDay(DAY)) DAY = todayKey();
-  const d = histDay(DAY), isT = DAY === todayKey();
+  const d = histDay(DAY), isT = isActive(DAY), isToday = DAY === todayKey(), isAhead = isT && !isToday;
   const ach = d0.ach || [], seriya = ach.find(a => a.c === 'seriya');
-  const hist = d0.hist || [];
+  const hist = allDays();
   const idx = Math.max(0, hist.findIndex(h => h.d === DAY));
-  const st0 = Math.max(0, Math.min(idx - 3, hist.length - 7));
-  const strip = hist.slice(st0, st0 + 7).map(h => {
+  const room = d0.ahead ? 7 : 6;                                   // oxirida "Ertaga" katagi uchun joy
+  const st0 = Math.max(0, Math.min(idx - 3, hist.length - room));
+  let strip = hist.slice(st0, st0 + room).map(h => {
     const dt = new Date(h.d + 'T12:00:00'), z = h.acc !== null && h.arrows ? 'z zc' + avgZone(h) : '';
-    return `<button class="dd ${h.d === DAY ? 'on' : ''}" onclick="pickDay('${h.d}')"><span>${h.d === todayKey() ? 'Bugun' : WD[dt.getDay()]}</span><b>${dt.getDate()}</b><i class="${z}"></i></button>`;
+    const lb = h.d === todayKey() ? 'Bugun' : d0.ahead && h.d === d0.ahead.d ? 'Ertaga' : WD[dt.getDay()];
+    return `<button class="dd ${h.d === DAY ? 'on' : ''} ${d0.ahead && h.d === d0.ahead.d ? 'tmr' : ''}" onclick="pickDay('${h.d}')"><span>${lb}</span><b>${dt.getDate()}</b><i class="${z}"></i></button>`;
   }).join('');
+  if (!d0.ahead && st0 + room >= hist.length) { const dt = new Date(tomorrowKey() + 'T12:00:00'); strip += `<button class="dd tmr" onclick="openAhead()"><span>Ertaga</span><b>${dt.getDate()}</b><i class="plus">+</i></button>`; }
   const st = dayStats(d), seen = ls.get('seen', {});
-  const skipNew = isT ? d.tasks.filter(t => t.done && !seen[d.d + '|' + t.k]).map(t => t.k) : [];
+  const skipNew = isT ? d.tasks.filter(t => t.done && !seen[seenKey(d.d, t)]).map(t => t.k) : [];
   let tasksHtml = d.tasks.map(t => {
     const [ic, nm] = splitTitle(t.title);
     const pending = skipNew.indexOf(t.k) >= 0;
     const sub = t.k === 'oral' ? (t.topic ? esc(t.topic) : 'ovozli javob') + ' · ~5 daq' : t.legacy ? t.n + ' ta savol' : t.n + ' ta · ~' + (t.est || 1) + ' daq' + (t.practice ? ' · mashq' : '');
     const right = t.done && !pending ? `<span class="shot hit zc${t.zone}">${t.acc}%</span>`
-      : t.done && pending ? `<span class="shot ready"><svg viewBox="0 0 24 24" class="nock"><path d="M20.5 20.5 L9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M3 3 C5.6 3.6 8.6 5.4 10.2 7.6 L7.6 10.2 C5.4 8.6 3.6 5.6 3 3Z" fill="currentColor"/><path d="M9.6 9.6 L11.6 11.6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" opacity=".55"/></svg></span>`
+      : t.done && pending ? `<span class="shot ready"><svg viewBox="0 0 24 24" class="nock"><path d="M18 18 L8.5 8.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M3.5 3.5 L13 5.6 L5.6 13Z" fill="currentColor"/><path d="M15.2 15.2 L21 14.6 L20.4 17.6 L17.6 17.6Z M15.2 15.2 L14.6 21 L17.6 20.4 L17.6 17.6Z" fill="currentColor" opacity=".5"/></svg></span>`
       : isT ? `<span class="shot go"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>` : `<span class="shot miss">—</span>`;
     const prog = !t.done && t.n > 1 && t.ans ? `<div class="pb"><i style="width:${Math.round(t.ans / t.n * 100)}%"></i></div>` : '';
     const reason = t.done && !pending ? ' · ' + ZNAME[t.zone].toLowerCase() : t.ans && !t.done ? ' · ' + t.ans + '/' + t.n : '';
-    const subTxt = pending ? '<span class="rdy">🔱 Otishga tayyor — bosing</span>' : `<span>${sub}${reason}</span>`;
+    const subTxt = pending ? '<span class="rdy">🏹 Tayyor — <small>torting yoki bosing</small></span>' : `<span>${sub}${reason}</span>`;
     return `<button class="trow ${!isT && !t.done ? 'dim' : ''} ${pending ? 'ready' : ''}" data-k="${t.k}" ${isT ? `onclick="${pending ? 'fireArrow' : 'startTask'}('${t.k}')"` : ''}>
       <span class="ti">${ic}</span><span class="tm"><b>${esc(nm)}</b>${subTxt}${prog}</span>${right}</button>`;
   }).join('');
-  if (!d.tasks.length) tasksHtml = `<div class="card" style="text-align:center"><div style="font-size:34px">✦</div><h2 style="margin:6px 0">${isT ? 'Bugun reja yo\'q' : 'Bu kuni mashg\'ulot bo\'lmagan'}</h2><p class="hint">${isT ? 'Yangi mavzu qo\'shing yoki botda mashq qiling.' : 'Boshqa kunni tanlang.'}</p></div>`;
+  if (!d.tasks.length) tasksHtml = `<div class="card" style="text-align:center"><div style="font-size:34px">✦</div><h2 style="margin:6px 0">${isToday ? 'Bugun reja yo\'q' : isAhead ? 'Ertaga uchun vazifa yo\'q' : 'Bu kuni mashg\'ulot bo\'lmagan'}</h2><p class="hint">${isT ? 'Yangi mavzu qo\'shing yoki botda mashq qiling.' : 'Boshqa kunni tanlang.'}</p></div>`;
   const nx = d0.next;
-  const nextHtml = isT && nx ? `<button class="nextach" onclick="show('ach')">${medalSVG(nx, nx.tier)}<span class="tx"><b>${esc(nx.n)} · ${nx.tierName}</b><span>${nx.cur}/${nx.need} ${esc(nx.u)}${nx.hint ? ' — ' + esc(nx.hint) : ''}</span><div class="pb"><i style="width:${Math.min(100, Math.round(nx.cur / nx.need * 100))}%"></i></div></span></button>` : '';
+  const nextHtml = isToday && nx ? `<button class="nextach" onclick="show('ach')">${medalSVG(nx, nx.tier)}<span class="tx"><b>${esc(nx.n)} · ${nx.tierName}</b><span>${nx.cur}/${nx.need} ${esc(nx.u)}${nx.hint ? ' — ' + esc(nx.hint) : ''}</span><div class="pb"><i style="width:${Math.min(100, Math.round(nx.cur / nx.need * 100))}%"></i></div></span></button>` : '';
   const tom = d0.tomorrow;
-  const tomHtml = isT && tom && tom.tasks.length ? `<div class="card"><div class="row between"><h2>📅 Ertangi reja</h2><span class="hint">~${tom.est} daq</span></div>
+  const tomHtml = isToday && tom && tom.tasks.length ? `<div class="card"><div class="row between"><h2>📅 Ertangi reja</h2><span class="hint">~${tom.est} daq</span></div>
     <div class="tomo">${tom.tasks.map(t => `<span>${esc(t.title)}${t.k === 'oral' ? '' : ' · ' + t.n}</span>`).join('')}</div>
+    <button class="pill ghost" style="margin-top:12px" onclick="${d0.ahead ? `pickDay('${d0.ahead.d}')` : 'openAhead()'}">${d0.ahead ? '→ Ertangi vazifalarga o\'tish' : '▶ Ertangi vazifalarni hozir bajarish'}</button>
     ${tom.spill ? `<div class="hint" style="margin-top:8px">Yana ${tom.spill} ta kartochka vaqtga sig'madi — keyingi kunlarga taqsimlanadi.</div>` : ''}</div>` : '';
-  const fullHtml = d.full && d.tasks.length && !skipNew.length ? `<div class="fullbar">🏆 <span>${isT ? 'Bugungi reja to\'liq bajarildi!' : 'Bu kungi reja to\'liq bajarilgan'}</span></div>` : '';
-  const pastInfo = !isT && d.cnt ? `<div class="card"><div class="row between"><h2>${fmtD(d.d)}</h2><span class="hint">${d.cnt} ta savol</span></div><div class="hint" style="margin-top:6px">Aniqlik ${d.acc}% · ${st.arrows} ta nayza${d.center ? ' · ' + d.center + ' tasi markazda' : ''}</div></div>` : '';
+  const fullHtml = d.full && d.tasks.length && !skipNew.length ? `<button class="fullbar" onclick="showDayCard('${d.d}')">🏆 <span>${isToday ? 'Bugungi reja to\'liq bajarildi!' : isAhead ? 'Ertangi reja ham tayyor!' : 'Bu kungi reja to\'liq bajarilgan'}</span><span class="go">Kartochka ›</span></button>` : '';
+  const pastInfo = !isT && d.cnt ? `<div class="card" onclick="showDayCard('${d.d}')"><div class="row between"><h2>${fmtD(d.d)}</h2><span class="hint">${d.cnt} ta savol · 🖼 kartochka</span></div><div class="hint" style="margin-top:6px">Aniqlik ${d.acc}% · ${st.arrows} ta o'q${d.center ? ' · ' + d.center + ' tasi markazda' : ''}</div></div>` : '';
   $('#home').innerHTML = `
     <div class="hdr">
       <div class="avatar">${esc((d0.name || 'A')[0].toUpperCase())}</div>
@@ -758,45 +786,55 @@ function renderHome() {
       <div class="tgw">${targetSVG(d.d, d.tasks.filter(t => skipNew.indexOf(t.k) < 0))}</div>
       <div class="side" id="side"></div>
     </div>
-    <div class="dlabel">${isT ? '‹ suring — boshqa kun ›' : fmtD(d.d) + (d.d > todayKey() ? '' : '')}</div>
+    <div class="dlabel">${isToday ? '‹ suring — boshqa kun ›' : isAhead ? '📅 Ertangi reja — bugun oldindan bajaryapsiz' : fmtD(d.d)}</div>
     ${fullHtml}${nextHtml}
-    ${skipNew.length ? `<div class="readybar">🔱 <b>${skipNew.length} ta nayza</b> otishga tayyor — oltin tugmani bosing</div>` : ''}
+    ${skipNew.length ? `<div class="readybar">🏹 <b>${skipNew.length} ta o'q</b> otishga tayyor — tortib yoki bosib oting</div>` : ''}
     <div class="tlist">${tasksHtml}</div>
     ${pastInfo}${tomHtml}`;
   updateSide(skipNew);
   bindSwipe($('#hero'));
   READY = skipNew.slice();
+  document.querySelectorAll('#home .trow.ready').forEach(bindPull);
 }
 function avgZone(h) { const a = h.tasks.filter(t => t.done); return a.length ? Math.round(a.reduce((s, t) => s + t.zone, 0) / a.length) : 5; }
 function updateSide(skip) {
   const el = $('#side'); if (!el || !DASH.plan) return;
   const d = histDay(DAY) || DASH.plan, seen = ls.get('seen', {});
-  const tasks = d.tasks.map(t => t.done && d.d === todayKey() && !seen[d.d + '|' + t.k] && skip !== undefined && skip.indexOf(t.k) >= 0 ? Object.assign({}, t, { done: false }) : t);
+  const tasks = d.tasks.map(t => t.done && isActive(d.d) && !seen[seenKey(d.d, t)] && skip !== undefined && skip.indexOf(t.k) >= 0 ? Object.assign({}, t, { done: false }) : t);
   const done = tasks.filter(t => t.done), est = d.tasks.filter(t => !t.done).reduce((a, t) => a + (t.k === 'oral' ? 5 : t.est || 1), 0);
   const acc = done.length ? Math.round(done.reduce((a, t) => a + t.acc, 0) / done.length) : null;
   el.innerHTML = `<div class="sv"><b>${acc === null ? '—' : acc + '%'}</b><span>Aniqlik</span></div>
-    <div class="sv"><b>${done.length}<span style="font-size:15px;color:var(--hint)"> / ${tasks.length}</span></b><span>Nayzalar</span></div>
-    <div class="sv"><b>${d.d === todayKey() ? (est ? '~' + est : '✓') : (d.center || 0)}</b><span>${d.d === todayKey() ? (est ? 'daqiqa qoldi' : 'tugadi') : 'markazda'}</span></div>`;
+    <div class="sv"><b>${done.length}<span style="font-size:15px;color:var(--hint)"> / ${tasks.length}</span></b><span>O'qlar</span></div>
+    <div class="sv"><b>${isActive(d.d) ? (est ? '~' + est : '✓') : (d.center || 0)}</b><span>${isActive(d.d) ? (est ? 'daqiqa qoldi' : 'tugadi') : 'markazda'}</span></div>`;
 }
 // Bajarilgan vazifaning o'qi "tayyor" bo'lib turadi — foydalanuvchi bosganda otiladi
 let READY = [];
-async function fireArrow(k) {
+async function fireArrow(k, o) {
+  o = o || {};
   if (BUSY || READY.indexOf(k) < 0) return;
   BUSY = true; unlockAudio();
   const row = document.querySelector(`.trow[data-k="${k}"]`);
   if (row) { row.classList.remove('ready'); row.onclick = null; row.removeAttribute('onclick'); }
-  try { await flyArrow(k); } finally { BUSY = false; }
+  const dd = curDay(), tt = dd.tasks.find(x => x.k === k);
+  o.combo = tt && tt.done ? comboNext(tt.zone) : 0;
+  try { await flyArrow(k, o); } finally { BUSY = false; }
   READY = READY.filter(x => x !== k);
   if (row) {
     row.setAttribute('onclick', `startTask('${k}')`);
-    const t = DASH.plan.tasks.find(x => x.k === k), rd = row.querySelector('.rdy');
+    const t = dd.tasks.find(x => x.k === k), rd = row.querySelector('.rdy');
     if (rd && t) { const sp = document.createElement('span'); sp.textContent = (t.k === 'oral' ? (t.topic || 'ovozli javob') : t.n + ' ta') + ' · ' + ZNAME[t.zone].toLowerCase(); rd.replaceWith(sp); }
   }
   const bar = document.querySelector('.readybar');
-  if (bar) { if (READY.length) bar.innerHTML = `🔱 <b>${READY.length} ta nayza</b> otishga tayyor — oltin tugmani bosing`; else bar.remove(); }
+  if (bar) { if (READY.length) bar.innerHTML = `🏹 <b>${READY.length} ta o'q</b> otishga tayyor — tortib yoki bosib oting`; else bar.remove(); }
+  if (!READY.length && dd.d !== todayKey()) {
+    if (dd.full) { await sleep(300); renderHome(); toast('📅 Ertangi reja ham to\'liq bajarildi!'); sparks(innerWidth / 2, 160, 0, { n: 50, ring: true, ringR: 110 }); }
+    return;
+  }
   if (!READY.length) {
     if (DASH.plan.full) { await sleep(300); renderHome(); toast('🏆 Bugungi reja to\'liq bajarildi!'); sparks(innerWidth / 2, 160, 0, { n: 60, ring: true, ringR: 120 }); }
     await celebrate();
+    const td = todayKey();
+    if (DASH.plan.full && !ls.get('card' + td, 0)) { ls.set('card' + td, 1); await sleep(400); showDayCard(td); }
   }
 }
 function pickDay(k) {
@@ -820,28 +858,46 @@ function bindSwipe(el) {
     if (x0 === null) return;
     const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
     if (Math.abs(dx) < 50 || Math.abs(dy) > Math.abs(dx)) return;
-    const hist = DASH.hist || [], i = hist.findIndex(h => h.d === DAY);
+    const hist = allDays(), i = hist.findIndex(h => h.d === DAY);
     const j = dx < 0 ? i + 1 : i - 1;                         // chapga surish — keyingi kun, o'ngga — oldingi
+    if (j >= hist.length && !DASH.ahead && DAY === todayKey()) { openAhead(); return; }
     if (j < 0 || j >= hist.length) { hap('n', 'warning'); return; }
     rollTo(hist[j].d, dx < 0 ? 1 : -1);
   }, { passive: true });
 }
 
 // ---------- vazifani boshlash ----------
-async function startTask(k) {
+async function startTask(k, force) {
   if (BUSY) return;
-  const t = DASH.plan.tasks.find(x => x.k === k); if (!t) return;
+  const d = curDay(), t = d.tasks.find(x => x.k === k); if (!t) return;
   unlockAudio(); hap('i', 'medium');
-  if (k === 'oral') {
-    openSheet(`<h2>🎙 Og'zaki savol</h2><p class="hint" style="margin:8px 0 16px">${t.topic ? '«' + esc(t.topic) + '» bo\'yicha savol' : 'Savol'} botga yuboriladi. Mikrofon orqali 1–2 daqiqa javob bering — bot baholaydi va nayza nishonga uchadi.</p>
-      <button class="pill" id="oralGo" onclick="sendOral(${t.tid || 0})">${t.done ? 'Yana bir savol' : 'Savolni olish'}</button>`);
+  if (t.done && k !== 'oral' && !force) {
+    openSheet(`<h2>🔁 Qayta bajarish</h2><p class="hint" style="margin:8px 0 16px">«${esc(splitTitle(t.title)[1])}» — hozirgi natija <b>${t.acc}%</b>. Qayta yechsangiz, natija yangi urinish bo'yicha yangilanadi va yangi o'q beriladi. Takrorlash jadvali o'zgarmaydi.</p>
+      <button class="pill shoot" onclick="closeSheet();startTask('${k}',1)">Yana urinib ko'rish</button>`);
     return;
   }
-  startStudy('task', 0, k);
+  if (k === 'oral') {
+    openSheet(`<h2>🎙 Og'zaki savol</h2><p class="hint" style="margin:8px 0 16px">${t.topic ? '«' + esc(t.topic) + '» bo\'yicha savol' : 'Savol'} botga yuboriladi. Mikrofon orqali 1–2 daqiqa javob bering — bot baholaydi va nayza nishonga uchadi.</p>
+      <button class="pill" id="oralGo" onclick="sendOral(${t.tid || 0})">${t.done ? 'Yana bir savol (natija yangilanadi)' : 'Savolni olish'}</button>`);
+    return;
+  }
+  startStudy('task', 0, k, d.d);
+}
+function openAhead() {
+  const tom = DASH.tomorrow || { tasks: [], est: 0 };
+  if (!tom.tasks.length) { toast('Ertaga uchun vazifa yo\'q'); return; }
+  openSheet(`<h2>📅 Ertangi reja</h2><p class="hint" style="margin:8px 0 12px">Vaqtingiz bo'lsa, ertangi vazifalarni bugun bajarib qo'ying. Natijalari ertangi nishonga tushadi — ertaga reja tayyor turadi.</p>
+    <div class="tomo" style="margin-bottom:16px">${tom.tasks.map(t => `<span>${esc(t.title)}${t.k === 'oral' ? '' : ' · ' + t.n}</span>`).join('')}</div>
+    <button class="pill shoot" id="aheadGo" onclick="startAhead()">▶ Ertangi rejani ochish · ~${tom.est} daq</button>`);
+}
+async function startAhead() {
+  const b = $('#aheadGo'); if (b) { b.textContent = 'Ochilmoqda…'; b.onclick = null; }
+  try { const r = await api('ahead'); closeSheet(); DAY = r.day || tomorrowKey(); await loadHome(true); hap('n', 'success'); }
+  catch (e) { if (b) b.textContent = 'Xato: ' + e.message; }
 }
 async function sendOral(tid) {
   const b = $('#oralGo'); b.textContent = 'Yuborilmoqda…'; b.classList.add('off'); b.onclick = null;
-  try { await api('oral', { tid: String(tid) }); b.textContent = '✓ Savol botda — javob bering'; hap('n', 'success'); if (tg && !DEMO) setTimeout(() => tg.close(), 1100); }
+  try { await api('oral', Object.assign({ tid: String(tid) }, DAY !== todayKey() && isActive(DAY) ? { day: DAY } : {})); b.textContent = '✓ Savol botda — javob bering'; hap('n', 'success'); if (tg && !DEMO) setTimeout(() => tg.close(), 1100); }
   catch (e) { b.textContent = 'Xato: ' + e.message; }
 }
 
@@ -873,6 +929,8 @@ function openSettings() {
     <div class="chipsel" id="minSel">${[20, 30, 45, 60, 90].map(m => `<button class="${m === s.minutes ? 'on' : ''}" onclick="selMin(${m})">${m} daq</button>`).join('')}</div>
     <div class="hint">Imtihon sanasi — oxirgi 30 kunda reja kuchayadi va zaif mavzular aylantiriladi</div>
     <div class="row" style="gap:8px;margin:10px 0 18px"><input type="date" class="inp" id="examIn" value="${s.exam || ''}"><button class="pill ghost" style="width:auto;flex:none;padding:13px 16px" onclick="$('#examIn').value=''">✕</button></div>
+    <div class="hint">Nishon terisi — uzun seriya uchun mukofot</div>
+    ${skinPicker()}
     <div class="row between" style="margin-bottom:18px"><span>🔊 Nishon ovozi</span><button class="chip" id="sndBtn" onclick="toggleSound()">${SOUND ? 'Yoqilgan' : 'O\'chirilgan'}</button></div>
     <div class="hint" style="margin-bottom:18px">🔗 Maqsad boti: ${s.linked ? '<b class="gold">ulangan</b> — reja bajarilsa Maqsad nishoniga ham o\'q tegadi' : 'ulanmagan (yo\'riqnoma botdagi /yordam da)'}</div>
     <button class="pill" id="setSave" onclick="saveSettings()">Saqlash</button>`);
@@ -928,7 +986,7 @@ function renderAch() {
     }).join('')}</div>
     <div class="card recs" style="margin-top:12px"><h2 style="margin-bottom:6px">🏆 Rekordlar</h2>
       <div class="rw"><span class="e">🔥</span><span class="n">Eng uzun seriya</span><b>${r.streak || 0} kun</b></div>
-      <div class="rw"><span class="e">🎯</span><span class="n">Bir kunda markazga</span><b>${r.center || 0} nayza</b></div>
+      <div class="rw"><span class="e">🎯</span><span class="n">Bir kunda markazga</span><b>${r.center || 0} o'q</b></div>
       <div class="rw"><span class="e">🎙</span><span class="n">Eng yuqori og'zaki baho</span><b>${r.oral || 0}</b></div>
       <div class="rw"><span class="e">✦</span><span class="n">Eng aniq kun</span><b>${r.acc || 0}%</b></div>
       <div class="rw"><span class="e">📚</span><span class="n">Bir kunda savol</span><b>${r.answers || 0}</b></div></div>`;
@@ -956,6 +1014,7 @@ async function celebrate() {
     ls.set('ach', cur); ls.set('rec', DASH.records || {}); ls.set('seenInit', 1);
     const n = DASH.ach.reduce((s, a) => s + a.tier, 0);
     if (n) setTimeout(() => toast('🏅 Sizda ' + n + ' ta nishon bor'), 800);
+    checkSkins();
     return;
   }
   const fresh = [];
@@ -965,20 +1024,23 @@ async function celebrate() {
   ls.set('ach', cur);
   const pr = ls.get('rec', {}), r = DASH.records || {}, msg = [];
   if (r.streak > (pr.streak || 0) && r.streak > 1) msg.push('🔥 eng uzun seriya: ' + r.streak + ' kun');
-  if (r.center > (pr.center || 0) && r.center > 1) msg.push('🎯 bir kunda markazga ' + r.center + ' nayza');
+  if (r.center > (pr.center || 0) && r.center > 1) msg.push('🎯 bir kunda markazga ' + r.center + ' o\'q');
   if (r.oral > (pr.oral || 0) && pr.oral) msg.push('🎙 og\'zaki: ' + r.oral);
   if (r.answers > (pr.answers || 0) && pr.answers) msg.push('📚 bir kunda ' + r.answers + ' savol');
   ls.set('rec', r);
   if (msg.length) { toast('🏆 Yangi rekord! ' + msg[0]); hap('n', 'success'); }
   if (fresh.length) renderAch();
+  BUSY = true;
+  try { await checkSkins(); } finally { BUSY = false; }
 }
-function ceremony(a, tier) {
+function ceremony(a, tier, op) {
+  op = op || {};
   return new Promise(res => {
-    const t = a.max === 1 ? 3 : tier;
+    const t = op.tier || (a.max === 1 ? 3 : tier);
     const el = document.createElement('div'); el.id = 'cer';
-    el.innerHTML = `<div class="rays"></div><div class="big">${medalSVG(a, t, 1)}</div><div class="k">YANGI NISHON</div><h1>${esc(a.n)}</h1>
-      <div class="tn" style="color:${['', '#f0b37a', '#e6ecf2', '#ffd76a'][t]}">${a.max === 1 ? '✦' : TIERN[t] + ' daraja'}</div><p>${esc(a.d)} — ${a.t[tier - 1]} ${esc(a.u)}</p>
-      <button class="pill">Ajoyib!</button>`;
+    el.innerHTML = `<div class="rays"></div><div class="big">${medalSVG(a, t, 1)}</div><div class="k">${op.kicker || 'YANGI NISHON'}</div><h1>${esc(a.n)}</h1>
+      <div class="tn" style="color:${['', '#f0b37a', '#e6ecf2', '#ffd76a'][t]}">${op.kicker ? '✦' : a.max === 1 ? '✦' : TIERN[t] + ' daraja'}</div><p>${esc(a.d)} — ${a.t[tier - 1]} ${esc(a.u)}</p>
+      <button class="pill">${op.btn || 'Ajoyib!'}</button>`;
     document.body.appendChild(el);
     requestAnimationFrame(() => el.classList.add('on'));
     playFanfare(); hap('n', 'success');
@@ -999,6 +1061,238 @@ function miniRingC(p) {
   const r = 19, c = 2 * Math.PI * r, col = p >= 90 ? '#f0cd6e' : p >= 70 ? 'var(--good)' : p >= 40 ? 'var(--warn)' : 'var(--bad)';
   return `<div class="mini" style="width:48px;height:48px"><svg width="48" height="48"><circle cx="24" cy="24" r="${r}" fill="none" stroke="var(--card2)" stroke-width="5"/>
     <circle cx="24" cy="24" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p / 100)}"/></svg><b>${p}%</b></div>`;
+}
+
+// ===================================================================
+// ---------- v13: tortib otish, kombo, kun kartochkasi, nishon terilari ----------
+// ===================================================================
+// --- NISHON TERILARI: seriya 30 kun — kumush, 100 kun — chempion (oltin-qora) ---
+const SKINS = [
+  { id: 'bronza', n: 'Bronza', need: 0, d: 'Boshlang\'ich nishon' },
+  { id: 'kumush', n: 'Kumush', need: 30, d: '30 kunlik seriya uchun' },
+  { id: 'chempion', n: 'Chempion', need: 100, d: '100 kunlik seriya uchun — oltin va qora' }
+];
+function seriyaBest() { const a = DASH && DASH.ach ? DASH.ach.find(x => x.c === 'seriya') : null; return Math.max(a ? a.best : 0, ls.get('skinMax', 0)); }
+function skinOpen(sk) { return seriyaBest() >= sk.need; }
+function applySkin() {
+  let id = ls.get('skin', 'bronza');
+  const sk = SKINS.find(x => x.id === id);
+  if (!sk || !skinOpen(sk)) id = 'bronza';
+  document.body.dataset.skin = id;
+}
+function setSkin(id) {
+  const sk = SKINS.find(x => x.id === id);
+  if (!sk) return;
+  if (!skinOpen(sk)) { hap('n', 'warning'); toast('🔒 ' + sk.d + ' ochiladi'); return; }
+  ls.set('skin', id); applySkin(); hap('i', 'medium');
+  document.querySelectorAll('.skinsel button').forEach(b => b.classList.toggle('on', b.dataset.s === id));
+  renderHome();
+}
+function skinPicker() {
+  const best = seriyaBest();
+  return `<div class="skinsel">${SKINS.map(sk => {
+    const open = best >= sk.need, on = (document.body.dataset.skin || 'bronza') === sk.id;
+    return `<button class="${on ? 'on' : ''} ${open ? '' : 'lock'}" data-s="${sk.id}" onclick="setSkin('${sk.id}')">
+      <div class="mt" data-skin="${sk.id}">${targetSVG('x', [], null, 'p' + sk.id)}</div><b>${sk.n}</b><span>${open ? (on ? 'tanlangan' : 'ochiq') : '🔒 ' + sk.need + ' kun'}</span></button>`;
+  }).join('')}</div>${best < 100 ? `<div class="hint" style="margin:-8px 0 16px">Eng uzun seriyangiz: ${best} kun</div>` : ''}`;
+}
+async function checkSkins() {
+  const best = seriyaBest(), seen = ls.get('skinsSeen', null);
+  if (seen === null) { ls.set('skinsSeen', SKINS.filter(sk => best >= sk.need).map(sk => sk.id)); return; }
+  for (const sk of SKINS) {
+    if (best >= sk.need && seen.indexOf(sk.id) < 0) {
+      seen.push(sk.id); ls.set('skinsSeen', seen); ls.set('skinMax', best);
+      await ceremony({ c: 'skin' + sk.id, i: sk.id === 'chempion' ? '👑' : '◎', n: sk.n + ' nishon', d: sk.d, t: [sk.need], u: 'kun', max: 1 }, 1, { kicker: 'YANGI NISHON TERISI', tier: sk.id === 'kumush' ? 2 : 3, btn: 'Hoziroq qo\'yish' });
+      ls.set('skin', sk.id); applySkin(); renderHome();
+    }
+  }
+}
+
+// --- KOMBO: ketma-ket markazga tekkan o'qlar ---
+function comboNext(zone) {
+  const td = todayKey(), c = ls.get('combo', { d: '', n: 0 });
+  const n = zone === 0 ? (c.d === td ? c.n : 0) + 1 : 0;
+  ls.set('combo', { d: td, n: n });
+  return n;
+}
+function comboFx(n, x, y) {
+  if (n < 2) return;
+  const el = document.createElement('div'); el.className = 'combo';
+  el.innerHTML = `<b>×${n}</b><span>${n >= 5 ? 'AFSONAVIY!' : n >= 4 ? 'MERGAN!' : n >= 3 ? 'AJOYIB!' : 'KOMBO!'}</span>`;
+  el.style.left = x + 'px'; el.style.top = (y - 70) + 'px';
+  document.body.appendChild(el); setTimeout(() => el.remove(), 1700);
+  setTimeout(() => sparks(x, y, 0, { n: 26 + n * 14, speed: 7 + n, ring: true, ringR: 70 + n * 18, bias: 0 }), 90);
+  setTimeout(() => hap('i', 'heavy'), 160);
+  playCombo(n);
+}
+function playCombo(n) {
+  if (!SOUND) return;
+  const a = audio(); if (!a) return;
+  const t = a.currentTime + 0.16, base = 1046.5 * Math.pow(2, Math.min(n - 2, 6) / 12 * 2);
+  [0, 4, 7, 12].slice(0, Math.min(4, n + 1)).forEach((st, k) => {
+    const o = a.createOscillator(), g = a.createGain(); o.type = 'triangle'; o.frequency.value = base * Math.pow(2, st / 12);
+    g.gain.setValueAtTime(0, t + k * 0.07); g.gain.linearRampToValueAtTime(0.09, t + k * 0.07 + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, t + k * 0.07 + 0.7);
+    o.connect(g); g.connect(a.destination); o.start(t + k * 0.07); o.stop(t + k * 0.07 + 0.75);
+  });
+}
+
+// --- TORTIB OTISH: tayyor o'qni barmoq bilan orqaga tortib qo'yib yuborish ---
+let PULL = null;
+function bindPull(row) {
+  const btn = row.querySelector('.shot.ready'); if (!btn) return;
+  const k = row.dataset.k;
+  const pos = e => e.touches ? [e.touches[0].clientX, e.touches[0].clientY] : e.changedTouches ? [e.changedTouches[0].clientX, e.changedTouches[0].clientY] : [e.clientX, e.clientY];
+  const start = e => {
+    if (BUSY) return;
+    const r = btn.getBoundingClientRect(), [x, y] = pos(e);
+    PULL = { k, ax: r.left + r.width / 2, ay: r.top + r.height / 2, x, y, x0: x, y0: y, active: false, step: 0 };
+    unlockAudio();
+  };
+  const move = e => {
+    if (!PULL || PULL.k !== k) return;
+    const [x, y] = pos(e); PULL.x = x; PULL.y = y;
+    const d = Math.hypot(x - PULL.x0, y - PULL.y0);
+    if (!PULL.active && d > 10) { PULL.active = true; row.classList.add('pulling'); }
+    if (PULL.active) { if (e.cancelable) e.preventDefault(); drawPull(); }
+  };
+  const end = e => {
+    if (!PULL || PULL.k !== k) return;
+    const P = PULL; PULL = null; row.classList.remove('pulling');
+    const ov = document.getElementById('fly'); if (ov) ov.innerHTML = '';
+    if (P.active) {
+      if (e.cancelable) e.preventDefault();
+      const pw = pullPower(P);
+      if (pw < 0.12) { toast('Kuchliroq torting yoki shunchaki bosing'); return; }
+      row.dataset.noclick = '1'; setTimeout(() => delete row.dataset.noclick, 600);
+      fireArrow(k, { power: pw, sx: P.ax + (P.x - P.ax) * 0.35, sy: P.ay + (P.y - P.ay) * 0.35 });
+    }
+  };
+  btn.addEventListener('touchstart', start, { passive: true });
+  btn.addEventListener('touchmove', move, { passive: false });
+  btn.addEventListener('touchend', end, { passive: false });
+  btn.addEventListener('touchcancel', () => { PULL = null; row.classList.remove('pulling'); const ov = document.getElementById('fly'); if (ov) ov.innerHTML = ''; });
+  btn.addEventListener('mousedown', e => { start(e); const mm = ev => move(ev), mu = ev => { end(ev); removeEventListener('mousemove', mm); removeEventListener('mouseup', mu); }; addEventListener('mousemove', mm); addEventListener('mouseup', mu); });
+}
+function pullPower(P) {
+  // nishonga teskari tomonga tortish hisoblanadi
+  const svg = document.querySelector('#home svg.tgt'); if (!svg) return 0;
+  const r = svg.getBoundingClientRect(), tx = r.left + r.width / 2, ty = r.top + r.height / 2;
+  const ux = P.ax - tx, uy = P.ay - ty, L = Math.hypot(ux, uy) || 1;
+  const along = ((P.x - P.ax) * ux + (P.y - P.ay) * uy) / L;
+  return Math.max(0, Math.min(1, along / 120));
+}
+function drawPull() {
+  const P = PULL; if (!P) return;
+  let ov = document.getElementById('fly');
+  if (!ov) { ov = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); ov.id = 'fly'; document.body.appendChild(ov); }
+  ov.setAttribute('viewBox', `0 0 ${innerWidth} ${innerHeight}`); ov.setAttribute('width', innerWidth); ov.setAttribute('height', innerHeight);
+  const svg = document.querySelector('#home svg.tgt'), r = svg.getBoundingClientRect(), sc = r.width / 220;
+  const tx = r.left + r.width / 2, ty = r.top + r.height / 2;
+  const pw = pullPower(P), ux = P.ax - tx, uy = P.ay - ty, L = Math.hypot(ux, uy) || 1;
+  const nx = P.ax + ux / L * pw * 120, ny = P.ay + uy / L * pw * 120;          // tortilgan nuqta (faqat o'q chizig'i bo'ylab)
+  const rot = Math.atan2(ty - ny, tx - nx) - Math.PI;
+  const st = Math.floor(pw * 5);
+  if (st !== P.step) { P.step = st; hap('i', 'light'); playCreak(pw); }
+  // kamon ipi: tugmaning ikki chetidan tortilgan nuqtaga
+  const px = -uy / L * 26, py = ux / L * 26;
+  const col = pw > 0.85 ? '#ffd76a' : 'rgba(240,205,110,.85)';
+  ov.innerHTML = `<path d="M${(P.ax + px).toFixed(1)} ${(P.ay + py).toFixed(1)} L${nx.toFixed(1)} ${ny.toFixed(1)} L${(P.ax - px).toFixed(1)} ${(P.ay - py).toFixed(1)}" fill="none" stroke="${col}" stroke-width="1.6"/>
+    <line x1="${nx.toFixed(1)}" y1="${ny.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="rgba(240,205,110,.28)" stroke-width="1.2" stroke-dasharray="3 7"/>
+    ${arrowG(nx + (tx - nx) / Math.hypot(tx - nx, ty - ny) * 0 , ny, rot, sc * 1.12).replace('class="spr"', '')}
+    <g transform="translate(${P.ax.toFixed(1)} ${(P.ay - 44).toFixed(1)})"><rect x="-34" y="-13" width="68" height="22" rx="11" fill="rgba(0,0,0,.65)"/><text x="0" y="3" text-anchor="middle" fill="${col}" font-size="12" font-weight="700">${Math.round(pw * 100)}%</text></g>`;
+}
+function playCreak(pw) {
+  if (!SOUND) return;
+  const a = audio(); if (!a) return;
+  const t = a.currentTime, o = a.createOscillator(), g = a.createGain(); o.type = 'sawtooth';
+  o.frequency.setValueAtTime(90 + pw * 140, t); o.frequency.linearRampToValueAtTime(110 + pw * 160, t + 0.05);
+  const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 700 + pw * 600; f.Q.value = 4;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+  o.connect(f); f.connect(g); g.connect(a.destination); o.start(t); o.stop(t + 0.08);
+}
+
+// --- KUN KARTOCHKASI ---
+const WDL = ['yakshanba', 'dushanba', 'seshanba', 'chorshanba', 'payshanba', 'juma', 'shanba'];
+function dayCardSVG(d) {
+  const seriya = DASH.ach ? DASH.ach.find(a => a.c === 'seriya') : null, dt = new Date(d.d + 'T12:00:00');
+  const done = d.tasks.filter(t => t.done), acc = done.length ? Math.round(done.reduce((s, t) => s + t.acc, 0) / done.length) : 0;
+  const tg0 = targetSVG(d.d, d.tasks, null, 'c').replace('<svg class="tgt" viewBox="-10 -10 220 220">', '<svg x="250" y="300" width="580" height="580" viewBox="-12 -12 224 224" overflow="visible">');
+  const stat = (x, v, l) => `<text x="${x}" y="1000" text-anchor="middle" font-size="64" font-weight="700" fill="#fbf2da">${v}</text><text x="${x}" y="1046" text-anchor="middle" font-size="26" fill="#b9a982" letter-spacing="2">${l}</text>`;
+  const chips = d.tasks.slice(0, 6).map((t, i) => {
+    const [ic, nm] = splitTitle(t.title), x = i % 2 ? 556 : 96, y = 1100 + Math.floor(i / 2) * 62;
+    const zc = ['#f0cd6e', '#d9aa52', '#bf8a40', '#9a7246', '#7a6450', '#64584c'][t.done ? t.zone : 5];
+    return `<rect x="${x}" y="${y}" width="428" height="50" rx="25" fill="rgba(255,255,255,.06)" stroke="rgba(233,196,106,.22)"/>
+      <text x="${x + 26}" y="${y + 34}" font-size="25" fill="#efe4c8">${ic} ${esc(nm.length > 18 ? nm.slice(0, 17) + '…' : nm)}</text>
+      <rect x="${x + 324}" y="${y + 8}" width="92" height="34" rx="17" fill="${t.done ? zc : 'rgba(255,255,255,.08)'}"/>
+      <text x="${x + 370}" y="${y + 32}" text-anchor="middle" font-size="22" font-weight="700" fill="${t.done ? '#1a140a' : '#9c9078'}">${t.done ? t.acc + '%' : '—'}</text>`;
+  }).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+    <defs><radialGradient id="cbg" cx=".5" cy=".38" r=".8"><stop offset="0" stop-color="#2b2112"/><stop offset=".55" stop-color="#120e08"/><stop offset="1" stop-color="#050403"/></radialGradient>
+      <linearGradient id="cfr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc93"/><stop offset=".5" stop-color="#8a6420"/><stop offset="1" stop-color="#f6dc93"/></linearGradient>
+      <radialGradient id="cgl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f0c35a" stop-opacity=".35"/><stop offset="1" stop-color="#f0c35a" stop-opacity="0"/></radialGradient></defs>
+    <rect width="1080" height="1350" fill="url(#cbg)"/>
+    <rect x="28" y="28" width="1024" height="1294" rx="44" fill="none" stroke="url(#cfr)" stroke-width="3"/>
+    <text x="540" y="128" text-anchor="middle" font-size="30" fill="#e9c46a" letter-spacing="10" font-weight="700">KUN YAKUNI</text>
+    <text x="540" y="196" text-anchor="middle" font-size="54" fill="#fff6dd" font-weight="700">${dt.getDate()}-${MONTHS[dt.getMonth()].toLowerCase()}, ${WDL[dt.getDay()]}</text>
+    ${d.full ? `<text x="540" y="252" text-anchor="middle" font-size="28" fill="#cdbf9f">🏆 Reja to'liq bajarildi</text>` : ''}
+    <circle cx="540" cy="590" r="380" fill="url(#cgl)"/>
+    ${tg0}
+    ${stat(180, acc + '%', 'ANIQLIK')}${stat(420, done.length + '/' + d.tasks.length, 'O\'QLAR')}${stat(660, d.center || done.filter(t => t.zone === 0).length, 'MARKAZDA')}${stat(900, '🔥' + (seriya ? seriya.cur : 0), 'SERIYA')}
+    ${chips}
+    <text x="540" y="1296" text-anchor="middle" font-size="24" fill="#8f8165" letter-spacing="3">TAKRORLASH · HAR KUNI OZ-OZ</text></svg>`;
+}
+function resolveVars(str) {
+  const cs = getComputedStyle(document.body);
+  return str.replace(/var\((--[\w-]+)\)/g, (m, v) => cs.getPropertyValue(v).trim() || '#888');
+}
+let CARDDAY = null;
+function showDayCard(dk) {
+  const d = histDay(dk || DAY); if (!d || !d.tasks.length) return;
+  CARDDAY = d.d;
+  const el = document.createElement('div'); el.id = 'dcard';
+  el.innerHTML = `<div class="dc-in"><div class="dc-img">${dayCardSVG(d)}</div>
+    <div class="dc-btns"><button class="pill shoot" id="dcShare" onclick="shareDayCard()">📤 Botga yuborish</button><button class="pill ghost" onclick="closeDayCard()">Yopish</button></div>
+    <div class="hint" style="text-align:center;margin-top:8px;color:#b9a982">Rasm botga keladi — u yerdan do'stlaringizga uzatasiz</div></div>`;
+  el.onclick = e => { if (e.target === el) closeDayCard(); };
+  document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('on'));
+  hap('n', 'success');
+}
+function closeDayCard() { const el = document.getElementById('dcard'); if (el) { el.classList.remove('on'); setTimeout(() => el.remove(), 300); } }
+async function cardImage(d) {
+  const svg = resolveVars(dayCardSVG(d));
+  const img = new Image();
+  await new Promise((ok, no) => {
+    const tm = setTimeout(() => no(new Error('rasm tayyorlanmadi')), 10000);
+    img.onload = () => { clearTimeout(tm); ok(); }; img.onerror = () => { clearTimeout(tm); no(new Error('rasmni chizib bo\'lmadi')); };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  });
+  const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
+  cv.getContext('2d').drawImage(img, 0, 0, 1080, 1350);
+  return cv.toDataURL('image/jpeg', 0.9);
+}
+async function shareDayCard() {
+  const b = $('#dcShare'), d = histDay(CARDDAY); if (!b || !d) return;
+  b.textContent = 'Tayyorlanmoqda…'; b.onclick = null;
+  try {
+    const dataUrl = await cardImage(d);
+    const done = d.tasks.filter(t => t.done), acc = done.length ? Math.round(done.reduce((s, t) => s + t.acc, 0) / done.length) : 0;
+    const cap = '🎯 <b>' + fmtD(d.d) + '</b> — aniqlik ' + acc + '%, ' + done.length + '/' + d.tasks.length + ' o\'q' + (d.full ? ' · reja to\'liq bajarildi 🏆' : '');
+    // telefon "Ulashish" oynasini qo'llasa — to'g'ridan-to'g'ri
+    try {
+      const blob = await (await fetch(dataUrl)).blob(), file = new File([blob], 'kun-yakuni.jpg', { type: 'image/jpeg' });
+      if (navigator.canShare && navigator.canShare({ files: [file] }) && !tg) { await navigator.share({ files: [file], text: cap.replace(/<[^>]+>/g, '') }); b.textContent = '✓ Ulashildi'; return; }
+    } catch (_) {}
+    await apiPost('card', { img: dataUrl, caption: cap });
+    b.textContent = '✓ Botga yuborildi'; hap('n', 'success'); toast('📤 Rasm botda — uni do\'stlaringizga uzating');
+  } catch (e) { b.textContent = 'Xato: ' + e.message; b.onclick = shareDayCard; }
+}
+async function apiPost(action, data) {
+  if (DEMO) { await sleep(500); return { ok: true }; }
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow',
+    body: JSON.stringify(Object.assign({ app: 1, action: action, init: tg.initData }, data)) });
+  const j = await r.json();
+  if (j.error) throw new Error(j.error);
+  return j;
 }
 
 // ---------- MAVZULAR ----------
@@ -1151,16 +1445,16 @@ function setCal(k) { CALM = Math.min(0, Math.max(-11, CALM + k)); hap('i'); rend
 
 // ---------- O'QISH ----------
 let S = null;
-async function startStudy(mode, tid, k) {
+async function startStudy(mode, tid, k, day) {
   hap('i', 'medium');
   show('study');
   document.body.classList.add('study');
   $('#study').innerHTML = '<div class="skel" style="height:40px"></div><div class="skel" style="height:320px"></div>';
   if (tg) { tg.BackButton.show(); tg.BackButton.onClick(quitStudy); }
   try {
-    const r = await api('cards', Object.assign({ mode, tid: String(tid || 0) }, k ? { k } : {}));
+    const r = await api('cards', Object.assign({ mode, tid: String(tid || 0) }, k ? { k } : {}, day && day !== todayKey() ? { day } : {}));
     if (!r.cards.length) { $('#study').innerHTML = `<div class="empty"><div style="font-size:48px">✦</div><h2 style="color:var(--text);margin:10px 0">Hozircha kartochka yo'q</h2><button class="pill" onclick="quitStudy()">Bosh sahifa</button></div>`; return; }
-    S = { mode, task: k || null, title: r.title || '', practice: r.practice, cards: r.cards.map(mix), i: 0, ok: 0, n: 0, answers: [], done: {}, requeued: {} };
+    S = { mode, task: k || null, title: r.title || '', redo: !!r.redo, practice: r.practice, tag: k ? (r.day || day || todayKey()) + '|' + k + '|' + Date.now().toString(36) : '', cards: r.cards.map(mix), i: 0, ok: 0, n: 0, answers: [], done: {}, requeued: {} };
     renderCard();
   } catch (e) { $('#study').innerHTML = `<div class="card" style="text-align:center"><h2>Xato</h2><p class="hint">${esc(e.message)}</p><button class="pill" onclick="quitStudy()">Orqaga</button></div>`; }
 }
@@ -1256,7 +1550,7 @@ function record(c, g) {
   const good = g >= 1;
   if (!S.done[c.id]) {
     S.done[c.id] = 1; S.n++; if (good) S.ok++;
-    S.answers.push({ id: c.id, grade: g, good: good, practice: S.practice });
+    S.answers.push(Object.assign({ id: c.id, grade: g, good: good, practice: S.practice }, S.tag ? { tag: S.tag } : {}));
     if (S.answers.length >= 10) flush();
   }
   if (g === 0 && !S.requeued[c.id]) { S.requeued[c.id] = 1; S.cards.push(mix(c)); }
@@ -1306,27 +1600,27 @@ async function finishStudy() {
 }
 function finishTask(pct) {
   const z = pct >= 90 ? 0 : pct >= 80 ? 1 : pct >= 70 ? 2 : pct >= 55 ? 3 : pct >= 40 ? 4 : 5;
-  const pred = S.practice ? 'Mashq — jadval o\'zgarmadi' : ['🎯 Markazga tegadi!', 'Markazga juda yaqin — 1-halqa', '2-halqaga tegadi', '3-halqaga tegadi', '4-halqaga tegadi', 'Chekkaga tegadi — ertaga yana urinamiz'][z];
+  const pred = S.redo ? 'Yangi urinish — ' + ['🎯 markazga tegadi!', '1-halqaga tegadi', '2-halqaga tegadi', '3-halqaga tegadi', '4-halqaga tegadi', 'chekkaga tegadi'][z] : S.practice ? 'Mashq — jadval o\'zgarmadi' : ['🎯 Markazga tegadi!', 'Markazga juda yaqin — 1-halqa', '2-halqaga tegadi', '3-halqaga tegadi', '4-halqaga tegadi', 'Chekkaga tegadi — ertaga yana urinamiz'][z];
   $('#study').innerHTML = `<div class="done studydone">
     <div class="hint" style="margin-top:6px">${esc(S.title || '')}</div>
     <div style="display:flex;justify-content:center;margin-top:10px">${ring(pct, pct + '%', 'aniqlik', 170, 12)}</div>
     <div class="zonepred">${pred}</div>
     <div class="st3"><div><span class="hint">To'g'ri</span><b style="color:var(--good)">${S.ok}</b></div><div><span class="hint">Xato</span><b style="color:var(--bad)">${S.n - S.ok}</b></div></div>
-    <button class="pill shoot" id="shootBtn" onclick="shootBack()">🔱 Nayzani olib, nishonga qaytish</button>
+    <button class="pill shoot" id="shootBtn" onclick="shootBack()">🏹 O'qni olib, nishonga qaytish</button>
     <p class="hint" id="saveMsg" style="margin-top:12px">Natijalar saqlanmoqda…</p></div>`;
   animate($('#study'));
   hap('n', 'success');
   flush().then(r => { const m = $('#saveMsg'); if (m) m.textContent = r && r.ok ? '✓ Saqlandi' : DEMO ? '' : '⚠️ Internet uzildi — keyingi safar saqlanadi'; });
 }
 async function shootBack() {
-  const b = $('#shootBtn'); if (b) { b.textContent = '🔱 …'; b.onclick = null; }
+  const b = $('#shootBtn'); if (b) { b.textContent = '🏹 …'; b.onclick = null; }
   unlockAudio();
   await flush();
   S = null;
   if (tg) { tg.BackButton.offClick(quitStudy); tg.BackButton.hide(); }
   document.body.classList.remove('study');
   show('home');
-  await loadHome();
+  await loadHome(true);
 }
 async function essence() {
   const b = $('#essBtn');
@@ -1366,11 +1660,17 @@ const DM = {
   ],
   tasks: [{ k: 'hard', title: '🧩 Qiyin kartochkalar', ids: [4] }, { k: 'case', title: '🩺 Klinik masalalar', ids: [1, 6] }, { k: 'due', title: '🔁 Takrorlash', ids: [2, 3, 5] },
     { k: 'oral', title: '🎙 Og\'zaki savol', ids: [], tid: 2, topic: 'Anemiyalar' }, { k: 'new', title: '✨ Yangi savollar', ids: [7] }],
-  ans: {}, oral: null, minutes: 60, exam: ''
+  ans: {}, oral: null, minutes: 60, exam: '',
+  ahead: false, aheadTasks: [{ k: 'due', title: '🔁 Takrorlash', ids: [5, 7] }, { k: 'new', title: '✨ Yangi savollar', ids: [3] }], ansA: {}, att: {}
 };
-function demoState(t) {
+function demoState(t, day) {
+  const st = demoState0(t, day && day !== 'T' ? DM.ansA : DM.ans), a = DM.att[(day || 'T') + '|' + t.k];
+  if (a) { st.done = true; st.ans = st.n; st.acc = a.acc; st.zone = zoneOfAcc(a.acc); st.pts = [10, 9, 7, 5, 3, 1][st.zone]; st.att = a.att; }
+  return st;
+}
+function demoState0(t, store) {
   if (t.k === 'oral') { const done = DM.oral !== null; return { k: t.k, title: t.title, tid: t.tid, topic: t.topic, n: 1, ans: done ? 1 : 0, done, acc: DM.oral, zone: done ? zoneOfAcc(DM.oral) : undefined, pts: 0, est: 5 }; }
-  let ans = 0, ok = 0; t.ids.forEach(id => { if (DM.ans[id] !== undefined) { ans++; ok += DM.ans[id]; } });
+  let ans = 0, ok = 0; t.ids.forEach(id => { if (store[id] !== undefined) { ans++; ok += store[id]; } });
   const done = ans >= t.ids.length, acc = ans ? Math.round(ok / ans * 100) : null, z = done ? zoneOfAcc(acc) : undefined;
   return { k: t.k, title: t.title, n: t.ids.length, ans, done, acc, zone: z, pts: done ? [10, 9, 7, 5, 3, 1][z] : 0, est: Math.max(1, Math.round(t.ids.length * 0.5)) };
 }
@@ -1382,7 +1682,7 @@ function demoApi(action, params) {
   if (action === 'dash') {
     const days = [];
     for (let k = 364; k >= 0; k--) { const d = day(k); const v = k > 40 ? 0 : (k % 6 === 4 ? 0 : 12 + Math.round(Math.abs(Math.sin(k * 1.3)) * 30)); days.push([key(d), v, Math.round(v * (.74 + .16 * Math.abs(Math.cos(k)))), (d.getDay() + 6) % 7 + 1]); }
-    const td = key(day(0)), tasks = DM.tasks.map(demoState), done = tasks.filter(t => t.done);
+    const td = key(day(0)), tasks = DM.tasks.map(t => demoState(t, 'T')), done = tasks.filter(t => t.done);
     const plan = { d: td, tasks, plan: true, est: 18, cnt: Object.keys(DM.ans).length, ok: Object.values(DM.ans).reduce((a, b) => a + b, 0), acc: done.length ? Math.round(done.reduce((a, t) => a + t.acc, 0) / done.length) : null, full: done.length === tasks.length, arrows: done.length, center: done.filter(t => t.zone === 0).length, last: '' };
     const hist = [];
     for (let k = 34; k >= 1; k--) {
@@ -1396,17 +1696,19 @@ function demoApi(action, params) {
       hist.push({ d: dk, tasks: ts, plan: true, cnt: 30 + k, ok: 24 + k, acc: Math.round(dn.reduce((a, t) => a + t.acc, 0) / dn.length), full: dn.length === ts.length, arrows: dn.length, center: dn.filter(t => t.zone === 0).length, last: '08:40' });
     }
     hist.push(plan);
+    const tk = key(day(-1));
+    const ahead = DM.ahead ? (() => { const ts = DM.aheadTasks.map(t => demoState(t, tk)), dn = ts.filter(t => t.done); return { d: tk, tasks: ts, plan: true, cnt: 0, ok: 0, acc: dn.length ? Math.round(dn.reduce((a, t) => a + t.acc, 0) / dn.length) : null, full: dn.length === ts.length, arrows: dn.length, center: dn.filter(t => t.zone === 0).length, last: '' }; })() : null;
     const A = (c, i, n, d, t, u, tier, cur, best, streak) => ({ c, i, n, d, t, u, tier, max: t.length, cur, best, need: tier < t.length ? t[tier] : null, streak: !!streak, dates: tier ? { 1: key(day(9)), 2: key(day(2)) } : {} });
     const ach = [A('mergan', '🎯', 'Mergan', 'Ketma-ket kunlar aniqlik 90% dan yuqori', [3, 7, 14], 'kun', 1, 2, 5, 1), A('seriya', '🔥', 'Seriya', 'Kunlik reja ketma-ket to\'liq bajarildi', [7, 30, 100], 'kun', 1, 12, 12, 1),
-      A('toza', '◎', 'Toza nishon', 'Hamma nayzalar ichki halqalarda', [1, 5, 20], 'kun', 2, 6, 6), A('mukammal', '✦', 'Mukammal kun', 'Hamma nayzalar markazda', [1, 5, 15], 'kun', 1, 2, 2),
-      A('oqdon', '🔱', 'Markaz ustasi', 'Markazga tekkan nayzalar jami', [10, 50, 200], 'nayza', 1, 38, 38), A('notiq', '🎙', 'Notiq', 'Og\'zaki javoblarda ketma-ket 85+', [3, 5, 10], 'javob', 0, 2, 2, 1),
+      A('toza', '◎', 'Toza nishon', 'Hamma o\'qlar ichki halqalarda', [1, 5, 20], 'kun', 2, 6, 6), A('mukammal', '✦', 'Mukammal kun', 'Hamma o\'qlar markazda', [1, 5, 15], 'kun', 1, 2, 2),
+      A('oqdon', '🏹', 'To\'liq o\'qdon', 'Markazga tekkan o\'qlar jami', [10, 50, 200], 'o\'q', 1, 38, 38), A('notiq', '🎙', 'Notiq', 'Og\'zaki javoblarda ketma-ket 85+', [3, 5, 10], 'javob', 0, 2, 2, 1),
       A('klinik', '🩺', 'Klinitsist', 'Klinik masalalar ketma-ket to\'g\'ri', [10, 25, 50], 'masala', 1, 14, 14, 1), A('ustoz', '🧠', 'Mavzu ustasi', 'O\'zlashtirilishi 90% ga yetgan mavzular', [1, 3, 5], 'mavzu', 0, 0, 0),
       A('yengdi', '💪', 'Qiyinni yengdi', 'Qiyin kartochka 3 marta ketma-ket eslandi', [1, 5, 15], 'kartochka', 1, 2, 2), A('erta', '🌅', 'Erta qush', 'Reja 9:00 gacha bajarilgan kunlar', [5, 15, 40], 'kun', 1, 7, 7),
       A('qaytish', '↩️', 'Qaytish', 'O\'tkazib yuborilgan kundan keyin reja bajarildi', [1, 3, 10], 'marta', 2, 4, 4), A('yuzlik', '📚', 'Yuzlik', 'Bir kunda 100+ savol', [1, 5, 20], 'kun', 0, 0, 0),
       A('hafta', '🗓', 'Mukammal hafta', '7 kunda ham reja bajarildi', [1, 4, 12], 'hafta', 1, 1, 1), A('marafon', '🏃', 'Marafon', 'Jami yechilgan savollar', [1000, 5000, 20000], 'savol', 1, 1147, 1147),
       A('bilimdon', '🎖', 'Bilimdon', 'O\'zlashtirilgan kartochkalar', [50, 200, 500], 'kartochka', 0, 31, 31), A('imtihon', '🎓', 'Imtihonga tayyor', 'Hamma mavzular 80% dan oshdi', [1], '', 0, 0, 0)];
     return Promise.resolve({ v: 4, name: 'Alisher', goal: 20, today: 14, streak: 12, dueNow: 23, dueTom: 9, days, avg: 82, answers: 1147, seenPct: 71, mastery: 46,
-      plan, hist, tomorrow: { est: 42, spill: 0, tasks: [{ k: 'due', title: '🔁 Takrorlash', n: 24 }, { k: 'case', title: '🩺 Klinik masalalar', n: 3 }, { k: 'oral', title: '🎙 Og\'zaki savol', n: 1 }, { k: 'new', title: '✨ Yangi savollar', n: 15 }] },
+      plan, hist, ahead, tomorrow: DM.ahead ? { est: 3, spill: 0, tasks: DM.aheadTasks.map(t => ({ k: t.k, title: t.title, n: t.ids.length })) } : { est: 42, spill: 0, tasks: [{ k: 'due', title: '🔁 Takrorlash', n: 24 }, { k: 'case', title: '🩺 Klinik masalalar', n: 3 }, { k: 'oral', title: '🎙 Og\'zaki savol', n: 1 }, { k: 'new', title: '✨ Yangi savollar', n: 15 }] },
       ach, next: { c: 'mergan', i: '🎯', n: 'Mergan', tier: 2, tierName: 'kumush', cur: 5, need: 7, u: 'kun', hint: 'bugun aniqlik 90% dan oshsa +1 kun' },
       records: { streak: 12, center: 4, oral: 91, acc: 98, answers: 86 }, settings: { minutes: DM.minutes, exam: DM.exam, linked: true },
       counts: { total: 148, mastered: 31, learning: 86, fresh: 31, weak: 7 },
@@ -1419,15 +1721,32 @@ function demoApi(action, params) {
   }
   if (action === 'cards') {
     if (params.mode === 'task') {
-      const t = DM.tasks.find(x => x.k === params.k);
+      const A = !!params.day, t = (A ? DM.aheadTasks : DM.tasks).find(x => x.k === params.k), store = A ? DM.ansA : DM.ans;
       const all = DM.cards.filter(c => t.ids.indexOf(c.id) >= 0);
-      let pick = all.filter(c => DM.ans[c.id] === undefined), practice = false;
-      if (!pick.length) { pick = all; practice = true; }
-      return Promise.resolve({ practice, task: t.k, title: t.title, cards: pick.map(c => Object.assign({}, c)) });
+      const done = demoState(t, A ? params.day : 'T').done;
+      let pick = done ? [] : all.filter(c => store[c.id] === undefined), practice = false, redo = false;
+      if (!pick.length) { pick = all; practice = true; redo = true; }
+      const dd = new Date(); dd.setDate(dd.getDate() + (A ? 1 : 0));
+      const dk = dd.getFullYear() + '-' + String(dd.getMonth() + 1).padStart(2, '0') + '-' + String(dd.getDate()).padStart(2, '0');
+      return Promise.resolve({ practice, redo, day: dk, task: t.k, title: t.title, cards: pick.map(c => Object.assign({}, c)) });
     }
     return Promise.resolve({ practice: false, cards: DM.cards.slice(0, 3).map(c => Object.assign({}, c)) });
   }
-  if (action === 'answers') { (params.data || []).forEach(x => { if (DM.ans[x.id] === undefined) DM.ans[x.id] = (x.grade !== undefined ? x.grade >= 1 : x.good) ? 1 : 0; }); return Promise.resolve({ ok: true, today: 17, goal: 20, streak: 12 }); }
+  if (action === 'answers') {
+    const byTag = {};
+    (params.data || []).forEach(x => {
+      const okv = (x.grade !== undefined ? x.grade >= 1 : x.good) ? 1 : 0;
+      const tag = x.tag || '', A = tag && tag.slice(0, 10) !== todayKey(), store = A ? DM.ansA : DM.ans;
+      if (store[x.id] === undefined) store[x.id] = okv;
+      if (tag) (byTag[tag] = byTag[tag] || {})[x.id] = okv;
+    });
+    Object.keys(byTag).forEach(tag => {
+      const [dk, k, att] = tag.split('|'), A = dk !== todayKey(), t = (A ? DM.aheadTasks : DM.tasks).find(x => x.k === k);
+      if (t && t.ids.every(id => byTag[tag][id] !== undefined)) DM.att[(A ? dk : 'T') + '|' + k] = { acc: Math.round(t.ids.reduce((a, id) => a + byTag[tag][id], 0) / t.ids.length * 100), att };
+    });
+    return Promise.resolve({ ok: true, today: 17, goal: 20, streak: 12 });
+  }
+  if (action === 'ahead') { DM.ahead = true; const d = new Date(); d.setDate(d.getDate() + 1); return Promise.resolve({ ok: true, day: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') }); }
   if (action === 'oral') { DM.oral = 88; return Promise.resolve({ ok: true }); }
   if (action === 'settings') { if (params.minutes) DM.minutes = +params.minutes; if (params.exam !== undefined) DM.exam = params.exam; return Promise.resolve({ ok: true, minutes: DM.minutes, exam: DM.exam }); }
   if (action === 'reexplain') return Promise.resolve({ re: { explain: 'Ferritin — temirning ombordagi zaxirasi. Gemoglobin tushishidan oldin ombor bo\'shaydi, shuning uchun ferritin birinchi bo\'lib kamayadi.', analogy: 'Xuddi hamyondagi pul (Hb) tugashidan oldin bankdagi jamg\'arma (ferritin) tugashi kabi.', hook: 'Ferritin = ombor' } });
