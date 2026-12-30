@@ -154,8 +154,8 @@ body.study nav{display:none}
 .skel{background:linear-gradient(90deg,var(--card),var(--card2),var(--card));background-size:200% 100%;animation:sk 1.2s infinite;border-radius:var(--r);height:120px;margin-bottom:12px}
 @keyframes sk{to{background-position:-200% 0}}
 /* ===== v12: nishon, nayzalar, yutuqlar ===== */
-[data-theme="dark"]{--z5:#17130f;--z4:#2b241b;--z3:#191510;--z2:#30281d;--z1:#4a3b26;--zl:rgba(222,186,112,.7);--bez1:#f3dc9c;--bez2:#8a6420;--bez3:#3a2a12;--shaft:#e9dcc0;--fl1:#d6b36a;--fl2:#8c6a2a}
-[data-theme="light"]{--z5:#f6f0e4;--z4:#e2d3b6;--z3:#f3ebdc;--z2:#d8c39c;--z1:#bb9a63;--zl:rgba(120,88,30,.55);--bez1:#f6e2a6;--bez2:#a8842f;--bez3:#5a4015;--shaft:#5b4a33;--fl1:#b08a3a;--fl2:#6d521d}
+[data-theme="dark"]{--stl1:#f5f2ea;--stl2:#8e959e;--z5:#17130f;--z4:#2b241b;--z3:#191510;--z2:#30281d;--z1:#4a3b26;--zl:rgba(222,186,112,.7);--bez1:#f3dc9c;--bez2:#8a6420;--bez3:#3a2a12;--shaft:#e9dcc0;--fl1:#d6b36a;--fl2:#8c6a2a}
+[data-theme="light"]{--stl1:#f2efe8;--stl2:#6f7780;--z5:#f6f0e4;--z4:#e2d3b6;--z3:#f3ebdc;--z2:#d8c39c;--z1:#bb9a63;--zl:rgba(120,88,30,.55);--bez1:#f6e2a6;--bez2:#a8842f;--bez3:#5a4015;--shaft:#5b4a33;--fl1:#b08a3a;--fl2:#6d521d}
 .zc0{--zc:#f0cd6e}.zc1{--zc:#d9aa52}.zc2{--zc:#bf8a40}.zc3{--zc:#9a7246}.zc4{--zc:#7a6450}.zc5{--zc:#64584c}
 .hdr{display:flex;align-items:center;gap:10px}
 .hdr .sp{flex:1}
@@ -197,6 +197,14 @@ body.study nav{display:none}
 .shot.go{border:1.5px solid var(--gold);color:var(--gold)}
 .shot.go svg{width:18px;height:18px;fill:currentColor;margin-left:2px}
 .shot.hit{background:var(--zc);color:#1a140a;box-shadow:0 0 0 3px color-mix(in srgb,var(--zc) 25%,transparent)}
+.shot.go{border-color:var(--line);color:var(--text)}
+.shot.ready{background:radial-gradient(circle at 35% 30%,#fff3c8,#e6b552 55%,#9a691c);color:#2a1a04;animation:rdyP 1.5s ease-out infinite}
+.shot.ready .nock{width:26px;height:26px;margin:0;fill:none;animation:nock 1.5s ease-in-out infinite}
+@keyframes rdyP{0%{box-shadow:0 0 0 0 rgba(240,200,100,.7)}70%{box-shadow:0 0 0 13px rgba(240,200,100,0)}100%{box-shadow:0 0 0 0 rgba(240,200,100,0)}}
+@keyframes nock{0%,100%{transform:translate(0,0)}45%{transform:translate(2.5px,2.5px)}60%{transform:translate(-1px,-1px)}}
+.trow.ready{border-color:rgba(214,179,106,.65);background:linear-gradient(100deg,rgba(214,179,106,.16),var(--card) 60%)}
+.trow .rdy{font-size:12.5px;color:var(--gold);font-weight:600}
+.readybar{display:block;line-height:1.4;padding:11px 14px;border-radius:16px;margin-bottom:10px;font-size:13.5px;background:rgba(214,179,106,.12);border:1px dashed rgba(214,179,106,.55);animation:fade .3s}
 .shot.miss{border:1.5px dashed var(--line);color:var(--hint);font-weight:500}
 .trow.dim{opacity:.55}
 .tomo{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -360,7 +368,7 @@ async function loadHome(keepDay) {
       ls.set('seen', seen);
     }
     renderHome(); renderTopics(); renderStats(); renderAch();
-    if (!BUSY) celebrate();
+    if (!BUSY && !READY.length) celebrate();
   }
   catch (e) {
     $('#home').innerHTML = `<div class="card" style="text-align:center;margin-top:30px"><div style="font-size:42px">⚠️</div><h2 style="margin:8px 0">Ma'lumotni yuklab bo'lmadi</h2>
@@ -443,14 +451,30 @@ function hitPoint(day, t, i, n) {
   const a = hsh(day + 'base') * 6.283 + i * 6.283 / Math.max(n, 5) + (hsh(day + t.k) - 0.5) * 0.5;
   return [100 + rr * Math.cos(a), 100 + rr * Math.sin(a)];
 }
-function arrowG(x, y, rot, scale, id) {           // uchi (0,0) da, dumi +x tomonda
-  return `<g ${id ? `id="${id}"` : ''} transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(rot * 180 / Math.PI).toFixed(1)}) scale(${scale || 1})">
-    <line x1="1" y1="0" x2="54" y2="0" stroke="rgba(0,0,0,.35)" stroke-width="3.2" transform="translate(1.5 1.8)"/>
-    <line x1="1" y1="0" x2="54" y2="0" stroke="var(--shaft)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="8" y1="-.6" x2="50" y2="-.6" stroke="rgba(255,255,255,.35)" stroke-width=".7"/>
-    <path d="M44 0 L58 -6.5 L62 -6.5 L52 0Z" fill="var(--fl1)"/><path d="M44 0 L58 6.5 L62 6.5 L52 0Z" fill="var(--fl2)"/>
-    <path d="M47 0 L60 -2 L60 2Z" fill="var(--fl1)" opacity=".8"/>
-    <rect x="52" y="-1.6" width="4" height="3.2" rx="1" fill="var(--bez2)"/></g>`;
+// NAYZA: uchi (0,0) da, sopi +x tomonga cho'zilgan. Po'lat barg shaklidagi tig', oltin halqa, yog'och sop
+function arrowG(x, y, rot, scale, id) {
+  return `<g ${id ? `id="${id}"` : ''} class="spr" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}" data-r="${rot.toFixed(4)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(rot * 180 / Math.PI).toFixed(1)}) scale(${scale || 1})">
+    <line x1="14" y1="0" x2="82" y2="0" stroke="rgba(0,0,0,.33)" stroke-width="3.4" transform="translate(1.6 2)"/>
+    <line x1="18" y1="0" x2="81" y2="0" stroke="var(--shaft)" stroke-width="2.7" stroke-linecap="round"/>
+    <line x1="25" y1="-.75" x2="78" y2="-.75" stroke="rgba(255,255,255,.28)" stroke-width=".7"/>
+    <rect x="78.5" y="-1.9" width="4.2" height="3.8" rx="1.3" fill="var(--bez2)"/>
+    <rect x="17.6" y="-2" width="6.6" height="4" rx=".8" fill="var(--bez2)"/>
+    <path d="M19.4 -2 V2 M21 -2 V2 M22.6 -2 V2" stroke="rgba(0,0,0,.35)" stroke-width=".45"/>
+    <path d="M0 0 C3.5 -2.3 8.6 -3.8 15 -1.8 L18 -1.5 L18 1.5 L15 1.8 C8.6 3.8 3.5 2.3 0 0Z" fill="var(--stl2)"/>
+    <path d="M0 0 C3.5 -2.3 8.6 -3.8 15 -1.8 L18 -1.5 L18 0Z" fill="var(--stl1)"/>
+    <line x1="1.5" y1="0" x2="17.5" y2="0" stroke="rgba(0,0,0,.28)" stroke-width=".5"/></g>`;
+}
+// tekkandan keyin nayza sopi tebranadi
+function wobble(g) {
+  if (!g) return;
+  const x = +g.dataset.x, y = +g.dataset.y, r = +g.dataset.r * 180 / Math.PI, t0 = performance.now();
+  const step = now => {
+    const u = (now - t0) / 900; if (u >= 1) { g.setAttribute('transform', `translate(${x} ${y}) rotate(${r.toFixed(1)})`); return; }
+    const a = 7 * Math.exp(-4.2 * u) * Math.sin(u * 2 * Math.PI * 5.5);
+    g.setAttribute('transform', `translate(${x} ${y}) rotate(${(r + a).toFixed(2)})`);
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 function targetSVG(day, tasks, skip) {
   const done = (tasks || []).filter(t => t.done);
@@ -489,46 +513,66 @@ function unlockAudio() { const a = audio(); if (!a) return; const b = a.createBu
 document.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
 document.addEventListener('mousedown', unlockAudio, { once: true });
 function noiseBuf(a, dur) { const n = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2); return b; }
-// zone 0 — tiniq jaranglagan zarb + oltin "dzing"; chetga tekkan sari bo'g'iq va past
+// NAYZA ZARBI: og'ir "tuk" + nishon taxtasining gumburlashi + sopning tebranib g'uvillashi.
+// Markazga tekkanda zarb eng tiniq, po'lat tig' jaranglaydi va oltin "dzing" qo'shiladi; chetga tekkan sari bo'g'iq va qisqa
 function playHit(zone) {
   if (!SOUND) return;
   const a = audio(); if (!a) return;
   const t = a.currentTime + 0.01, out = a.createDynamicsCompressor(); out.connect(a.destination);
-  const master = a.createGain(); master.gain.value = 0.9; master.connect(out);
-  const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = [16000, 9000, 6000, 4000, 2600, 1700][zone]; lp.connect(master);
-  // zarb (shovqin)
-  const ns = a.createBufferSource(); ns.buffer = noiseBuf(a, 0.05);
-  const bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = [4200, 3600, 3000, 2400, 1800, 1300][zone]; bp.Q.value = 0.9;
-  const ng = a.createGain(); ng.gain.setValueAtTime(0.9, t); ng.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
-  ns.connect(bp); bp.connect(ng); ng.connect(lp); ns.start(t);
-  // past "tuk" — nayza kirishi
+  const master = a.createGain(); master.gain.value = 1; master.connect(out);
+  const k = 1 - zone * 0.13;                                         // zarb kuchi
+  // 1) tig' kirishi — qisqa qarsillash
+  const cr = a.createBufferSource(); cr.buffer = noiseBuf(a, 0.025);
+  const hp = a.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1800;
+  const cg = a.createGain(); cg.gain.setValueAtTime(0.75 * k, t); cg.gain.exponentialRampToValueAtTime(0.001, t + 0.025);
+  cr.connect(hp); hp.connect(cg); cg.connect(master); cr.start(t);
+  // 2) og'ir "tuk" — taxta gumburlashi
   const th = a.createOscillator(), tg2 = a.createGain(); th.type = 'sine';
-  th.frequency.setValueAtTime(180, t); th.frequency.exponentialRampToValueAtTime(70, t + 0.09);
-  tg2.gain.setValueAtTime(0.55, t); tg2.gain.exponentialRampToValueAtTime(0.001, t + 0.12); th.connect(tg2); tg2.connect(lp); th.start(t); th.stop(t + 0.14);
-  // metall plastinka partiallari (garmonik emas)
-  const f0 = [740, 659, 587, 523, 440, 370][zone], dur = [2.2, 1.5, 1.05, 0.7, 0.45, 0.3][zone];
-  [[1, 0.42], [2.76, 0.24], [5.40, 0.13], [8.93, 0.07]].forEach(([m, g], k) => {
-    const o = a.createOscillator(), gg = a.createGain(); o.type = 'sine'; o.frequency.value = f0 * m * (1 + (Math.random() - 0.5) * 0.004);
-    const d = dur / (1 + k * 0.6);
-    gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(g, t + 0.004); gg.gain.exponentialRampToValueAtTime(0.0008, t + d);
-    o.connect(gg); gg.connect(lp); o.start(t); o.stop(t + d + 0.05);
-  });
-  if (zone === 0) {                                          // oltin "dzing"
-    [[2637, 0], [2651, 0.0], [3951, 0.11]].forEach(([f, dl], k) => {
-      const o = a.createOscillator(), gg = a.createGain(); o.type = 'sine'; o.frequency.value = f;
-      gg.gain.setValueAtTime(0, t + 0.09 + dl); gg.gain.linearRampToValueAtTime(k === 2 ? 0.05 : 0.09, t + 0.1 + dl); gg.gain.exponentialRampToValueAtTime(0.0006, t + 1.5 + dl);
-      o.connect(gg); gg.connect(master); o.start(t + 0.09 + dl); o.stop(t + 1.6 + dl);
+  th.frequency.setValueAtTime(150, t); th.frequency.exponentialRampToValueAtTime(48, t + 0.2);
+  tg2.gain.setValueAtTime(0.95 * k, t); tg2.gain.exponentialRampToValueAtTime(0.001, t + 0.24); th.connect(tg2); tg2.connect(master); th.start(t); th.stop(t + 0.26);
+  const bd = a.createBufferSource(); bd.buffer = noiseBuf(a, 0.12);
+  const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = [1100, 950, 850, 750, 650, 550][zone];
+  const bg = a.createGain(); bg.gain.setValueAtTime(0.85 * k, t); bg.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+  bd.connect(lp); lp.connect(bg); bg.connect(master); bd.start(t);
+  // 3) sopning tebranishi — "g'uvv-v-v" (amplituda to'lqinlanadi)
+  const dur = [1.0, 0.85, 0.7, 0.55, 0.42, 0.32][zone], f = [112, 106, 100, 94, 88, 82][zone];
+  const tw = a.createOscillator(); tw.type = 'triangle'; tw.frequency.setValueAtTime(f * 1.04, t + 0.02); tw.frequency.exponentialRampToValueAtTime(f, t + dur);
+  const tf = a.createBiquadFilter(); tf.type = 'lowpass'; tf.frequency.value = 900;
+  const env = a.createGain(); env.gain.setValueAtTime(0, t); env.gain.linearRampToValueAtTime(0.38 * k, t + 0.03); env.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  const am = a.createGain(); am.gain.value = 0.55;
+  const lfo = a.createOscillator(), depth = a.createGain(); lfo.frequency.setValueAtTime(17, t); lfo.frequency.linearRampToValueAtTime(11, t + dur); depth.gain.value = 0.45;
+  lfo.connect(depth); depth.connect(am.gain);
+  tw.connect(tf); tf.connect(am); am.connect(env); env.connect(master);
+  tw.start(t + 0.02); tw.stop(t + dur + 0.05); lfo.start(t); lfo.stop(t + dur + 0.05);
+  // 4) markaz: po'lat tig' jarangi + oltin "dzing"
+  if (zone <= 1) {
+    [[1980, 0.07, 0.7], [2970, 0.04, 0.5]].forEach(([fq, v, d]) => {
+      const o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.value = fq;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * (zone ? 0.5 : 1), t + 0.004); g.gain.exponentialRampToValueAtTime(0.0005, t + d);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + d + 0.05);
+    });
+  }
+  if (zone === 0) {
+    [[2637, 0], [2651, 0], [3951, 0.11]].forEach(([fq, dl], j) => {
+      const o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.value = fq;
+      g.gain.setValueAtTime(0, t + 0.12 + dl); g.gain.linearRampToValueAtTime(j === 2 ? 0.04 : 0.07, t + 0.13 + dl); g.gain.exponentialRampToValueAtTime(0.0006, t + 1.4 + dl);
+      o.connect(g); g.connect(master); o.start(t + 0.12 + dl); o.stop(t + 1.5 + dl);
     });
   }
 }
+// NAYZA OTISH: og'ir, past shuvillash — havoni yorib o'tadi
 function playWhoosh(dur) {
   if (!SOUND) return;
   const a = audio(); if (!a) return;
   const t = a.currentTime, s = a.createBufferSource(); s.buffer = noiseBuf(a, dur);
-  const f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.4;
-  f.frequency.setValueAtTime(500, t); f.frequency.exponentialRampToValueAtTime(2400, t + dur * 0.8);
-  const g = a.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + dur * 0.5); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  const f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 0.9;
+  f.frequency.setValueAtTime(260, t); f.frequency.exponentialRampToValueAtTime(1150, t + dur * 0.75); f.frequency.exponentialRampToValueAtTime(700, t + dur);
+  const g = a.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.6, t + dur * 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   s.connect(f); f.connect(g); g.connect(a.destination); s.start(t);
+  const o = a.createOscillator(), og = a.createGain(); o.type = 'sine';           // past g'uvillash
+  o.frequency.setValueAtTime(70, t); o.frequency.exponentialRampToValueAtTime(130, t + dur * 0.7);
+  og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.12, t + dur * 0.6); og.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(og); og.connect(a.destination); o.start(t); o.stop(t + dur + 0.05);
 }
 function playFanfare() {                                     // yutuq kuyi
   if (!SOUND) return;
@@ -604,8 +648,9 @@ async function flyArrow(k) {
   ov.setAttribute('viewBox', `0 0 ${innerWidth} ${innerHeight}`); ov.setAttribute('width', innerWidth); ov.setAttribute('height', innerHeight);
   ov.innerHTML = `<path id="trail" fill="none" stroke="rgba(240,205,110,.55)" stroke-width="2" stroke-linecap="round"/>${arrowG(sx, sy, 0, sc * 1.25, 'fa')}`;
   const fa = ov.querySelector('#fa'), trail = ov.querySelector('#trail');
-  const D = 560, t0 = performance.now(), pts = [];
-  hap('i', 'light'); playWhoosh(0.5);
+  if (btn) btn.style.visibility = 'hidden';
+  const D = 600, t0 = performance.now(), pts = [];
+  hap('i', 'medium'); playWhoosh(0.6);
   await new Promise(res => {
     const step = now => {
       let u = Math.min(1, (now - t0) / D); const e = u < 1 ? 1 - Math.pow(1 - u, 2.2) : 1;
@@ -624,10 +669,11 @@ async function flyArrow(k) {
   const g = document.querySelector('#home #arws');
   if (g && !g.querySelector(`.arw[data-k="${k}"]`)) {
     const rot = ARROW_DIR + (hsh(d.d + k + 'a') - 0.5) * 0.22;
-    g.insertAdjacentHTML('beforeend', `<g class="arw" data-k="${k}"><ellipse cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" rx="2.4" ry="1.7" fill="rgba(0,0,0,.6)"/>${arrowG(hx, hy, rot)}</g>`);
+    g.insertAdjacentHTML('beforeend', `<g class="arw" data-k="${k}"><ellipse cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" rx="2.6" ry="1.9" fill="rgba(0,0,0,.6)"/>${arrowG(hx, hy, rot)}</g>`);
+    wobble(g.querySelector(`.arw[data-k="${k}"] .spr`));
   }
   impact(t, ex, ey);
-  if (btn) { btn.className = 'shot hit zc' + t.zone; btn.innerHTML = t.acc + '%'; }
+  if (btn) { btn.className = 'shot hit zc' + t.zone; btn.innerHTML = t.acc + '%'; btn.style.visibility = ''; btn.animate && btn.animate([{ transform: 'scale(.4)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 380, easing: 'ease-out' }); }
   const sub = document.querySelector(`.trow[data-k="${k}"] .tm > span`);
   if (sub) sub.textContent = sub.textContent.replace(' · bajarildi', ' · ' + ZNAME[t.zone].toLowerCase());
   const seen = ls.get('seen', {}); seen[d.d + '|' + k] = 1; ls.set('seen', seen);
@@ -683,12 +729,13 @@ function renderHome() {
     const pending = skipNew.indexOf(t.k) >= 0;
     const sub = t.k === 'oral' ? (t.topic ? esc(t.topic) : 'ovozli javob') + ' · ~5 daq' : t.legacy ? t.n + ' ta savol' : t.n + ' ta · ~' + (t.est || 1) + ' daq' + (t.practice ? ' · mashq' : '');
     const right = t.done && !pending ? `<span class="shot hit zc${t.zone}">${t.acc}%</span>`
-      : t.done && pending ? `<span class="shot go"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>`
+      : t.done && pending ? `<span class="shot ready"><svg viewBox="0 0 24 24" class="nock"><path d="M20.5 20.5 L9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M3 3 C5.6 3.6 8.6 5.4 10.2 7.6 L7.6 10.2 C5.4 8.6 3.6 5.6 3 3Z" fill="currentColor"/><path d="M9.6 9.6 L11.6 11.6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" opacity=".55"/></svg></span>`
       : isT ? `<span class="shot go"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>` : `<span class="shot miss">—</span>`;
     const prog = !t.done && t.n > 1 && t.ans ? `<div class="pb"><i style="width:${Math.round(t.ans / t.n * 100)}%"></i></div>` : '';
-    const reason = t.done && !pending ? ' · ' + ZNAME[t.zone].toLowerCase() : t.done ? ' · bajarildi' : t.ans ? ' · ' + t.ans + '/' + t.n : '';
-    return `<button class="trow ${!isT && !t.done ? 'dim' : ''}" data-k="${t.k}" ${isT ? `onclick="startTask('${t.k}')"` : ''}>
-      <span class="ti">${ic}</span><span class="tm"><b>${esc(nm)}</b><span>${sub}${reason}</span>${prog}</span>${right}</button>`;
+    const reason = t.done && !pending ? ' · ' + ZNAME[t.zone].toLowerCase() : t.ans && !t.done ? ' · ' + t.ans + '/' + t.n : '';
+    const subTxt = pending ? '<span class="rdy">🔱 Otishga tayyor — bosing</span>' : `<span>${sub}${reason}</span>`;
+    return `<button class="trow ${!isT && !t.done ? 'dim' : ''} ${pending ? 'ready' : ''}" data-k="${t.k}" ${isT ? `onclick="${pending ? 'fireArrow' : 'startTask'}('${t.k}')"` : ''}>
+      <span class="ti">${ic}</span><span class="tm"><b>${esc(nm)}</b>${subTxt}${prog}</span>${right}</button>`;
   }).join('');
   if (!d.tasks.length) tasksHtml = `<div class="card" style="text-align:center"><div style="font-size:34px">✦</div><h2 style="margin:6px 0">${isT ? 'Bugun reja yo\'q' : 'Bu kuni mashg\'ulot bo\'lmagan'}</h2><p class="hint">${isT ? 'Yangi mavzu qo\'shing yoki botda mashq qiling.' : 'Boshqa kunni tanlang.'}</p></div>`;
   const nx = d0.next;
@@ -698,7 +745,7 @@ function renderHome() {
     <div class="tomo">${tom.tasks.map(t => `<span>${esc(t.title)}${t.k === 'oral' ? '' : ' · ' + t.n}</span>`).join('')}</div>
     ${tom.spill ? `<div class="hint" style="margin-top:8px">Yana ${tom.spill} ta kartochka vaqtga sig'madi — keyingi kunlarga taqsimlanadi.</div>` : ''}</div>` : '';
   const fullHtml = d.full && d.tasks.length && !skipNew.length ? `<div class="fullbar">🏆 <span>${isT ? 'Bugungi reja to\'liq bajarildi!' : 'Bu kungi reja to\'liq bajarilgan'}</span></div>` : '';
-  const pastInfo = !isT && d.cnt ? `<div class="card"><div class="row between"><h2>${fmtD(d.d)}</h2><span class="hint">${d.cnt} ta savol</span></div><div class="hint" style="margin-top:6px">Aniqlik ${d.acc}% · ${st.arrows} ta o'q${d.center ? ' · ' + d.center + ' tasi markazda' : ''}</div></div>` : '';
+  const pastInfo = !isT && d.cnt ? `<div class="card"><div class="row between"><h2>${fmtD(d.d)}</h2><span class="hint">${d.cnt} ta savol</span></div><div class="hint" style="margin-top:6px">Aniqlik ${d.acc}% · ${st.arrows} ta nayza${d.center ? ' · ' + d.center + ' tasi markazda' : ''}</div></div>` : '';
   $('#home').innerHTML = `
     <div class="hdr">
       <div class="avatar">${esc((d0.name || 'A')[0].toUpperCase())}</div>
@@ -713,11 +760,12 @@ function renderHome() {
     </div>
     <div class="dlabel">${isT ? '‹ suring — boshqa kun ›' : fmtD(d.d) + (d.d > todayKey() ? '' : '')}</div>
     ${fullHtml}${nextHtml}
+    ${skipNew.length ? `<div class="readybar">🔱 <b>${skipNew.length} ta nayza</b> otishga tayyor — oltin tugmani bosing</div>` : ''}
     <div class="tlist">${tasksHtml}</div>
     ${pastInfo}${tomHtml}`;
   updateSide(skipNew);
   bindSwipe($('#hero'));
-  if (isT && skipNew.length && !BUSY) playPending(skipNew);
+  READY = skipNew.slice();
 }
 function avgZone(h) { const a = h.tasks.filter(t => t.done); return a.length ? Math.round(a.reduce((s, t) => s + t.zone, 0) / a.length) : 5; }
 function updateSide(skip) {
@@ -727,17 +775,29 @@ function updateSide(skip) {
   const done = tasks.filter(t => t.done), est = d.tasks.filter(t => !t.done).reduce((a, t) => a + (t.k === 'oral' ? 5 : t.est || 1), 0);
   const acc = done.length ? Math.round(done.reduce((a, t) => a + t.acc, 0) / done.length) : null;
   el.innerHTML = `<div class="sv"><b>${acc === null ? '—' : acc + '%'}</b><span>Aniqlik</span></div>
-    <div class="sv"><b>${done.length}<span style="font-size:15px;color:var(--hint)"> / ${tasks.length}</span></b><span>O'qlar</span></div>
+    <div class="sv"><b>${done.length}<span style="font-size:15px;color:var(--hint)"> / ${tasks.length}</span></b><span>Nayzalar</span></div>
     <div class="sv"><b>${d.d === todayKey() ? (est ? '~' + est : '✓') : (d.center || 0)}</b><span>${d.d === todayKey() ? (est ? 'daqiqa qoldi' : 'tugadi') : 'markazda'}</span></div>`;
 }
-async function playPending(list) {
-  BUSY = true;
-  try {
-    await sleep(450);
-    for (const k of list) { await flyArrow(k); }
+// Bajarilgan vazifaning o'qi "tayyor" bo'lib turadi — foydalanuvchi bosganda otiladi
+let READY = [];
+async function fireArrow(k) {
+  if (BUSY || READY.indexOf(k) < 0) return;
+  BUSY = true; unlockAudio();
+  const row = document.querySelector(`.trow[data-k="${k}"]`);
+  if (row) { row.classList.remove('ready'); row.onclick = null; row.removeAttribute('onclick'); }
+  try { await flyArrow(k); } finally { BUSY = false; }
+  READY = READY.filter(x => x !== k);
+  if (row) {
+    row.setAttribute('onclick', `startTask('${k}')`);
+    const t = DASH.plan.tasks.find(x => x.k === k), rd = row.querySelector('.rdy');
+    if (rd && t) { const sp = document.createElement('span'); sp.textContent = (t.k === 'oral' ? (t.topic || 'ovozli javob') : t.n + ' ta') + ' · ' + ZNAME[t.zone].toLowerCase(); rd.replaceWith(sp); }
+  }
+  const bar = document.querySelector('.readybar');
+  if (bar) { if (READY.length) bar.innerHTML = `🔱 <b>${READY.length} ta nayza</b> otishga tayyor — oltin tugmani bosing`; else bar.remove(); }
+  if (!READY.length) {
     if (DASH.plan.full) { await sleep(300); renderHome(); toast('🏆 Bugungi reja to\'liq bajarildi!'); sparks(innerWidth / 2, 160, 0, { n: 60, ring: true, ringR: 120 }); }
-  } finally { BUSY = false; }
-  await celebrate();
+    await celebrate();
+  }
 }
 function pickDay(k) {
   if (k === DAY || BUSY) return;
@@ -868,7 +928,7 @@ function renderAch() {
     }).join('')}</div>
     <div class="card recs" style="margin-top:12px"><h2 style="margin-bottom:6px">🏆 Rekordlar</h2>
       <div class="rw"><span class="e">🔥</span><span class="n">Eng uzun seriya</span><b>${r.streak || 0} kun</b></div>
-      <div class="rw"><span class="e">🎯</span><span class="n">Bir kunda markazga</span><b>${r.center || 0} o'q</b></div>
+      <div class="rw"><span class="e">🎯</span><span class="n">Bir kunda markazga</span><b>${r.center || 0} nayza</b></div>
       <div class="rw"><span class="e">🎙</span><span class="n">Eng yuqori og'zaki baho</span><b>${r.oral || 0}</b></div>
       <div class="rw"><span class="e">✦</span><span class="n">Eng aniq kun</span><b>${r.acc || 0}%</b></div>
       <div class="rw"><span class="e">📚</span><span class="n">Bir kunda savol</span><b>${r.answers || 0}</b></div></div>`;
@@ -905,7 +965,7 @@ async function celebrate() {
   ls.set('ach', cur);
   const pr = ls.get('rec', {}), r = DASH.records || {}, msg = [];
   if (r.streak > (pr.streak || 0) && r.streak > 1) msg.push('🔥 eng uzun seriya: ' + r.streak + ' kun');
-  if (r.center > (pr.center || 0) && r.center > 1) msg.push('🎯 bir kunda markazga ' + r.center + ' o\'q');
+  if (r.center > (pr.center || 0) && r.center > 1) msg.push('🎯 bir kunda markazga ' + r.center + ' nayza');
   if (r.oral > (pr.oral || 0) && pr.oral) msg.push('🎙 og\'zaki: ' + r.oral);
   if (r.answers > (pr.answers || 0) && pr.answers) msg.push('📚 bir kunda ' + r.answers + ' savol');
   ls.set('rec', r);
@@ -1252,14 +1312,14 @@ function finishTask(pct) {
     <div style="display:flex;justify-content:center;margin-top:10px">${ring(pct, pct + '%', 'aniqlik', 170, 12)}</div>
     <div class="zonepred">${pred}</div>
     <div class="st3"><div><span class="hint">To'g'ri</span><b style="color:var(--good)">${S.ok}</b></div><div><span class="hint">Xato</span><b style="color:var(--bad)">${S.n - S.ok}</b></div></div>
-    <button class="pill shoot" id="shootBtn" onclick="shootBack()">🏹 Nishonga otish</button>
+    <button class="pill shoot" id="shootBtn" onclick="shootBack()">🔱 Nayzani olib, nishonga qaytish</button>
     <p class="hint" id="saveMsg" style="margin-top:12px">Natijalar saqlanmoqda…</p></div>`;
   animate($('#study'));
   hap('n', 'success');
   flush().then(r => { const m = $('#saveMsg'); if (m) m.textContent = r && r.ok ? '✓ Saqlandi' : DEMO ? '' : '⚠️ Internet uzildi — keyingi safar saqlanadi'; });
 }
 async function shootBack() {
-  const b = $('#shootBtn'); if (b) { b.textContent = '🏹 …'; b.onclick = null; }
+  const b = $('#shootBtn'); if (b) { b.textContent = '🔱 …'; b.onclick = null; }
   unlockAudio();
   await flush();
   S = null;
@@ -1338,8 +1398,8 @@ function demoApi(action, params) {
     hist.push(plan);
     const A = (c, i, n, d, t, u, tier, cur, best, streak) => ({ c, i, n, d, t, u, tier, max: t.length, cur, best, need: tier < t.length ? t[tier] : null, streak: !!streak, dates: tier ? { 1: key(day(9)), 2: key(day(2)) } : {} });
     const ach = [A('mergan', '🎯', 'Mergan', 'Ketma-ket kunlar aniqlik 90% dan yuqori', [3, 7, 14], 'kun', 1, 2, 5, 1), A('seriya', '🔥', 'Seriya', 'Kunlik reja ketma-ket to\'liq bajarildi', [7, 30, 100], 'kun', 1, 12, 12, 1),
-      A('toza', '◎', 'Toza nishon', 'Hamma o\'qlar ichki halqalarda', [1, 5, 20], 'kun', 2, 6, 6), A('mukammal', '✦', 'Mukammal kun', 'Hamma o\'qlar markazda', [1, 5, 15], 'kun', 1, 2, 2),
-      A('oqdon', '🏹', 'To\'liq o\'qdon', 'Markazga tekkan o\'qlar jami', [10, 50, 200], 'o\'q', 1, 38, 38), A('notiq', '🎙', 'Notiq', 'Og\'zaki javoblarda ketma-ket 85+', [3, 5, 10], 'javob', 0, 2, 2, 1),
+      A('toza', '◎', 'Toza nishon', 'Hamma nayzalar ichki halqalarda', [1, 5, 20], 'kun', 2, 6, 6), A('mukammal', '✦', 'Mukammal kun', 'Hamma nayzalar markazda', [1, 5, 15], 'kun', 1, 2, 2),
+      A('oqdon', '🔱', 'Markaz ustasi', 'Markazga tekkan nayzalar jami', [10, 50, 200], 'nayza', 1, 38, 38), A('notiq', '🎙', 'Notiq', 'Og\'zaki javoblarda ketma-ket 85+', [3, 5, 10], 'javob', 0, 2, 2, 1),
       A('klinik', '🩺', 'Klinitsist', 'Klinik masalalar ketma-ket to\'g\'ri', [10, 25, 50], 'masala', 1, 14, 14, 1), A('ustoz', '🧠', 'Mavzu ustasi', 'O\'zlashtirilishi 90% ga yetgan mavzular', [1, 3, 5], 'mavzu', 0, 0, 0),
       A('yengdi', '💪', 'Qiyinni yengdi', 'Qiyin kartochka 3 marta ketma-ket eslandi', [1, 5, 15], 'kartochka', 1, 2, 2), A('erta', '🌅', 'Erta qush', 'Reja 9:00 gacha bajarilgan kunlar', [5, 15, 40], 'kun', 1, 7, 7),
       A('qaytish', '↩️', 'Qaytish', 'O\'tkazib yuborilgan kundan keyin reja bajarildi', [1, 3, 10], 'marta', 2, 4, 4), A('yuzlik', '📚', 'Yuzlik', 'Bir kunda 100+ savol', [1, 5, 20], 'kun', 0, 0, 0),
