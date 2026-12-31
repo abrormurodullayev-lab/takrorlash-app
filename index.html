@@ -7,10 +7,17 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{--r:22px;--good:#3fb950;--warn:#e0a32a;--bad:#ef5350}
-[data-theme="dark"]{--bg:#0c0c0e;--card:#17171a;--card2:#1f1f23;--line:rgba(255,255,255,.07);--text:#f3f1ec;--hint:#8e8b85;
-  --gold:#d6b36a;--gold2:#f0d79b;--goldsoft:rgba(214,179,106,.15);--pill:#f3f1ec;--pillt:#121212;--shadow:none}
-[data-theme="light"]{--bg:#f4f1ea;--card:#ffffff;--card2:#f7f4ed;--line:rgba(0,0,0,.06);--text:#17150f;--hint:#8b8579;
-  --gold:#a8842f;--gold2:#c8a14e;--goldsoft:rgba(168,132,47,.12);--pill:#17150f;--pillt:#ffffff;--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.04)}
+[data-theme="dark"]{--bg:#0d0b0c;--card:#17141a;--card2:#221e24;--line:rgba(255,235,220,.08);--text:#f4ede3;--hint:#958a80;
+  --gold:#e2503b;--gold2:#ff8a6c;--goldsoft:rgba(226,80,59,.15);--pill:#f4ede3;--pillt:#141012;--shadow:none}
+[data-theme="light"]{--bg:#f2eadc;--card:#fbf6ec;--card2:#eee4d2;--line:rgba(60,30,10,.09);--text:#1a1412;--hint:#857767;
+  --gold:#b52f24;--gold2:#d9473a;--goldsoft:rgba(181,47,36,.12);--pill:#1a1412;--pillt:#fbf6ec;--shadow:0 1px 2px rgba(60,30,10,.05),0 6px 20px rgba(60,30,10,.06)}
+/* ninja foni: tungi tush va xira tog'lar */
+html[data-theme="dark"]{background:radial-gradient(120% 60% at 50% -10%,#2a1416 0%,transparent 60%) fixed,#0d0b0c}
+html[data-theme="light"]{background:radial-gradient(120% 60% at 50% -10%,#f7d9c8 0%,transparent 60%) fixed,#f2eadc}
+html body{background:transparent}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:260px;pointer-events:none;z-index:-1;opacity:.5;
+  background:no-repeat center top/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 260' preserveAspectRatio='none'%3E%3Ccircle cx='318' cy='62' r='30' fill='%23c8372d' opacity='.55'/%3E%3Cpath d='M0 210 L60 150 L95 178 L150 112 L205 170 L245 138 L300 190 L345 150 L400 196 V260 H0Z' fill='%23000' opacity='.28'/%3E%3Cpath d='M0 232 L70 190 L130 214 L190 176 L250 218 L320 186 L400 222 V260 H0Z' fill='%23000' opacity='.32'/%3E%3C/svg%3E")}
+[data-theme="light"] body::before{opacity:.22}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body{padding-bottom:92px;min-height:100vh}
@@ -154,9 +161,9 @@ body.study nav{display:none}
 .skel{background:linear-gradient(90deg,var(--card),var(--card2),var(--card));background-size:200% 100%;animation:sk 1.2s infinite;border-radius:var(--r);height:120px;margin-bottom:12px}
 @keyframes sk{to{background-position:-200% 0}}
 /* ===== v12: nishon, nayzalar, yutuqlar ===== */
-[data-theme="dark"]{--z5:#17130f;--z4:#2b241b;--z3:#191510;--z2:#30281d;--z1:#4a3b26;--zl:rgba(222,186,112,.7);--bez1:#f3dc9c;--bez2:#8a6420;--bez3:#3a2a12;--shaft:#e9dcc0;--fl1:#d6b36a;--fl2:#8c6a2a}
-[data-theme="light"]{--z5:#f6f0e4;--z4:#e2d3b6;--z3:#f3ebdc;--z2:#d8c39c;--z1:#bb9a63;--zl:rgba(120,88,30,.55);--bez1:#f6e2a6;--bez2:#a8842f;--bez3:#5a4015;--shaft:#5b4a33;--fl1:#b08a3a;--fl2:#6d521d}
-.zc0{--zc:#f0cd6e}.zc1{--zc:#d9aa52}.zc2{--zc:#bf8a40}.zc3{--zc:#9a7246}.zc4{--zc:#7a6450}.zc5{--zc:#64584c}
+[data-theme="dark"]{--z5:#3b2817;--z4:#5b3f24;--z3:#412d1a;--z2:#67492b;--z1:#4d351f;--zl:rgba(8,6,5,.9);--bez1:#d9c093;--bez2:#8f6b3d;--bez3:#2a1c0f;--stl1:#eef0f2;--stl2:#7d858e;--wrap:#2b1f2a;--hole:#14100e}
+[data-theme="light"]{--z5:#c79f70;--z4:#e2c194;--z3:#cfa878;--z2:#e8cb9f;--z1:#d4af80;--zl:rgba(30,18,10,.88);--bez1:#e9d3a8;--bez2:#9c7843;--bez3:#3d2a14;--stl1:#f4f6f8;--stl2:#5f6870;--wrap:#3a2533;--hole:#2a1d12}
+.zc0{--zc:#e2462f}.zc1{--zc:#c9603f}.zc2{--zc:#a8714b}.zc3{--zc:#867058}.zc4{--zc:#6c6359}.zc5{--zc:#575250}
 .hdr{display:flex;align-items:center;gap:10px}
 .hdr .sp{flex:1}
 .ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--hint)}
@@ -168,7 +175,7 @@ body.study nav{display:none}
 .dstrip .dd i.z{background:var(--zc)}
 .dstrip .dd.on{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
 .dstrip .dd.on b{color:var(--gold)}
-.dstrip .dd.tmr{border:1px dashed rgba(214,179,106,.5)}
+.dstrip .dd.tmr{border:1px dashed rgba(214,70,52,.5)}
 .dstrip .dd i.plus{width:auto;height:auto;background:none;color:var(--gold);font-style:normal;font-size:12px;line-height:6px;font-weight:700}
 .hero{position:relative;display:flex;align-items:center;gap:6px;margin:4px -6px 6px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .tgw{position:relative;width:212px;height:212px;flex:none}
@@ -198,24 +205,24 @@ body.study nav{display:none}
 .shot{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;position:relative}
 .shot.go{border:1.5px solid var(--gold);color:var(--gold)}
 .shot.go svg{width:18px;height:18px;fill:currentColor;margin-left:2px}
-.shot.hit{background:var(--zc);color:#1a140a;box-shadow:0 0 0 3px color-mix(in srgb,var(--zc) 25%,transparent)}
+.shot.hit{background:var(--zc);color:#fff7f1;box-shadow:0 0 0 3px color-mix(in srgb,var(--zc) 25%,transparent)}
 .shot.go{border-color:var(--line);color:var(--text)}
-.shot.ready{background:radial-gradient(circle at 35% 30%,#fff3c8,#e6b552 55%,#9a691c);color:#2a1a04;animation:rdyP 1.5s ease-out infinite}
+.shot.ready{background:radial-gradient(circle at 35% 30%,#ffb19c,#d93d2a 55%,#7d150c);color:#fff6ef;animation:rdyP 1.5s ease-out infinite}
 .shot.ready .nock{width:26px;height:26px;margin:0;fill:none;animation:nock 1.5s ease-in-out infinite}
-@keyframes rdyP{0%{box-shadow:0 0 0 0 rgba(240,200,100,.7)}70%{box-shadow:0 0 0 13px rgba(240,200,100,0)}100%{box-shadow:0 0 0 0 rgba(240,200,100,0)}}
+@keyframes rdyP{0%{box-shadow:0 0 0 0 rgba(235,90,66,.7)}70%{box-shadow:0 0 0 13px rgba(235,90,66,0)}100%{box-shadow:0 0 0 0 rgba(235,90,66,0)}}
 @keyframes nock{0%,100%{transform:translate(0,0)}45%{transform:translate(2.5px,2.5px)}60%{transform:translate(-1px,-1px)}}
-.trow.ready{border-color:rgba(214,179,106,.65);background:linear-gradient(100deg,rgba(214,179,106,.16),var(--card) 60%)}
+.trow.ready{border-color:rgba(214,70,52,.65);background:linear-gradient(100deg,rgba(214,70,52,.16),var(--card) 60%)}
 .trow .rdy{font-size:12.5px;color:var(--gold);font-weight:600}
-.readybar{display:block;line-height:1.4;padding:11px 14px;border-radius:16px;margin-bottom:10px;font-size:13.5px;background:rgba(214,179,106,.12);border:1px dashed rgba(214,179,106,.55);animation:fade .3s}
+.readybar{display:block;line-height:1.4;padding:11px 14px;border-radius:16px;margin-bottom:10px;font-size:13.5px;background:rgba(214,70,52,.12);border:1px dashed rgba(214,70,52,.55);animation:fade .3s}
 .shot.miss{border:1.5px dashed var(--line);color:var(--hint);font-weight:500}
 .trow.dim{opacity:.55}
 .tomo{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tomo span{font-size:12px;padding:5px 10px;border-radius:99px;background:var(--card2);color:var(--text)}
-.fullbar{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:18px;margin-bottom:12px;background:linear-gradient(120deg,rgba(214,179,106,.22),rgba(214,179,106,.06));border:1px solid rgba(214,179,106,.45);font-weight:600}
+.fullbar{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:18px;margin-bottom:12px;background:linear-gradient(120deg,rgba(214,70,52,.22),rgba(214,70,52,.06));border:1px solid rgba(214,70,52,.45);font-weight:600}
 /* uchish qatlami */
 #fly{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:visible}
 #spark{position:fixed;inset:0;pointer-events:none;z-index:51}
-.pfloat{position:fixed;z-index:52;pointer-events:none;font-weight:800;font-size:20px;color:var(--gold2);text-shadow:0 2px 10px rgba(0,0,0,.45);transform:translate(-50%,-50%);animation:pf 1.4s ease-out forwards}
+.pfloat{position:fixed;z-index:52;pointer-events:none;font-weight:800;font-size:20px;color:#fff4ec;text-shadow:0 2px 10px rgba(0,0,0,.45);transform:translate(-50%,-50%);animation:pf 1.4s ease-out forwards}
 @keyframes pf{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}15%{opacity:1;transform:translate(-50%,-70%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-190%) scale(1)}}
 /* pastki oyna va bildirishnoma */
 .shade{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;opacity:0;transition:opacity .25s}
@@ -234,7 +241,7 @@ body.study nav{display:none}
 .mcal .h{text-align:center;font-size:12px;color:var(--hint)}
 .mcal button,.mcal .e{aspect-ratio:1;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:14px;background:var(--card2);color:var(--hint)}
 .mcal .e{background:transparent}
-.mcal button.z{background:var(--zc);color:#1a140a;font-weight:700}
+.mcal button.z{background:var(--zc);color:#fff7f1;font-weight:700}
 .mcal button.t{outline:2px solid var(--gold);outline-offset:-2px}
 .mcal button.s{box-shadow:0 0 0 3px var(--text)}
 /* yutuqlar */
@@ -257,17 +264,17 @@ body.study nav{display:none}
 .tiers .tr .n{flex:1}
 .tiers .tr.lock .md{filter:grayscale(1) opacity(.35)}
 /* tantana */
-#cer{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:radial-gradient(circle at 50% 42%,rgba(60,44,14,.92),rgba(5,4,2,.97) 70%);opacity:0;transition:opacity .35s;color:#f7ecd2}
+#cer{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:radial-gradient(circle at 50% 42%,rgba(80,18,12,.93),rgba(6,4,4,.97) 70%);opacity:0;transition:opacity .35s;color:#f7ecd2}
 #cer.on{opacity:1}
-#cer .rays{position:absolute;left:50%;top:40%;width:620px;height:620px;margin:-310px 0 0 -310px;background:repeating-conic-gradient(rgba(255,214,120,.16) 0 7deg,transparent 7deg 18deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 18%,transparent 62%);mask:radial-gradient(circle,#000 18%,transparent 62%);animation:spin 18s linear infinite}
+#cer .rays{position:absolute;left:50%;top:40%;width:620px;height:620px;margin:-310px 0 0 -310px;background:repeating-conic-gradient(rgba(255,120,90,.15) 0 7deg,transparent 7deg 18deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 18%,transparent 62%);mask:radial-gradient(circle,#000 18%,transparent 62%);animation:spin 18s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 #cer .big{position:relative;width:190px;height:190px;animation:medal 1.25s cubic-bezier(.2,1.3,.4,1) both}
 @keyframes medal{0%{transform:perspective(600px) rotateY(-720deg) scale(.1);opacity:0}60%{opacity:1}100%{transform:perspective(600px) rotateY(0) scale(1)}}
-#cer .k{position:relative;margin-top:22px;font-size:12px;letter-spacing:3px;color:#e9c46a;font-weight:700;animation:up .6s .7s both}
+#cer .k{position:relative;margin-top:22px;font-size:12px;letter-spacing:3px;color:#ff8a70;font-weight:700;animation:up .6s .7s both}
 #cer h1{position:relative;font-size:30px;margin:8px 0 4px;color:#fff6dd;animation:up .6s .85s both}
 #cer .tn{position:relative;font-weight:700;animation:up .6s .95s both}
 #cer p{position:relative;max-width:300px;color:#cdbf9f;font-size:14px;animation:up .6s 1.05s both}
-#cer .pill{position:relative;max-width:260px;margin-top:22px;background:linear-gradient(180deg,#f6dc93,#c9962f);color:#241703;animation:up .6s 1.2s both}
+#cer .pill{position:relative;max-width:260px;margin-top:22px;background:linear-gradient(180deg,#ef6a50,#a9261b);color:#fff7f1;animation:up .6s 1.2s both}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 /* mavzular xaritasi */
 .tmap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 6px;margin-top:12px}
@@ -278,25 +285,25 @@ body.study nav{display:none}
 .reex b{color:#b98be0}
 .tag.hard{color:#b98be0;background:rgba(185,139,224,.13)}
 .studydone .zonepred{font-size:14px;color:var(--gold);font-weight:600;margin-top:6px}
-.shoot{background:linear-gradient(180deg,#f6dc93,#c9962f);color:#241703;font-size:17px}
+.shoot{background:linear-gradient(180deg,#ef6a50,#a9261b);color:#fff7f1;font-size:17px}
 /* v13: terilar, kombo, tortish, kun kartochkasi */
-:root{--c0a:#fff4c8;--c0b:#e8c066;--c0c:#8f6420}
-[data-skin="kumush"]{--z5:#14171b;--z4:#262b31;--z3:#171a1f;--z2:#2c3238;--z1:#454d56;--zl:rgba(214,224,236,.6);--bez1:#ffffff;--bez2:#9aa3ad;--bez3:#3a4048;--c0a:#ffffff;--c0b:#cfd6de;--c0c:#6d7680;--fl1:#cfd6de;--fl2:#7d8794}
-[data-skin="chempion"]{--z5:#070707;--z4:#141210;--z3:#080808;--z2:#17140f;--z1:#221d14;--zl:rgba(255,206,92,.95);--bez1:#fff0b8;--bez2:#c99a2e;--bez3:#4a3507;--c0a:#fffbe6;--c0b:#ffd24a;--c0c:#a86a00;--fl1:#ffd24a;--fl2:#a8731c;--shaft:#f3e6c4}
-[data-skin="chempion"] svg.tgt{filter:drop-shadow(0 0 14px rgba(255,200,80,.28))}
+:root{--c0a:#ff9a80;--c0b:#d63b28;--c0c:#7a140b}
+[data-skin="kumush"]{--z5:#121418;--z4:#23272d;--z3:#15171b;--z2:#2a2f36;--z1:#1c1f24;--zl:rgba(220,228,238,.75);--bez1:#f4f6f8;--bez2:#8c949e;--bez3:#25292e;--c0a:#ffffff;--c0b:#c9d1da;--c0c:#59626c}
+[data-skin="chempion"]{--z5:#070606;--z4:#15110d;--z3:#090807;--z2:#1a150f;--z1:#0f0c09;--zl:rgba(255,200,80,.95);--bez1:#fff0b8;--bez2:#c99a2e;--bez3:#3a2905;--c0a:#ffe9a8;--c0b:#e0a52a;--c0c:#7a4a00;--stl1:#fff4d0;--stl2:#c49a3a}
+[data-skin="chempion"] svg.tgt{filter:drop-shadow(0 0 14px rgba(255,190,70,.3))}
 .skinsel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 18px}
 .skinsel button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
-.skinsel button.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(214,179,106,.35)}
+.skinsel button.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(214,70,52,.35)}
 .skinsel button.lock .mt{filter:grayscale(1) opacity(.4)}
 .skinsel .mt{width:70px;height:70px}
 .skinsel .mt svg{width:100%;height:100%}
 .skinsel b{font-size:13px}.skinsel span{font-size:11px;color:var(--hint)}
 .combo{position:fixed;z-index:55;pointer-events:none;transform:translate(-50%,-50%);text-align:center;animation:cmb 1.6s cubic-bezier(.2,1.4,.4,1) forwards}
-.combo b{display:block;font-size:54px;font-weight:900;line-height:1;color:#ffe08a;text-shadow:0 0 18px rgba(255,190,60,.8),0 3px 0 #8a5a10}
-.combo span{font-size:15px;font-weight:800;letter-spacing:3px;color:#fff3c8;text-shadow:0 0 10px rgba(255,170,40,.9)}
+.combo b{display:block;font-size:58px;font-weight:900;font-style:italic;font-family:Georgia,'Times New Roman',serif;line-height:1;color:#fff4ec;text-shadow:0 0 16px rgba(230,60,40,.9),3px 3px 0 #9c1d12}
+.combo span{font-size:15px;font-weight:800;letter-spacing:3px;color:#fff;background:#c8372d;padding:2px 10px;border-radius:3px;box-shadow:2px 2px 0 rgba(0,0,0,.5)}
 @keyframes cmb{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}35%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-95%) scale(1)}}
 .trow.pulling{transform:none!important;border-color:var(--gold)}
-.trow.pulling .shot.ready{animation:none;box-shadow:0 0 0 6px rgba(240,200,100,.35)}
+.trow.pulling .shot.ready{animation:none;box-shadow:0 0 0 6px rgba(235,90,66,.35)}
 .trow .rdy small{font-weight:500;color:var(--hint)}
 #dcard{position:fixed;inset:0;z-index:85;background:rgba(4,3,2,.88);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;transition:opacity .3s}
 #dcard.on{opacity:1}
@@ -307,6 +314,81 @@ body.study nav{display:none}
 #dcard .dc-btns .pill{flex:1}
 .fullbar{width:100%;text-align:left;cursor:pointer}
 .fullbar .go{margin-left:auto;font-size:13px;color:var(--gold)}
+/* qobiliyatlar */
+.tgw .aura{position:absolute;inset:-16px;border-radius:50%;pointer-events:none;z-index:0}
+.tgw svg.tgt{position:relative;z-index:1}
+.aura.a1{background:conic-gradient(from 0deg,transparent 0 10%,rgba(226,70,47,.45) 22%,transparent 36%,rgba(226,70,47,.3) 60%,transparent 74%);filter:blur(5px);animation:spin 7s linear infinite}
+.aura.a2{background:conic-gradient(from 0deg,transparent 0 6%,rgba(255,90,60,.7) 18%,transparent 30%,rgba(255,120,70,.6) 52%,transparent 64%,rgba(255,90,60,.55) 84%,transparent 94%);filter:blur(6px);animation:spin 4.5s linear infinite}
+.aura.a3{inset:-26px;background:radial-gradient(circle,transparent 50%,rgba(255,120,40,.55) 60%,rgba(255,60,30,.25) 68%,transparent 74%),conic-gradient(from 0deg,rgba(255,170,60,.0),rgba(255,90,40,.75),rgba(255,200,90,.2),rgba(255,70,40,.8),rgba(255,170,60,0));filter:blur(7px);animation:spin 3s linear infinite,flick .18s ease-in-out infinite alternate}
+@keyframes flick{from{opacity:.75;transform:scale(.985)}to{opacity:1;transform:scale(1.02)}}
+.tgw.insight svg.tgt{filter:grayscale(1) brightness(.55) sepia(1) hue-rotate(155deg) saturate(2.6) contrast(1.2);transition:filter .35s}
+.tgw svg.ins{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:visible;animation:fade .3s}
+.tgw svg.ins .scan{transform-origin:100px 100px;transform-box:view-box;animation:spin 2.4s linear infinite}
+.tgw svg.ins .ip{cursor:pointer}
+.tgw svg.ins .ip.weak circle:nth-child(3){animation:blink 1s ease-in-out infinite}
+@keyframes blink{50%{opacity:0}}
+.stamp-fx{position:fixed;z-index:56;pointer-events:none;transform:translate(-50%,-50%);animation:stampIn .36s cubic-bezier(.5,0,.9,.4) forwards}
+@keyframes stampIn{from{opacity:0;transform:translate(-50%,-50%) scale(2.6) rotate(8deg)}to{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
+.mcal button.seal{position:relative}
+.mcal button.seal::after{content:"完";position:absolute;right:-3px;top:-4px;width:15px;height:15px;border-radius:2px;background:#c8372d;color:#fff;font-size:10px;line-height:15px;font-family:serif;transform:rotate(-12deg)}
+.inbtn{font-size:12px;color:var(--gold);margin-left:8px;padding:3px 9px;border:1px solid var(--goldsoft);border-radius:99px}
+/* fon aurasi — kunning natijasiga qarab */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:0;transition:opacity 1.2s}
+html[data-aura] body::after{opacity:1;animation:auraP 4s ease-in-out infinite}
+html[data-aura="0"] body::after{background:radial-gradient(90% 55% at 50% 26%,rgba(230,40,28,.34),transparent 70%),radial-gradient(60% 40% at 50% 100%,rgba(200,30,20,.18),transparent 70%)}
+html[data-aura="1"] body::after{background:radial-gradient(90% 55% at 50% 26%,rgba(240,110,40,.28),transparent 70%)}
+html[data-aura="2"] body::after{background:radial-gradient(90% 55% at 50% 26%,rgba(220,160,70,.22),transparent 70%)}
+html[data-aura="3"] body::after{background:radial-gradient(90% 55% at 50% 26%,rgba(90,120,180,.22),transparent 70%)}
+html[data-aura="4"] body::after,html[data-aura="5"] body::after{background:radial-gradient(90% 55% at 50% 26%,rgba(120,120,135,.18),transparent 70%)}
+@keyframes auraP{0%,100%{opacity:.75}50%{opacity:1}}
+/* Ninja Academy */
+svg.ninja{width:100%;height:100%;display:block;overflow:visible}
+svg.ninja .njtail{transform-box:fill-box;transform-origin:0% 50%;animation:njw 1.6s ease-in-out infinite}
+svg.ninja .njflame{animation:flick .22s ease-in-out infinite alternate}
+svg.ninja .njaura{animation:auraP 3s ease-in-out infinite}
+@keyframes njw{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+.njcard{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:center;margin-top:14px}
+.njbig{width:130px;height:160px;animation:njb 3.2s ease-in-out infinite}
+@keyframes njb{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.njrank{font-size:22px;margin:2px 0 0;color:var(--gold)}
+.njck{font-size:24px;letter-spacing:-.5px}.njck span{font-size:14px;color:var(--hint);font-weight:500}
+.ckbar{height:8px;border-radius:9px;background:var(--card2);margin-top:6px;overflow:hidden}
+.ckbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#7a140b,var(--gold),#ffb48a);box-shadow:0 0 10px rgba(230,80,60,.6)}
+.ladder{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}
+.ladder div{display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.32;filter:grayscale(1)}
+.ladder div.on{opacity:1;filter:none}
+.ladder svg{width:38px;height:46px}
+.ladder span{font-size:10px;color:var(--hint);text-align:center;line-height:1.1}
+.battle .foe{display:flex;align-items:center;gap:12px;margin-top:12px}
+.foeav{width:70px;height:86px;flex:none}
+.hdr .njmini{width:40px;height:46px;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line);padding:2px}
+.cfloat{position:fixed;z-index:52;pointer-events:none;font-weight:800;font-size:14px;color:#ffb48a;transform:translate(-50%,-50%);animation:pf 1.5s ease-out .15s both}
+/* jang ekrani */
+.bbar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.bbar .bside{flex:1;display:flex;flex-direction:row;align-items:center;gap:6px;min-width:0}
+.bbar .av{width:46px;height:56px;flex:none}
+.bbar .hp{flex:1;height:10px;border-radius:9px;background:var(--card2);overflow:hidden;border:1px solid var(--line)}
+.bbar .me .hp i{display:block;height:100%;background:linear-gradient(90deg,#2fae5b,#7ee08e);transition:width .4s}
+.bbar .fo .hp i{display:block;height:100%;margin-left:auto;background:linear-gradient(90deg,#c8372d,#ff7a5c);transition:width .4s}
+.bbar .vs{font-style:italic;font-family:Georgia,serif;color:var(--gold);font-size:18px}
+.bbar .x{flex:none}
+.av.hurt{animation:hurt .45s}
+@keyframes hurt{0%,100%{transform:none;filter:none}20%{transform:translateX(-5px) rotate(-4deg);filter:brightness(2) saturate(0)}50%{transform:translateX(4px) rotate(3deg)}75%{transform:translateX(-2px)}}
+.redflash{position:fixed;inset:0;z-index:57;pointer-events:none;background:radial-gradient(circle,transparent 40%,rgba(200,20,10,.45));animation:rf .5s ease-out forwards}
+@keyframes rf{from{opacity:1}to{opacity:0}}
+.bthrow{position:fixed;z-index:56;pointer-events:none}
+.bres{text-align:center}
+.bres .bk{font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:44px;margin:10px 0 4px;color:#fff4ec;text-shadow:0 0 18px rgba(230,60,40,.9),3px 3px 0 #9c1d12}
+.bres.lose .bk{color:#cfc6bd;text-shadow:2px 2px 0 #3a3330}
+.bres .bpair{display:flex;justify-content:center;gap:26px;margin:8px 0}
+.bres .av{width:110px;height:136px}
+.bres .av.down{transform:rotate(80deg) translate(30px,10px);filter:grayscale(1) brightness(.6);transition:transform .8s .3s cubic-bezier(.5,0,.6,1.4)}
+
+.techgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.tech{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:14px;background:var(--card2);opacity:.5}
+.tech.on{opacity:1;background:linear-gradient(135deg,rgba(214,70,52,.2),var(--card2));border:1px solid rgba(214,70,52,.35)}
+.tech .ti2{font-size:22px}.tech b{font-size:13px}.tech span:last-child{font-size:11px;color:var(--hint);line-height:1.3}
+.boss{background:linear-gradient(135deg,rgba(120,20,12,.35),var(--card))}
 </style>
 </head>
 <body>
@@ -319,7 +401,7 @@ body.study nav{display:none}
 <nav>
   <button class="on" data-v="home"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14.5l2 2 4-4"/></svg>Bugun</button>
   <button data-v="topics"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Mavzular</button>
-  <button data-v="ach"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M8.5 9.2 6 3h4l2 4.5L14 3h4l-2.5 6.2"/><path d="M12 11.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 13.6l2-.3z"/></svg>Yutuqlar</button>
+  <button data-v="ach"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M8.5 9.2 6 3h4l2 4.5L14 3h4l-2.5 6.2"/><path d="M12 11.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 13.6l2-.3z"/></svg>Akademiya</button>
   <button data-v="stats"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l3.5-4 3 2.5L19 8"/></svg>Statistika</button>
 </nav>
 
@@ -487,56 +569,297 @@ function hitPoint(day, t, i, n) {
   const a = hsh(day + 'base') * 6.283 + i * 6.283 / Math.max(n, 5) + (hsh(day + t.k) - 0.5) * 0.5;
   return [100 + rr * Math.cos(a), 100 + rr * Math.sin(a)];
 }
-function arrowG(x, y, rot, scale, id) {           // uchi (0,0) da, dumi +x tomonda
-  return `<g ${id ? `id="${id}"` : ''} class="spr" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}" data-r="${rot.toFixed(4)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(rot * 180 / Math.PI).toFixed(1)}) scale(${scale || 1})">
-    <line x1="1" y1="0" x2="54" y2="0" stroke="rgba(0,0,0,.35)" stroke-width="3.2" transform="translate(1.5 1.8)"/>
-    <line x1="1" y1="0" x2="54" y2="0" stroke="var(--shaft)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="8" y1="-.6" x2="50" y2="-.6" stroke="rgba(255,255,255,.35)" stroke-width=".7"/>
-    <path d="M44 0 L58 -6.5 L62 -6.5 L52 0Z" fill="var(--fl1)"/><path d="M44 0 L58 6.5 L62 6.5 L52 0Z" fill="var(--fl2)"/>
-    <path d="M47 0 L60 -2 L60 2Z" fill="var(--fl1)" opacity=".8"/>
-    <rect x="52" y="-1.6" width="4" height="3.2" rx="1" fill="var(--bez2)"/></g>`;
-}
+
 // tekkandan keyin o'qning dum tomoni ozgina qimirlab, to'xtaydi (uchi nishonda qadalgan)
+
+
+
+// ===================================================================
+// ---------- NINJA USLUBI: qurollar, yog'och nishon, ovozlar, tutun ----------
+// Natijaga qarab qurol: 90%+ — katta yig'ma shuriken, 80%+ — kunai, 70%+ — shuriken,
+// 55%+ — yulduz shuriken (6 qirrali), pastroq — senbon ignasi
+// ===================================================================
+const WPN = ['fuma', 'kunai', 'shuriken', 'hira', 'senbon', 'senbon'];
+const WPN_NAME = { fuma: 'katta shuriken', kunai: 'kunai', shuriken: 'shuriken', hira: 'yulduz shuriken', senbon: 'senbon' };
+const wpnOf = z => WPN[z === undefined ? 1 : z];
+const isSpin = w => w === 'fuma' || w === 'shuriken' || w === 'hira';
+function starPath(n, R, r) {
+  let d = '';
+  for (let i = 0; i < n * 2; i++) { const a = i * Math.PI / n - Math.PI / 2, rr = i % 2 ? r : R; d += (i ? 'L' : 'M') + (rr * Math.cos(a)).toFixed(2) + ' ' + (rr * Math.sin(a)).toFixed(2); }
+  return d + 'Z';
+}
+// Qurol grafikasi. Kunai/senbon: uchi (0,0), dastasi +x tomonga. Shurikenlar: markazi (0,0)
+function weaponG(w, x, y, rot, scale, id) {
+  const head = `${id ? `id="${id}"` : ''} class="spr" data-w="${w}" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}" data-r="${rot.toFixed(4)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(rot * 180 / Math.PI).toFixed(1)}) scale(${scale || 1})"`;
+  if (w === 'kunai') return `<g ${head}>
+    <path d="M0 0 L9 -3.8 L21 -2.1 L21 2.1 L9 3.8Z" fill="rgba(0,0,0,.35)" transform="translate(1.4 1.8)"/>
+    <path d="M0 0 L9 -3.8 L21 -2.1 L21 2.1 L9 3.8Z" fill="var(--stl2)"/><path d="M0 0 L9 -3.8 L21 -2.1 L21 0Z" fill="var(--stl1)"/>
+    <line x1="1.5" y1="0" x2="20.5" y2="0" stroke="rgba(0,0,0,.35)" stroke-width=".5"/>
+    <rect x="21" y="-2.7" width="2.6" height="5.4" rx=".6" fill="#2a2624"/>
+    <rect x="23.6" y="-1.8" width="21" height="3.6" rx="1" fill="var(--wrap)"/>
+    <path d="M25 -1.8 L27.4 1.8 M28.4 -1.8 L30.8 1.8 M31.8 -1.8 L34.2 1.8 M35.2 -1.8 L37.6 1.8 M38.6 -1.8 L41 1.8 M42 -1.8 L44.4 1.8" stroke="rgba(255,255,255,.22)" stroke-width=".7"/>
+    <circle cx="49" cy="0" r="3.8" fill="none" stroke="var(--stl2)" stroke-width="1.7"/><circle cx="49" cy="0" r="3.8" fill="none" stroke="var(--stl1)" stroke-width=".5"/></g>`;
+  if (w === 'senbon') return `<g ${head}>
+    <line x1="0" y1="0" x2="34" y2="0" stroke="rgba(0,0,0,.3)" stroke-width="1.6" transform="translate(1 1.4)"/>
+    <line x1="0" y1="0" x2="34" y2="0" stroke="var(--stl2)" stroke-width="1.3" stroke-linecap="round"/>
+    <line x1="2" y1="-.3" x2="33" y2="-.3" stroke="var(--stl1)" stroke-width=".45"/>
+    <line x1="1.5" y1="2.2" x2="30" y2="5.2" stroke="var(--stl2)" stroke-width="1.1" stroke-linecap="round" opacity=".85"/>
+    <rect x="28" y="-1.3" width="6" height="2.6" rx="1" fill="var(--wrap)"/></g>`;
+  if (w === 'shuriken') return `<g ${head}>
+    <path d="${starPath(4, 11, 2.6)}" fill="rgba(0,0,0,.35)" transform="translate(1.5 2)"/>
+    <path d="${starPath(4, 11, 2.6)}" fill="var(--stl2)" stroke="rgba(0,0,0,.45)" stroke-width=".5"/>
+    <path d="M0 -11 L2.6 -2.6 L0 0Z M11 0 L2.6 2.6 L0 0Z M0 11 L-2.6 2.6 L0 0Z M-11 0 L-2.6 -2.6 L0 0Z" fill="var(--stl1)" opacity=".85"/>
+    <circle r="2" fill="var(--hole)"/></g>`;
+  if (w === 'hira') return `<g ${head}>
+    <path d="${starPath(6, 10.5, 5)}" fill="rgba(0,0,0,.35)" transform="translate(1.5 2)"/>
+    <path d="${starPath(6, 10.5, 5)}" fill="var(--stl2)" stroke="rgba(0,0,0,.45)" stroke-width=".5"/>
+    <circle r="5.2" fill="none" stroke="var(--stl1)" stroke-width=".8" opacity=".8"/><circle r="2.3" fill="var(--hole)"/></g>`;
+  // fuma — katta, to'rt egri tig'li
+  const blade = 'M3.5 -3 C9 -7 16 -11.5 23 -5.5 C16 -7 10 -3.5 5.5 3Z';
+  return `<g ${head}>
+    <g transform="translate(1.8 2.4)" fill="rgba(0,0,0,.35)">${[0, 90, 180, 270].map(a => `<path d="${blade}" transform="rotate(${a})"/>`).join('')}</g>
+    ${[0, 90, 180, 270].map(a => `<path d="${blade}" transform="rotate(${a})" fill="var(--stl2)" stroke="rgba(0,0,0,.45)" stroke-width=".5"/><path d="M3.5 -3 C9 -7 16 -11.5 23 -5.5 C15 -8.5 9 -5.5 4.6 -.6Z" transform="rotate(${a})" fill="var(--stl1)" opacity=".8"/>`).join('')}
+    <circle r="6.2" fill="#2a2624" stroke="var(--stl1)" stroke-width=".9"/><circle r="3" fill="var(--hole)"/></g>`;
+}
+// nishonga qadalgan qurol: kamida yarmi yog'och ichida (ko'rinadigan qismi kesiladi, kirgan joyda yoriq)
+let EMB_N = 0;
+const EMB_LEN = { kunai: 53, senbon: 34 }, EMB_R = { shuriken: 11, hira: 10.5, fuma: 23 };
+function embedG(w, x, y, rot, scale, id) {
+  const full = weaponG(w, 0, 0, 0, 1), inner = full.slice(full.indexOf('>') + 1, full.lastIndexOf('</g>'));
+  const head = `${id ? `id="${id}"` : ''} class="spr emb" data-w="${w}" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}" data-r="${rot.toFixed(4)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(rot * 180 / Math.PI).toFixed(1)}) scale(${scale || 1})"`;
+  const c = 'emb' + (++EMB_N) + Math.random().toString(36).slice(2, 6);
+  if (EMB_LEN[w]) {
+    const L = EMB_LEN[w], cut = Math.round(L * 0.55);                   // 55% ichkarida
+    return `<g ${head}>
+      <path d="M-1.5 -4.2 L1.6 -1.2 L1.2 1.4 L-1.8 4.4 L-0.6 0Z" fill="rgba(0,0,0,.7)"/>
+      <path d="M-.6 -3.4 L-4.6 -6.2 M-.4 3.2 L-4.2 6 M-1 0 L-5.4 .6" stroke="rgba(0,0,0,.45)" stroke-width=".7" stroke-linecap="round"/>
+      <clipPath id="${c}"><rect x="${cut}" y="-12" width="${L}" height="24"/></clipPath>
+      <g transform="translate(${-cut} 0)"><g clip-path="url(#${c})"><g class="push">${inner}</g></g></g>
+      <path d="M0 -3 L0 3" stroke="rgba(0,0,0,.55)" stroke-width="1.6" stroke-linecap="round"/></g>`;
+  }
+  const R = EMB_R[w] || 11;                                               // yulduzning yarmidan ko'pi ichkarida
+  return `<g ${head}>
+    <clipPath id="${c}"><rect x="${-R - 3}" y="${-R - 3}" width="${2 * R + 6}" height="${R + 3 - R * 0.12}"/></clipPath>
+    <g clip-path="url(#${c})"><g class="push">${inner}</g></g>
+    <path d="M${-R * 0.98} ${-R * 0.12} Q0 ${R * 0.02} ${R * 0.98} ${-R * 0.12}" fill="none" stroke="rgba(0,0,0,.6)" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M${-R * 0.7} ${R * 0.05} l-2 3 M${R * 0.6} ${R * 0.04} l2 3.2 M0 ${R * 0.02} l.6 3.4" stroke="rgba(0,0,0,.4)" stroke-width=".7" stroke-linecap="round"/></g>`;
+}
+// eski nomi — boshqa joylardan chaqiriladi
+function arrowG(x, y, rot, scale, id) { return weaponG('kunai', x, y, rot, scale, id); }
+function weaponIcon(z) {
+  const w = wpnOf(z);
+  const inner = weaponG(w, 0, 0, isSpin(w) ? 0.3 : 0.785, 1).replace(/var\(--stl2\)/g, 'currentColor').replace(/var\(--stl1\)/g, 'rgba(255,255,255,.75)');
+  const vb = isSpin(w) ? (w === 'fuma' ? '-25 -25 50 50' : '-13 -13 26 26') : (w === 'kunai' ? '-4 -4 44 44' : '-3 -3 30 30');
+  return `<svg viewBox="${vb}" class="nock" style="overflow:visible">${inner}</svg>`;
+}
+// tekkandan keyin: kunai/senbon dastasi tebranadi, shurikenlar qaltiraydi
 function wobble(g) {
   if (!g) return;
-  const x = +g.dataset.x, y = +g.dataset.y, r = +g.dataset.r * 180 / Math.PI, t0 = performance.now();
+  const ps = g.querySelector('.push');                                      // qurol yog'ochga kirib boradi
+  if (ps && ps.animate) ps.animate(isSpin(g.dataset.w) ? [{ transform: 'translateY(-7px)' }, { transform: 'translateY(0)' }] : [{ transform: 'translateX(12px)' }, { transform: 'translateX(0)' }], { duration: 110, easing: 'cubic-bezier(.2,.9,.3,1)' });
+  const x = +g.dataset.x, y = +g.dataset.y, r = +g.dataset.r * 180 / Math.PI, spin = isSpin(g.dataset.w), t0 = performance.now();
   const step = now => {
-    const u = (now - t0) / 750;
+    const u = (now - t0) / (spin ? 420 : 750);
     if (u >= 1) { g.setAttribute('transform', `translate(${x} ${y}) rotate(${r.toFixed(1)})`); return; }
-    const a = 4 * Math.exp(-4.5 * u) * Math.sin(u * 2 * Math.PI * 7);
-    g.setAttribute('transform', `translate(${x} ${y}) rotate(${(r + a).toFixed(2)})`);
+    if (spin) { const j = 1.6 * (1 - u); g.setAttribute('transform', `translate(${(x + (Math.random() - .5) * j).toFixed(2)} ${(y + (Math.random() - .5) * j).toFixed(2)}) rotate(${(r + (Math.random() - .5) * 6 * (1 - u)).toFixed(1)})`); }
+    else { const a = 4 * Math.exp(-4.5 * u) * Math.sin(u * 2 * Math.PI * 7); g.setAttribute('transform', `translate(${x} ${y}) rotate(${(r + a).toFixed(2)})`); }
     requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
 }
-function targetSVG(day, tasks, skip, pre) {
+function landRot(day, t) {
+  const w = wpnOf(t.zone);
+  return isSpin(w) ? hsh(day + t.k + 's') * 6.283 : ARROW_DIR + (hsh(day + t.k + 'a') - 0.5) * 0.22;
+}
+// ---------- YOG'OCH NISHON (tush bilan chizilgan halqalar, arqon gardish, qizil muhr) ----------
+function targetSVG(day, tasks, skip, pre, full) {
   pre = pre || '';
   const done = (tasks || []).filter(t => t.done);
+  const brush = ['70 2 24 3 110 2', '50 3 80 2 30 2', '90 2 40 3 60 2', '40 2 70 3 90 2', '100 3 30 2 50 2'];
   let rings = '';
-  for (let z = 5; z >= 1; z--) rings += `<circle cx="100" cy="100" r="${ZR[z]}" style="fill:var(--z${z})"/><circle cx="100" cy="100" r="${ZR[z]}" fill="none" style="stroke:var(--zl)" stroke-width=".7"/>`;
-  let ticks = '';
-  for (let k = 0; k < 60; k++) { const a = k * 6 * Math.PI / 180, r1 = 93.6, r2 = k % 5 ? 95.6 : 97.2; ticks += `<line x1="${(100 + r1 * Math.cos(a)).toFixed(2)}" y1="${(100 + r1 * Math.sin(a)).toFixed(2)}" x2="${(100 + r2 * Math.cos(a)).toFixed(2)}" y2="${(100 + r2 * Math.sin(a)).toFixed(2)}" style="stroke:var(--bez3)" stroke-width="${k % 5 ? .5 : .9}"/>`; }
+  for (let z = 5; z >= 1; z--) rings += `<circle cx="100" cy="100" r="${ZR[z]}" style="fill:var(--z${z})"/>`;
+  let ink = '';
+  for (let z = 5; z >= 1; z--) ink += `<circle cx="100" cy="100" r="${ZR[z]}" fill="none" style="stroke:var(--zl)" stroke-width="${z === 5 ? 2.6 : 2}" stroke-dasharray="${brush[z - 1]}" stroke-linecap="round" transform="rotate(${z * 47} 100 100)"/>
+    <circle cx="100" cy="100" r="${ZR[z] - 1.2}" fill="none" style="stroke:var(--zl)" stroke-width=".6" opacity=".5"/>`;
+  let grain = '';
+  for (let k = 0; k < 9; k++) { const yy = 20 + k * 20 + (k % 2 ? 4 : -3); grain += `<path d="M5 ${yy} C55 ${yy - 6} 145 ${yy + 7} 195 ${yy - 2}" fill="none" stroke="rgba(0,0,0,.16)" stroke-width="${k % 3 ? .6 : 1}"/>`; }
   const arrows = done.map((t, i) => {
     if (skip && skip === t.k) return '';
-    const [x, y] = hitPoint(day, t, i, done.length);
-    const rot = ARROW_DIR + (hsh(day + t.k + 'a') - 0.5) * 0.22;
-    return `<g class="arw" data-k="${t.k}"><ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="2.4" ry="1.7" fill="rgba(0,0,0,.6)"/>${arrowG(x, y, rot)}</g>`;
+    const [x, y] = hitPoint(day, t, i, done.length), w = wpnOf(t.zone);
+    return `<g class="arw" data-k="${t.k}">${embedG(w, x, y, landRot(day, t))}</g>`;
   }).join('');
   return `<svg class="tgt" viewBox="-10 -10 220 220"><defs>
-      <radialGradient id="${pre}gz0" cx=".42" cy=".38" r=".7"><stop offset="0" style="stop-color:var(--c0a)"/><stop offset=".45" style="stop-color:var(--c0b)"/><stop offset="1" style="stop-color:var(--c0c)"/></radialGradient>
-      <linearGradient id="${pre}gbz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--bez1)"/><stop offset=".5" style="stop-color:var(--bez2)"/><stop offset="1" style="stop-color:var(--bez3)"/></linearGradient>
-      <radialGradient id="${pre}gsh" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>
-      <filter id="${pre}tsh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-opacity=".35"/></filter></defs>
+      <radialGradient id="${pre}gz0" cx=".42" cy=".38" r=".7"><stop offset="0" style="stop-color:var(--c0a)"/><stop offset=".5" style="stop-color:var(--c0b)"/><stop offset="1" style="stop-color:var(--c0c)"/></radialGradient>
+      <linearGradient id="${pre}gbz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--bez1)"/><stop offset=".55" style="stop-color:var(--bez2)"/><stop offset="1" style="stop-color:var(--bez3)"/></linearGradient>
+      <radialGradient id="${pre}gsh" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+      <clipPath id="${pre}cf"><circle cx="100" cy="100" r="92"/></clipPath>
+      <filter id="${pre}tsh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-opacity=".45"/></filter></defs>
     <g filter="url(#${pre}tsh)"><circle cx="100" cy="100" r="99" fill="url(#${pre}gbz)"/></g>
-    <circle cx="100" cy="100" r="93" style="fill:var(--z5)"/>
-    ${ticks}${rings}
-    <circle cx="100" cy="100" r="${ZR[0]}" fill="url(#${pre}gz0)"/><circle cx="100" cy="100" r="5.5" fill="none" stroke="rgba(90,60,10,.55)" stroke-width=".8"/>
-    <circle cx="100" cy="100" r="1.4" fill="rgba(90,60,10,.7)"/>
-    <circle cx="100" cy="100" r="93" fill="url(#${pre}gsh)"/>
-    <g id="arws">${arrows}</g></svg>`;
+    <circle cx="100" cy="100" r="95.6" fill="none" style="stroke:var(--bez3)" stroke-width="6.4" stroke-dasharray="2.4 1.3"/>
+    <circle cx="100" cy="100" r="95.6" fill="none" style="stroke:var(--bez1)" stroke-width="2.2" stroke-dasharray="2.4 1.3" stroke-dashoffset="1.2" opacity=".75"/>
+    <circle cx="100" cy="100" r="92" style="fill:var(--z5)"/>
+    <g clip-path="url(#${pre}cf)">${rings}${grain}</g>
+    ${ink}
+    <circle cx="100" cy="100" r="${ZR[0]}" fill="url(#${pre}gz0)"/>
+    <circle cx="100" cy="100" r="${ZR[0] + 1.4}" fill="none" style="stroke:var(--zl)" stroke-width="1.6" stroke-dasharray="30 2 50 3" stroke-linecap="round"/>
+    <text x="100" y="104.6" text-anchor="middle" font-size="12.5" font-weight="700" fill="rgba(255,240,225,.92)" font-family="serif">的</text>
+    <circle cx="100" cy="100" r="92" fill="url(#${pre}gsh)"/>
+    <g id="arws">${arrows}</g>${full ? sealG(156, 156, 1) : ''}</svg>`;
 }
 
-// ---------- OVOZ: metall nishon ----------
+// ---------- OVOZLAR ----------
+// Tegish: yog'ochga "tok" + po'lat "shing" jarangi; markazda taiko barabani "don"
+function playHit(zone) {
+  if (!SOUND) return;
+  const a = audio(); if (!a) return;
+  const t = a.currentTime + 0.01, out = a.createDynamicsCompressor(); out.connect(a.destination);
+  const m = a.createGain(); m.gain.value = 0.78; m.connect(out);
+  const k = 1 - zone * 0.12;
+  // yog'och "tok"
+  const n1 = a.createBufferSource(); n1.buffer = noiseBuf(a, 0.06);
+  const bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1500 - zone * 120; bp.Q.value = 2.2;
+  const g1 = a.createGain(); g1.gain.setValueAtTime(0.95 * k, t); g1.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+  n1.connect(bp); bp.connect(g1); g1.connect(m); n1.start(t);
+  const wo = a.createOscillator(), wg = a.createGain(); wo.type = 'sine';
+  wo.frequency.setValueAtTime(420, t); wo.frequency.exponentialRampToValueAtTime(190, t + 0.08);
+  wg.gain.setValueAtTime(0.5 * k, t); wg.gain.exponentialRampToValueAtTime(0.001, t + 0.1); wo.connect(wg); wg.connect(m); wo.start(t); wo.stop(t + 0.12);
+  // po'lat "shing"
+  const f0 = [3150, 2950, 2800, 2650, 2500, 2400][zone], d0 = [1.1, 0.8, 0.6, 0.45, 0.32, 0.25][zone];
+  [[1, 0.09], [1.47, 0.05], [2.09, 0.03]].forEach(([r, v]) => {
+    const o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.value = f0 * r;
+    g.gain.setValueAtTime(0, t + 0.005); g.gain.linearRampToValueAtTime(v * k, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0004, t + d0);
+    o.connect(g); g.connect(m); o.start(t); o.stop(t + d0 + 0.05);
+  });
+  // markaz: taiko "don" + yuqori jarang
+  if (zone <= 1) {
+    const dr = a.createOscillator(), dg = a.createGain(); dr.type = 'sine';
+    dr.frequency.setValueAtTime(zone ? 95 : 110, t + 0.02); dr.frequency.exponentialRampToValueAtTime(52, t + 0.5);
+    dg.gain.setValueAtTime(0, t + 0.02); dg.gain.linearRampToValueAtTime(zone ? 0.5 : 0.9, t + 0.03); dg.gain.exponentialRampToValueAtTime(0.001, t + 0.7);
+    dr.connect(dg); dg.connect(m); dr.start(t + 0.02); dr.stop(t + 0.75);
+    const sk = a.createBufferSource(); sk.buffer = noiseBuf(a, 0.08);
+    const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 500;
+    const sg = a.createGain(); sg.gain.setValueAtTime(0.6, t + 0.02); sg.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+    sk.connect(lp); lp.connect(sg); sg.connect(m); sk.start(t + 0.02);
+  }
+  if (zone === 0) {
+    [[4186, 0.1], [5274, 0.22]].forEach(([f, dl]) => {
+      const o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t + dl); g.gain.linearRampToValueAtTime(0.045, t + dl + 0.01); g.gain.exponentialRampToValueAtTime(0.0004, t + dl + 1.1);
+      o.connect(g); g.connect(m); o.start(t + dl); o.stop(t + dl + 1.2);
+    });
+  }
+}
+// Otish: shurikenlar aylanib "fyu-fyu" hushtak chaladi, kunai/senbon — keskin "shiv"
+function playThrow(w, dur) {
+  if (!SOUND) return;
+  const a = audio(); if (!a) return;
+  const t = a.currentTime, s = a.createBufferSource(); s.buffer = noiseBuf(a, dur + 0.05);
+  const f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = isSpin(w) ? 3 : 1.2;
+  f.frequency.setValueAtTime(isSpin(w) ? 1800 : 700, t); f.frequency.exponentialRampToValueAtTime(isSpin(w) ? 3200 : 2600, t + dur);
+  const g = a.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(isSpin(w) ? 2.2 : 1.6, t + dur * 0.4); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  s.connect(f); f.connect(g);
+  if (isSpin(w)) {                                           // aylanish tezligida to'lqinlanadi
+    const am = a.createGain(), lfo = a.createOscillator(), dp = a.createGain();
+    am.gain.value = 0.5; lfo.frequency.value = w === 'fuma' ? 16 : 26; dp.gain.value = 0.5; lfo.connect(dp); dp.connect(am.gain);
+    g.connect(am); am.connect(a.destination); lfo.start(t); lfo.stop(t + dur + 0.05);
+    const o = a.createOscillator(), og = a.createGain(); o.type = 'sine';
+    o.frequency.setValueAtTime(w === 'fuma' ? 900 : 1400, t); o.frequency.exponentialRampToValueAtTime(w === 'fuma' ? 1200 : 2100, t + dur);
+    og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.12, t + dur * 0.5); og.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(og); og.connect(a.destination); o.start(t); o.stop(t + dur + 0.05);
+  } else g.connect(a.destination);
+  s.start(t);
+}
+function playWhoosh(dur) { playThrow('kunai', dur); }
+// Yapon pentatonikasi (miyako-bushi): koto torlari chertilgandek
+const KOTO = [293.66, 311.13, 392, 440, 466.16];
+function koto(a, out, f, t, v, d) {
+  const o = a.createOscillator(), o2 = a.createOscillator(), g = a.createGain(), lp = a.createBiquadFilter();
+  o.type = 'sawtooth'; o2.type = 'triangle'; o.frequency.value = f; o2.frequency.value = f * 2.002;
+  lp.type = 'lowpass'; lp.frequency.setValueAtTime(f * 9, t); lp.frequency.exponentialRampToValueAtTime(f * 1.5, t + d * 0.6);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0005, t + d);
+  o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(out); o.start(t); o2.start(t); o.stop(t + d + 0.05); o2.stop(t + d + 0.05);
+}
+function playCombo(n) {
+  if (!SOUND) return;
+  const a = audio(); if (!a) return;
+  const t = a.currentTime + 0.16, out = a.createDynamicsCompressor(); out.connect(a.destination);
+  const st = Math.min(n - 2, 5);
+  for (let i = 0; i < Math.min(5, n + 1); i++) { const idx = st + i; koto(a, out, KOTO[idx % 5] * 2 * Math.pow(2, Math.floor(idx / 5)), t + i * 0.075, 0.11, 0.9); }
+}
+function playFanfare() {
+  if (!SOUND) return;
+  const a = audio(); if (!a) return;
+  const t = a.currentTime + 0.05, out = a.createDynamicsCompressor(); out.connect(a.destination);
+  [0, 2, 3, 4, 5, 7, 9].forEach((ix, i) => koto(a, out, KOTO[ix % 5] * Math.pow(2, Math.floor(ix / 5) + 1), t + i * 0.11, 0.12, i === 6 ? 2.2 : 1.1));
+  [0, 0.62].forEach(dl => {                                  // ikki taiko zarbasi
+    const o = a.createOscillator(), g = a.createGain(); o.type = 'sine';
+    o.frequency.setValueAtTime(120, t + dl); o.frequency.exponentialRampToValueAtTime(50, t + dl + 0.5);
+    g.gain.setValueAtTime(0, t + dl); g.gain.linearRampToValueAtTime(0.7, t + dl + 0.01); g.gain.exponentialRampToValueAtTime(0.001, t + dl + 0.7);
+    o.connect(g); g.connect(out); o.start(t + dl); o.stop(t + dl + 0.75);
+  });
+}
+
+// ---------- TEGISH EFFEKTI: metall uchqun + tutun + tush sachrashi ----------
+function sparks(x, y, zone, opts) {
+  opts = opts || {};
+  let cv = document.getElementById('spark');
+  if (!cv) { cv = document.createElement('canvas'); cv.id = 'spark'; document.body.appendChild(cv); }
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (cv.width !== innerWidth * dpr) { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px'; }
+  const ctx = cv.getContext('2d');
+  SPK = SPK || { p: [], rings: [], sm: [], ink: [], raf: 0 };
+  SPK.sm = SPK.sm || []; SPK.ink = SPK.ink || [];
+  const n = opts.n || [26, 20, 15, 11, 8, 6][zone], sp = opts.speed || [6.5, 5.8, 5, 4.4, 3.8, 3.2][zone];
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, v = sp * (0.35 + Math.random() * 0.8);
+    SPK.p.push({ x, y, vx: Math.cos(a) * v + (opts.bias === undefined ? -1 : opts.bias), vy: Math.sin(a) * v - 1.4, life: 0, max: 18 + Math.random() * 22, w: 0.8 + Math.random() * 1.2, h: Math.random() });
+  }
+  const ns = opts.smoke === undefined ? [7, 6, 5, 4, 3, 3][zone] : opts.smoke;
+  for (let i = 0; i < ns; i++) { const a = Math.random() * 6.283, v = 0.4 + Math.random() * 1.1; SPK.sm.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 0.35, r: 5 + Math.random() * 6, life: 0, max: 50 + Math.random() * 30 }); }
+  const ni = opts.ink === undefined ? [12, 9, 7, 5, 4, 3][zone] : opts.ink;
+  for (let i = 0; i < ni; i++) { const a = Math.random() * 6.283, v = 1.5 + Math.random() * 4; SPK.ink.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1, r: 1.2 + Math.random() * 2.6, red: Math.random() < (zone === 0 ? 0.6 : 0.25), life: 0, max: 30 + Math.random() * 25 }); }
+  if (zone === 0 || opts.ring) SPK.rings.push({ x, y, r: 4, life: 0, max: opts.ringMax || 34, R: opts.ringR || 70 });
+  if (!SPK.raf) {
+    const step = () => {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, innerWidth, innerHeight);
+      ctx.globalCompositeOperation = 'source-over';
+      SPK.sm = SPK.sm.filter(s => {                         // tutun
+        s.life++; const k = s.life / s.max; if (k >= 1) return false;
+        s.x += s.vx; s.y += s.vy; s.vx *= 0.96; s.vy *= 0.96; s.r += 0.5;
+        const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r);
+        g.addColorStop(0, `rgba(190,180,170,${0.32 * (1 - k)})`); g.addColorStop(1, 'rgba(190,180,170,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill(); return true;
+      });
+      SPK.ink = SPK.ink.filter(d => {                       // tush tomchilari
+        d.life++; const k = d.life / d.max; if (k >= 1) return false;
+        d.vy += 0.22; d.vx *= 0.97; d.x += d.vx; d.y += d.vy;
+        ctx.fillStyle = d.red ? `rgba(205,48,36,${1 - k})` : `rgba(14,12,12,${0.9 * (1 - k)})`;
+        ctx.beginPath(); ctx.ellipse(d.x, d.y, d.r, d.r * 0.8, Math.atan2(d.vy, d.vx), 0, 6.283); ctx.fill(); return true;
+      });
+      ctx.globalCompositeOperation = 'lighter';
+      SPK.rings = SPK.rings.filter(r => {
+        r.life++; const k = r.life / r.max; if (k >= 1) return false;
+        ctx.strokeStyle = `rgba(255,110,80,${(1 - k) * 0.8})`; ctx.lineWidth = 3 * (1 - k) + 0.5;
+        ctx.beginPath(); ctx.arc(r.x, r.y, 4 + r.R * Math.pow(k, 0.6), 0, 6.283); ctx.stroke(); return true;
+      });
+      SPK.p = SPK.p.filter(p => {
+        p.life++; if (p.life > p.max) return false;
+        const k = p.life / p.max, ox = p.x, oy = p.y;
+        p.vy += 0.2; p.vx *= 0.975; p.vy *= 0.975; p.x += p.vx; p.y += p.vy;
+        const c = p.h < 0.5 ? [255, 250, 235] : p.h < 0.85 ? [255, 190, 120] : [255, 110, 70];
+        ctx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${1 - k})`; ctx.lineWidth = p.w * (1 - k * 0.6); ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(ox - p.vx * 1.4, oy - p.vy * 1.4); ctx.lineTo(p.x, p.y); ctx.stroke();
+        return true;
+      });
+      ctx.globalCompositeOperation = 'source-over';
+      if (SPK.p.length || SPK.rings.length || SPK.sm.length || SPK.ink.length) SPK.raf = requestAnimationFrame(step);
+      else { SPK.raf = 0; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+    };
+    SPK.raf = requestAnimationFrame(step);
+  }
+}
+
+// ---------- OVOZ ----------
 let AC = null;
 function audio() {
   if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (_) { return null; } }
@@ -548,108 +871,13 @@ document.addEventListener('touchstart', unlockAudio, { once: true, passive: true
 document.addEventListener('mousedown', unlockAudio, { once: true });
 function noiseBuf(a, dur) { const n = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2); return b; }
 // zone 0 — tiniq jaranglagan zarb + oltin "dzing"; chetga tekkan sari bo'g'iq va past
-function playHit(zone) {
-  if (!SOUND) return;
-  const a = audio(); if (!a) return;
-  const t = a.currentTime + 0.01, out = a.createDynamicsCompressor(); out.connect(a.destination);
-  const master = a.createGain(); master.gain.value = 0.9; master.connect(out);
-  const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = [16000, 9000, 6000, 4000, 2600, 1700][zone]; lp.connect(master);
-  // zarb (shovqin)
-  const ns = a.createBufferSource(); ns.buffer = noiseBuf(a, 0.05);
-  const bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = [4200, 3600, 3000, 2400, 1800, 1300][zone]; bp.Q.value = 0.9;
-  const ng = a.createGain(); ng.gain.setValueAtTime(0.9, t); ng.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
-  ns.connect(bp); bp.connect(ng); ng.connect(lp); ns.start(t);
-  // past "tuk" — nayza kirishi
-  const th = a.createOscillator(), tg2 = a.createGain(); th.type = 'sine';
-  th.frequency.setValueAtTime(180, t); th.frequency.exponentialRampToValueAtTime(70, t + 0.09);
-  tg2.gain.setValueAtTime(0.55, t); tg2.gain.exponentialRampToValueAtTime(0.001, t + 0.12); th.connect(tg2); tg2.connect(lp); th.start(t); th.stop(t + 0.14);
-  // metall plastinka partiallari (garmonik emas)
-  const f0 = [740, 659, 587, 523, 440, 370][zone], dur = [2.2, 1.5, 1.05, 0.7, 0.45, 0.3][zone];
-  [[1, 0.42], [2.76, 0.24], [5.40, 0.13], [8.93, 0.07]].forEach(([m, g], k) => {
-    const o = a.createOscillator(), gg = a.createGain(); o.type = 'sine'; o.frequency.value = f0 * m * (1 + (Math.random() - 0.5) * 0.004);
-    const d = dur / (1 + k * 0.6);
-    gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(g, t + 0.004); gg.gain.exponentialRampToValueAtTime(0.0008, t + d);
-    o.connect(gg); gg.connect(lp); o.start(t); o.stop(t + d + 0.05);
-  });
-  // o'q dumining titrashi — "brrr"
-  const fl = a.createOscillator(), fg = a.createGain(), fa = a.createGain(), lfo = a.createOscillator(), dp = a.createGain();
-  fl.type = 'triangle'; fl.frequency.value = 210 - zone * 12;
-  lfo.frequency.value = 24; dp.gain.value = 0.5; fa.gain.value = 0.5; lfo.connect(dp); dp.connect(fa.gain);
-  fg.gain.setValueAtTime(0, t + 0.03); fg.gain.linearRampToValueAtTime(0.11 * (1 - zone * 0.12), t + 0.05); fg.gain.exponentialRampToValueAtTime(0.0008, t + 0.55);
-  fl.connect(fa); fa.connect(fg); fg.connect(lp); fl.start(t + 0.03); fl.stop(t + 0.6); lfo.start(t + 0.03); lfo.stop(t + 0.6);
-  if (zone === 0) {                                          // oltin "dzing"
-    [[2637, 0], [2651, 0.0], [3951, 0.11]].forEach(([f, dl], k) => {
-      const o = a.createOscillator(), gg = a.createGain(); o.type = 'sine'; o.frequency.value = f;
-      gg.gain.setValueAtTime(0, t + 0.09 + dl); gg.gain.linearRampToValueAtTime(k === 2 ? 0.05 : 0.09, t + 0.1 + dl); gg.gain.exponentialRampToValueAtTime(0.0006, t + 1.5 + dl);
-      o.connect(gg); gg.connect(master); o.start(t + 0.09 + dl); o.stop(t + 1.6 + dl);
-    });
-  }
-}
-function playWhoosh(dur) {
-  if (!SOUND) return;
-  const a = audio(); if (!a) return;
-  const t = a.currentTime, s = a.createBufferSource(); s.buffer = noiseBuf(a, dur);
-  const f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.4;
-  f.frequency.setValueAtTime(500, t); f.frequency.exponentialRampToValueAtTime(2400, t + dur * 0.8);
-  const g = a.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + dur * 0.5); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  s.connect(f); f.connect(g); g.connect(a.destination); s.start(t);
-}
-function playFanfare() {                                     // yutuq kuyi
-  if (!SOUND) return;
-  const a = audio(); if (!a) return;
-  const t = a.currentTime + 0.05, out = a.createDynamicsCompressor(); out.connect(a.destination);
-  [[523.25, 0], [659.25, 0.13], [783.99, 0.26], [1046.5, 0.42], [1318.5, 0.62], [1568, 0.62]].forEach(([f, dl], k) => {
-    [1, 2.01, 3.0].forEach((m, j) => {
-      const o = a.createOscillator(), g = a.createGain(); o.type = j ? 'sine' : 'triangle'; o.frequency.value = f * m;
-      const v = [0.16, 0.05, 0.025][j] * (k >= 4 ? 0.8 : 1), d = k >= 4 ? 2.2 : 0.9;
-      g.gain.setValueAtTime(0, t + dl); g.gain.linearRampToValueAtTime(v, t + dl + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, t + dl + d);
-      o.connect(g); g.connect(out); o.start(t + dl); o.stop(t + dl + d + 0.05);
-    });
-  });
-}
+
+
+
 
 // ---------- UCHQUNLAR ----------
 let SPK = null;
-function sparks(x, y, zone, opts) {
-  opts = opts || {};
-  let cv = document.getElementById('spark');
-  if (!cv) { cv = document.createElement('canvas'); cv.id = 'spark'; document.body.appendChild(cv); }
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  if (cv.width !== innerWidth * dpr) { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px'; }
-  const ctx = cv.getContext('2d');
-  SPK = SPK || { p: [], rings: [], raf: 0 };
-  const n = opts.n || [48, 34, 24, 16, 10, 7][zone], sp = opts.speed || [7.5, 6.5, 5.5, 4.6, 3.8, 3.2][zone];
-  for (let i = 0; i < n; i++) {
-    const a = Math.random() * Math.PI * 2, v = sp * (0.35 + Math.random() * 0.8);
-    SPK.p.push({ x, y, vx: Math.cos(a) * v + (opts.bias || -1.2), vy: Math.sin(a) * v - 1.6, life: 0, max: 26 + Math.random() * 34, w: 1 + Math.random() * 1.6, h: Math.random() });
-  }
-  if (zone === 0 || opts.ring) SPK.rings.push({ x, y, r: 4, life: 0, max: opts.ringMax || 34, R: opts.ringR || 70 });
-  if (!SPK.raf) {
-    const step = () => {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, innerWidth, innerHeight);
-      ctx.globalCompositeOperation = 'lighter';
-      SPK.rings = SPK.rings.filter(r => {
-        r.life++; const k = r.life / r.max; if (k >= 1) return false;
-        ctx.strokeStyle = `rgba(255,214,120,${(1 - k) * 0.85})`; ctx.lineWidth = 3 * (1 - k) + 0.5;
-        ctx.beginPath(); ctx.arc(r.x, r.y, 4 + r.R * Math.pow(k, 0.6), 0, 6.283); ctx.stroke(); return true;
-      });
-      SPK.p = SPK.p.filter(p => {
-        p.life++; if (p.life > p.max) return false;
-        const k = p.life / p.max, ox = p.x, oy = p.y;
-        p.vy += 0.2; p.vx *= 0.975; p.vy *= 0.975; p.x += p.vx; p.y += p.vy;
-        const c = p.h < 0.4 ? [255, 246, 205] : p.h < 0.8 ? [255, 196, 92] : [255, 132, 40];
-        ctx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${1 - k})`; ctx.lineWidth = p.w * (1 - k * 0.6); ctx.lineCap = 'round';
-        ctx.shadowColor = 'rgba(255,170,60,.9)'; ctx.shadowBlur = 6;
-        ctx.beginPath(); ctx.moveTo(ox - p.vx * 1.6, oy - p.vy * 1.6); ctx.lineTo(p.x, p.y); ctx.stroke();
-        return true;
-      });
-      ctx.shadowBlur = 0; ctx.globalCompositeOperation = 'source-over';
-      if (SPK.p.length || SPK.rings.length) SPK.raf = requestAnimationFrame(step);
-      else { SPK.raf = 0; ctx.clearRect(0, 0, innerWidth, innerHeight); }
-    };
-    SPK.raf = requestAnimationFrame(step);
-  }
-}
+
 
 // ---------- NAYZA UCHISHI ----------
 function svgToScreen(svg, x, y) { const r = svg.getBoundingClientRect(), s = r.width / 220; return [r.left + (x + 10) * s, r.top + (y + 10) * s, s]; }
@@ -663,23 +891,35 @@ async function flyArrow(k, o) {
   const [ex, ey, sc] = svgToScreen(svg, hx, hy);
   const br = btn ? btn.getBoundingClientRect() : { left: innerWidth - 40, top: innerHeight - 120, width: 0, height: 0 };
   const sx = o.sx || br.left + br.width / 2, sy = o.sy || br.top + br.height / 2;
-  const L = Math.hypot(ex - sx, ey - sy), lift = Math.min(40, L * 0.09);    // haqiqiy o'qdek yengil yoy
+  const L = Math.hypot(ex - sx, ey - sy), lift = Math.min(40, L * 0.09);    // yengil yoy
   const cx = (sx + ex) / 2, cy = (sy + ey) / 2 - lift;
   let ov = document.getElementById('fly');
   if (!ov) { ov = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); ov.id = 'fly'; document.body.appendChild(ov); }
   ov.setAttribute('viewBox', `0 0 ${innerWidth} ${innerHeight}`); ov.setAttribute('width', innerWidth); ov.setAttribute('height', innerHeight);
-  ov.innerHTML = `<path id="trail" fill="none" stroke="rgba(240,205,110,.55)" stroke-width="2" stroke-linecap="round"/>${arrowG(sx, sy, 0, sc * 1.25, 'fa')}`;
+  const w = wpnOf(t.zone), spin = isSpin(w), turns = w === 'fuma' ? 2.6 : 4.5;
+  ov.innerHTML = `<path id="trail" fill="none" stroke="${spin ? 'rgba(220,220,230,.35)' : 'rgba(230,90,70,.5)'}" stroke-width="${spin ? 5 : 2}" stroke-linecap="round"/>${weaponG(w, sx, sy, 0, sc * 1.25, 'fa')}`;
+  const extra = o.combo >= 3 ? [[-80, 34, -13, 9], [70, 58, 11, -10]] : [];        // uchlik zarba
+  if (extra.length) ov.insertAdjacentHTML('beforeend', extra.map((q, j) => weaponG(w, sx + q[0], sy + q[1], 0, sc * 1.1, 'fx' + j)).join(''));
+  const fxs = extra.map((q, j) => ov.querySelector('#fx' + j));
   const fa = ov.querySelector('#fa'), trail = ov.querySelector('#trail');
   if (btn) btn.style.visibility = 'hidden';
   const D = o.power ? Math.round(430 - o.power * 170) : 420, t0 = performance.now(), pts = [];
-  hap('i', 'medium'); playWhoosh(0.5);
+  hap('i', 'medium'); playThrow(w, D / 1000 + 0.05);
   await new Promise(res => {
     const step = now => {
       let u = Math.min(1, (now - t0) / D); const e = u < 1 ? u * (0.75 + 0.25 * u) : 1;
       const x = (1 - e) * (1 - e) * sx + 2 * (1 - e) * e * cx + e * e * ex, y = (1 - e) * (1 - e) * sy + 2 * (1 - e) * e * cy + e * e * ey;
       const vx = 2 * (1 - e) * (cx - sx) + 2 * e * (ex - cx), vy = 2 * (1 - e) * (cy - sy) + 2 * e * (ey - cy);
       const s = sc * (1.12 - 0.12 * e);
-      fa.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(Math.atan2(vy, vx) * 180 / Math.PI - 180).toFixed(1)}) scale(${s.toFixed(3)})`);
+      const ang = spin ? e * turns * 360 + landRot(d.d, t) * 180 / Math.PI - turns * 360 : Math.atan2(vy, vx) * 180 / Math.PI - 180;
+      fa.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${s.toFixed(3)})`);
+      extra.forEach((q, j) => {
+        const ax = sx + q[0], ay = sy + q[1], bx = ex + q[2], by = ey + q[3], qx = (ax + bx) / 2, qy = (ay + by) / 2 - lift - 20;
+        const X = (1 - e) * (1 - e) * ax + 2 * (1 - e) * e * qx + e * e * bx, Y = (1 - e) * (1 - e) * ay + 2 * (1 - e) * e * qy + e * e * by;
+        const VX = 2 * (1 - e) * (qx - ax) + 2 * e * (bx - qx), VY = 2 * (1 - e) * (qy - ay) + 2 * e * (by - qy);
+        const A = spin ? e * turns * 360 * (j ? -1 : 1) : Math.atan2(VY, VX) * 180 / Math.PI - 180;
+        fxs[j].setAttribute('transform', `translate(${X.toFixed(1)} ${Y.toFixed(1)}) rotate(${A.toFixed(1)}) scale(${(sc * 1.05).toFixed(3)})`);
+      });
       pts.push([x, y]); if (pts.length > 14) pts.shift();
       trail.setAttribute('d', 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L'));
       if (u < 1) requestAnimationFrame(step); else res();
@@ -687,12 +927,12 @@ async function flyArrow(k, o) {
     requestAnimationFrame(step);
   });
   ov.innerHTML = '';
+  extra.forEach(q => { const [px, py] = [ex + q[2], ey + q[3]]; sparks(px, py, 1, { n: 10, smoke: 3, ink: 4 }); });
   // nishonga qadaldi
   const g = document.querySelector('#home #arws');
   if (g) g.querySelectorAll(`.arw[data-k="${k}"]`).forEach(x => x.remove());
   if (g) {
-    const rot = ARROW_DIR + (hsh(d.d + k + 'a') - 0.5) * 0.22;
-    g.insertAdjacentHTML('beforeend', `<g class="arw" data-k="${k}"><ellipse cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" rx="2.4" ry="1.7" fill="rgba(0,0,0,.6)"/>${arrowG(hx, hy, rot)}</g>`);
+    g.insertAdjacentHTML('beforeend', `<g class="arw" data-k="${k}">${embedG(w, hx, hy, landRot(d.d, t))}</g>`);
     wobble(g.querySelector(`.arw[data-k="${k}"] .spr`));
   }
   impact(t, ex, ey);
@@ -702,6 +942,7 @@ async function flyArrow(k, o) {
   if (sub) sub.textContent = sub.textContent.replace(' · bajarildi', ' · ' + ZNAME[t.zone].toLowerCase());
   const seen = ls.get('seen', {}); seen[seenKey(d.d, t)] = 1; ls.set('seen', seen);
   updateSide();
+  setAura();
   await sleep(650);
 }
 function impact(t, x, y) {
@@ -709,10 +950,13 @@ function impact(t, x, y) {
   hap('i', t.zone === 0 ? 'heavy' : t.zone <= 2 ? 'medium' : 'light');
   if (t.zone === 0) setTimeout(() => hap('n', 'success'), 120);
   sparks(x, y, t.zone);
+  if (t.zone === 0) gravityFx(x, y);
   const w = document.querySelector('#home .tgw');
   if (w) { w.classList.remove('jig'); void w.offsetWidth; w.classList.add('jig'); }
   const f = document.createElement('div'); f.className = 'pfloat'; f.style.left = x + 'px'; f.style.top = y + 'px';
   f.textContent = (t.zone === 0 ? '🎯 ' : '') + t.acc + '%'; document.body.appendChild(f); setTimeout(() => f.remove(), 1500);
+  const cf = document.createElement('div'); cf.className = 'cfloat'; cf.style.left = x + 'px'; cf.style.top = (y + 26) + 'px';
+  cf.textContent = '+' + ZONE_CHAKRA[t.zone] + ' ⚡ chakra'; document.body.appendChild(cf); setTimeout(() => cf.remove(), 1800);
 }
 
 // ---------- BUGUN SAHIFASI ----------
@@ -756,11 +1000,11 @@ function renderHome() {
     const pending = skipNew.indexOf(t.k) >= 0;
     const sub = t.k === 'oral' ? (t.topic ? esc(t.topic) : 'ovozli javob') + ' · ~5 daq' : t.legacy ? t.n + ' ta savol' : t.n + ' ta · ~' + (t.est || 1) + ' daq' + (t.practice ? ' · mashq' : '');
     const right = t.done && !pending ? `<span class="shot hit zc${t.zone}">${t.acc}%</span>`
-      : t.done && pending ? `<span class="shot ready"><svg viewBox="0 0 24 24" class="nock"><path d="M18 18 L8.5 8.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M3.5 3.5 L13 5.6 L5.6 13Z" fill="currentColor"/><path d="M15.2 15.2 L21 14.6 L20.4 17.6 L17.6 17.6Z M15.2 15.2 L14.6 21 L17.6 20.4 L17.6 17.6Z" fill="currentColor" opacity=".5"/></svg></span>`
+      : t.done && pending ? `<span class="shot ready">${weaponIcon(t.zone)}</span>`
       : isT ? `<span class="shot go"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>` : `<span class="shot miss">—</span>`;
     const prog = !t.done && t.n > 1 && t.ans ? `<div class="pb"><i style="width:${Math.round(t.ans / t.n * 100)}%"></i></div>` : '';
     const reason = t.done && !pending ? ' · ' + ZNAME[t.zone].toLowerCase() : t.ans && !t.done ? ' · ' + t.ans + '/' + t.n : '';
-    const subTxt = pending ? '<span class="rdy">🏹 Tayyor — <small>torting yoki bosing</small></span>' : `<span>${sub}${reason}</span>`;
+    const subTxt = pending ? '<span class="rdy">🥷 Tayyor — <small>torting yoki bosing</small></span>' : `<span>${sub}${reason}</span>`;
     return `<button class="trow ${!isT && !t.done ? 'dim' : ''} ${pending ? 'ready' : ''}" data-k="${t.k}" ${isT ? `onclick="${pending ? 'fireArrow' : 'startTask'}('${t.k}')"` : ''}>
       <span class="ti">${ic}</span><span class="tm"><b>${esc(nm)}</b>${subTxt}${prog}</span>${right}</button>`;
   }).join('');
@@ -773,25 +1017,27 @@ function renderHome() {
     <button class="pill ghost" style="margin-top:12px" onclick="${d0.ahead ? `pickDay('${d0.ahead.d}')` : 'openAhead()'}">${d0.ahead ? '→ Ertangi vazifalarga o\'tish' : '▶ Ertangi vazifalarni hozir bajarish'}</button>
     ${tom.spill ? `<div class="hint" style="margin-top:8px">Yana ${tom.spill} ta kartochka vaqtga sig'madi — keyingi kunlarga taqsimlanadi.</div>` : ''}</div>` : '';
   const fullHtml = d.full && d.tasks.length && !skipNew.length ? `<button class="fullbar" onclick="showDayCard('${d.d}')">🏆 <span>${isToday ? 'Bugungi reja to\'liq bajarildi!' : isAhead ? 'Ertangi reja ham tayyor!' : 'Bu kungi reja to\'liq bajarilgan'}</span><span class="go">Kartochka ›</span></button>` : '';
-  const pastInfo = !isT && d.cnt ? `<div class="card" onclick="showDayCard('${d.d}')"><div class="row between"><h2>${fmtD(d.d)}</h2><span class="hint">${d.cnt} ta savol · 🖼 kartochka</span></div><div class="hint" style="margin-top:6px">Aniqlik ${d.acc}% · ${st.arrows} ta o'q${d.center ? ' · ' + d.center + ' tasi markazda' : ''}</div></div>` : '';
+  const pastInfo = !isT && d.cnt ? `<div class="card" onclick="showDayCard('${d.d}')"><div class="row between"><h2>${fmtD(d.d)}</h2><span class="hint">${d.cnt} ta savol · 🖼 kartochka</span></div><div class="hint" style="margin-top:6px">Aniqlik ${d.acc}% · ${st.arrows} ta zarba${d.center ? ' · ' + d.center + ' tasi markazda' : ''}</div></div>` : '';
   $('#home').innerHTML = `
     <div class="hdr">
-      <div class="avatar">${esc((d0.name || 'A')[0].toUpperCase())}</div>
+      ${d0.ninja ? `<button class="njmini" onclick="show('ach')" aria-label="Akademiya">${ninjaSVG(d0.ninja.rank, { id: 'hd' })}</button>` : `<div class="avatar">${esc((d0.name || 'A')[0].toUpperCase())}</div>`}
       <span class="chip">🔥 ${seriya ? seriya.cur : d0.streak}</span><span class="sp"></span>
       <button class="ib" onclick="openCalendar()" aria-label="Kalendar"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></button>
       <button class="ib" onclick="openSettings()" aria-label="Sozlamalar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
     <div class="dstrip">${strip}</div>
     <div class="hero" id="hero">
-      <div class="tgw">${targetSVG(d.d, d.tasks.filter(t => skipNew.indexOf(t.k) < 0))}</div>
+      <div class="tgw"><div class="aura ${auraLevel()}"></div>${targetSVG(d.d, d.tasks.filter(t => skipNew.indexOf(t.k) < 0), null, '', d.full && !skipNew.length)}</div>
       <div class="side" id="side"></div>
     </div>
-    <div class="dlabel">${isToday ? '‹ suring — boshqa kun ›' : isAhead ? '📅 Ertangi reja — bugun oldindan bajaryapsiz' : fmtD(d.d)}</div>
+    <div class="dlabel">${isToday ? '‹ suring — boshqa kun ›<button class="inbtn" onclick="toggleInsight()">◉ Keng nigoh</button>' : isAhead ? '📅 Ertangi reja — bugun oldindan bajaryapsiz' : fmtD(d.d)}</div>
     ${fullHtml}${nextHtml}
-    ${skipNew.length ? `<div class="readybar">🏹 <b>${skipNew.length} ta o'q</b> otishga tayyor — tortib yoki bosib oting</div>` : ''}
+    ${skipNew.length ? `<div class="readybar">🥷 <b>${skipNew.length} ta qurol</b> otishga tayyor — tortib yoki bosib oting</div>` : ''}
     <div class="tlist">${tasksHtml}</div>
     ${pastInfo}${tomHtml}`;
   updateSide(skipNew);
+  setAura();
+  bindInsight(document.querySelector('#home .tgw'));
   bindSwipe($('#hero'));
   READY = skipNew.slice();
   document.querySelectorAll('#home .trow.ready').forEach(bindPull);
@@ -804,7 +1050,7 @@ function updateSide(skip) {
   const done = tasks.filter(t => t.done), est = d.tasks.filter(t => !t.done).reduce((a, t) => a + (t.k === 'oral' ? 5 : t.est || 1), 0);
   const acc = done.length ? Math.round(done.reduce((a, t) => a + t.acc, 0) / done.length) : null;
   el.innerHTML = `<div class="sv"><b>${acc === null ? '—' : acc + '%'}</b><span>Aniqlik</span></div>
-    <div class="sv"><b>${done.length}<span style="font-size:15px;color:var(--hint)"> / ${tasks.length}</span></b><span>O'qlar</span></div>
+    <div class="sv"><b>${done.length}<span style="font-size:15px;color:var(--hint)"> / ${tasks.length}</span></b><span>Zarbalar</span></div>
     <div class="sv"><b>${isActive(d.d) ? (est ? '~' + est : '✓') : (d.center || 0)}</b><span>${isActive(d.d) ? (est ? 'daqiqa qoldi' : 'tugadi') : 'markazda'}</span></div>`;
 }
 // Bajarilgan vazifaning o'qi "tayyor" bo'lib turadi — foydalanuvchi bosganda otiladi
@@ -825,13 +1071,13 @@ async function fireArrow(k, o) {
     if (rd && t) { const sp = document.createElement('span'); sp.textContent = (t.k === 'oral' ? (t.topic || 'ovozli javob') : t.n + ' ta') + ' · ' + ZNAME[t.zone].toLowerCase(); rd.replaceWith(sp); }
   }
   const bar = document.querySelector('.readybar');
-  if (bar) { if (READY.length) bar.innerHTML = `🏹 <b>${READY.length} ta o'q</b> otishga tayyor — tortib yoki bosib oting`; else bar.remove(); }
+  if (bar) { if (READY.length) bar.innerHTML = `🥷 <b>${READY.length} ta qurol</b> otishga tayyor — tortib yoki bosib oting`; else bar.remove(); }
   if (!READY.length && dd.d !== todayKey()) {
-    if (dd.full) { await sleep(300); renderHome(); toast('📅 Ertangi reja ham to\'liq bajarildi!'); sparks(innerWidth / 2, 160, 0, { n: 50, ring: true, ringR: 110 }); }
+    if (dd.full) { await sleep(300); await stampFx(); renderHome(); toast('📅 Ertangi reja ham to\'liq bajarildi!'); sparks(innerWidth / 2, 160, 0, { n: 50, ring: true, ringR: 110 }); }
     return;
   }
   if (!READY.length) {
-    if (DASH.plan.full) { await sleep(300); renderHome(); toast('🏆 Bugungi reja to\'liq bajarildi!'); sparks(innerWidth / 2, 160, 0, { n: 60, ring: true, ringR: 120 }); }
+    if (DASH.plan.full) { await sleep(300); await stampFx(); renderHome(); toast('🏆 Bugungi reja to\'liq bajarildi!'); sparks(innerWidth / 2, 160, 0, { n: 60, ring: true, ringR: 120 }); }
     await celebrate();
     const td = todayKey();
     if (DASH.plan.full && !ls.get('card' + td, 0)) { ls.set('card' + td, 1); await sleep(400); showDayCard(td); }
@@ -911,7 +1157,7 @@ function renderCal() {
   for (let i = 0; i < (first.getDay() + 6) % 7; i++) cells += '<span class="e"></span>';
   for (let k = 1; k <= nd; k++) {
     const key = CALV + '-' + String(k).padStart(2, '0'), h = by[key];
-    const cls = (h && h.arrows ? 'z zc' + avgZone(h) : '') + (key === todayKey() ? ' t' : '') + (key === DAY ? ' s' : '');
+    const cls = (h && h.arrows ? 'z zc' + avgZone(h) : '') + (h && h.full && h.tasks.length ? ' seal' : '') + (key === todayKey() ? ' t' : '') + (key === DAY ? ' s' : '');
     cells += h ? `<button class="${cls}" onclick="closeSheet();pickDay('${key}')">${k}</button>` : `<span class="e" style="background:var(--card2);color:var(--hint);border-radius:12px;opacity:.5">${k}</span>`;
   }
   const can = k => { const [a, b] = CALV.split('-').map(Number); const d = new Date(a, b - 1 + k, 1); const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); return (DASH.hist || []).some(h => h.d.slice(0, 7) === key); };
@@ -974,7 +1220,8 @@ function renderAch() {
   const got = d.ach.reduce((s, a) => s + a.tier, 0), total = d.ach.reduce((s, a) => s + a.max, 0);
   const nx = d.next, r = d.records || {};
   $('#ach').innerHTML = `
-    <div class="row between"><h1>Yutuqlar</h1><span class="chip">🏅 ${got} / ${total}</span></div>
+    ${academyHtml()}
+    <div class="row between" style="margin-top:22px"><h2 style="font-size:20px">🏅 Yutuqlar</h2><span class="chip">🏅 ${got} / ${total}</span></div>
     <div class="card" style="margin-top:16px;display:flex;align-items:center;gap:16px">
       ${ring(total ? got / total * 100 : 0, got, 'nishon', 96, 8)}
       <div style="flex:1;min-width:0"><h2>${got ? 'Zo\'r ketyapsiz!' : 'Birinchi nishon yaqin'}</h2><p class="hint" style="margin:6px 0 0">${nx ? nx.i + ' Keyingisi: <b>' + esc(nx.n) + '</b> — ' + nx.cur + '/' + nx.need + ' ' + esc(nx.u) : 'Hamma nishonlar olingan!'}</p></div></div>
@@ -986,7 +1233,7 @@ function renderAch() {
     }).join('')}</div>
     <div class="card recs" style="margin-top:12px"><h2 style="margin-bottom:6px">🏆 Rekordlar</h2>
       <div class="rw"><span class="e">🔥</span><span class="n">Eng uzun seriya</span><b>${r.streak || 0} kun</b></div>
-      <div class="rw"><span class="e">🎯</span><span class="n">Bir kunda markazga</span><b>${r.center || 0} o'q</b></div>
+      <div class="rw"><span class="e">🎯</span><span class="n">Bir kunda markazga</span><b>${r.center || 0} zarba</b></div>
       <div class="rw"><span class="e">🎙</span><span class="n">Eng yuqori og'zaki baho</span><b>${r.oral || 0}</b></div>
       <div class="rw"><span class="e">✦</span><span class="n">Eng aniq kun</span><b>${r.acc || 0}%</b></div>
       <div class="rw"><span class="e">📚</span><span class="n">Bir kunda savol</span><b>${r.answers || 0}</b></div></div>`;
@@ -1014,7 +1261,7 @@ async function celebrate() {
     ls.set('ach', cur); ls.set('rec', DASH.records || {}); ls.set('seenInit', 1);
     const n = DASH.ach.reduce((s, a) => s + a.tier, 0);
     if (n) setTimeout(() => toast('🏅 Sizda ' + n + ' ta nishon bor'), 800);
-    checkSkins();
+    checkSkins(); checkPowers(); checkRank();
     return;
   }
   const fresh = [];
@@ -1024,21 +1271,21 @@ async function celebrate() {
   ls.set('ach', cur);
   const pr = ls.get('rec', {}), r = DASH.records || {}, msg = [];
   if (r.streak > (pr.streak || 0) && r.streak > 1) msg.push('🔥 eng uzun seriya: ' + r.streak + ' kun');
-  if (r.center > (pr.center || 0) && r.center > 1) msg.push('🎯 bir kunda markazga ' + r.center + ' o\'q');
+  if (r.center > (pr.center || 0) && r.center > 1) msg.push('🎯 bir kunda markazga ' + r.center + ' zarba');
   if (r.oral > (pr.oral || 0) && pr.oral) msg.push('🎙 og\'zaki: ' + r.oral);
   if (r.answers > (pr.answers || 0) && pr.answers) msg.push('📚 bir kunda ' + r.answers + ' savol');
   ls.set('rec', r);
   if (msg.length) { toast('🏆 Yangi rekord! ' + msg[0]); hap('n', 'success'); }
   if (fresh.length) renderAch();
   BUSY = true;
-  try { await checkSkins(); } finally { BUSY = false; }
+  try { await checkSkins(); await checkPowers(); await checkRank(); } finally { BUSY = false; }
 }
 function ceremony(a, tier, op) {
   op = op || {};
   return new Promise(res => {
     const t = op.tier || (a.max === 1 ? 3 : tier);
     const el = document.createElement('div'); el.id = 'cer';
-    el.innerHTML = `<div class="rays"></div><div class="big">${medalSVG(a, t, 1)}</div><div class="k">${op.kicker || 'YANGI NISHON'}</div><h1>${esc(a.n)}</h1>
+    el.innerHTML = `<div class="rays"></div><div class="big">${op.svg || medalSVG(a, t, 1)}</div><div class="k">${op.kicker || 'YANGI NISHON'}</div><h1>${esc(a.n)}</h1>
       <div class="tn" style="color:${['', '#f0b37a', '#e6ecf2', '#ffd76a'][t]}">${op.kicker ? '✦' : a.max === 1 ? '✦' : TIERN[t] + ' daraja'}</div><p>${esc(a.d)} — ${a.t[tier - 1]} ${esc(a.u)}</p>
       <button class="pill">${op.btn || 'Ajoyib!'}</button>`;
     document.body.appendChild(el);
@@ -1068,9 +1315,9 @@ function miniRingC(p) {
 // ===================================================================
 // --- NISHON TERILARI: seriya 30 kun — kumush, 100 kun — chempion (oltin-qora) ---
 const SKINS = [
-  { id: 'bronza', n: 'Bronza', need: 0, d: 'Boshlang\'ich nishon' },
-  { id: 'kumush', n: 'Kumush', need: 30, d: '30 kunlik seriya uchun' },
-  { id: 'chempion', n: 'Chempion', need: 100, d: '100 kunlik seriya uchun — oltin va qora' }
+  { id: 'bronza', n: 'Yog\'och', need: 0, d: 'Mashq nishoni' },
+  { id: 'kumush', n: 'Tun', need: 30, d: '30 kunlik seriya uchun — qora lak va kumush' },
+  { id: 'chempion', n: 'Oltin muhr', need: 100, d: '100 kunlik seriya uchun — qora lak va oltin' }
 ];
 function seriyaBest() { const a = DASH && DASH.ach ? DASH.ach.find(x => x.c === 'seriya') : null; return Math.max(a ? a.best : 0, ls.get('skinMax', 0)); }
 function skinOpen(sk) { return seriyaBest() >= sk.need; }
@@ -1125,16 +1372,7 @@ function comboFx(n, x, y) {
   setTimeout(() => hap('i', 'heavy'), 160);
   playCombo(n);
 }
-function playCombo(n) {
-  if (!SOUND) return;
-  const a = audio(); if (!a) return;
-  const t = a.currentTime + 0.16, base = 1046.5 * Math.pow(2, Math.min(n - 2, 6) / 12 * 2);
-  [0, 4, 7, 12].slice(0, Math.min(4, n + 1)).forEach((st, k) => {
-    const o = a.createOscillator(), g = a.createGain(); o.type = 'triangle'; o.frequency.value = base * Math.pow(2, st / 12);
-    g.gain.setValueAtTime(0, t + k * 0.07); g.gain.linearRampToValueAtTime(0.09, t + k * 0.07 + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, t + k * 0.07 + 0.7);
-    o.connect(g); g.connect(a.destination); o.start(t + k * 0.07); o.stop(t + k * 0.07 + 0.75);
-  });
-}
+
 
 // --- TORTIB OTISH: tayyor o'qni barmoq bilan orqaga tortib qo'yib yuborish ---
 let PULL = null;
@@ -1193,13 +1431,15 @@ function drawPull() {
   const rot = Math.atan2(ty - ny, tx - nx) - Math.PI;
   const st = Math.floor(pw * 5);
   if (st !== P.step) { P.step = st; hap('i', 'light'); playCreak(pw); }
-  // kamon ipi: tugmaning ikki chetidan tortilgan nuqtaga
-  const px = -uy / L * 26, py = ux / L * 26;
-  const col = pw > 0.85 ? '#ffd76a' : 'rgba(240,205,110,.85)';
-  ov.innerHTML = `<path d="M${(P.ax + px).toFixed(1)} ${(P.ay + py).toFixed(1)} L${nx.toFixed(1)} ${ny.toFixed(1)} L${(P.ax - px).toFixed(1)} ${(P.ay - py).toFixed(1)}" fill="none" stroke="${col}" stroke-width="1.6"/>
-    <line x1="${nx.toFixed(1)}" y1="${ny.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="rgba(240,205,110,.28)" stroke-width="1.2" stroke-dasharray="3 7"/>
-    ${arrowG(nx + (tx - nx) / Math.hypot(tx - nx, ty - ny) * 0 , ny, rot, sc * 1.12).replace('class="spr"', '')}
-    <g transform="translate(${P.ax.toFixed(1)} ${(P.ay - 44).toFixed(1)})"><rect x="-34" y="-13" width="68" height="22" rx="11" fill="rgba(0,0,0,.65)"/><text x="0" y="3" text-anchor="middle" fill="${col}" font-size="12" font-weight="700">${Math.round(pw * 100)}%</text></g>`;
+  // kuch halqasi (tugma atrofida) va orqaga tortilgan qurol
+  const tk2 = (curDay().tasks.find(x => x.k === P.k) || {}), wq = wpnOf(tk2.zone), circ = 2 * Math.PI * 30;
+  const col = pw > 0.85 ? '#ff6a4d' : 'rgba(235,95,70,.9)';
+  const wrot = isSpin(wq) ? pw * 4 : rot;
+  ov.innerHTML = `<circle cx="${P.ax.toFixed(1)}" cy="${P.ay.toFixed(1)}" r="30" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="4"/>
+    <circle cx="${P.ax.toFixed(1)}" cy="${P.ay.toFixed(1)}" r="30" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(circ * pw).toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 ${P.ax.toFixed(1)} ${P.ay.toFixed(1)})"/>
+    <line x1="${nx.toFixed(1)}" y1="${ny.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="rgba(235,95,70,.3)" stroke-width="1.2" stroke-dasharray="3 7"/>
+    ${weaponG(wq, nx, ny, wrot, sc * 1.12).replace('class="spr"', '')}
+    <g transform="translate(${P.ax.toFixed(1)} ${(P.ay - 48).toFixed(1)})"><rect x="-34" y="-13" width="68" height="22" rx="11" fill="rgba(0,0,0,.7)"/><text x="0" y="3" text-anchor="middle" fill="${col}" font-size="12" font-weight="700">${Math.round(pw * 100)}%</text></g>`;
 }
 function playCreak(pw) {
   if (!SOUND) return;
@@ -1216,30 +1456,30 @@ const WDL = ['yakshanba', 'dushanba', 'seshanba', 'chorshanba', 'payshanba', 'ju
 function dayCardSVG(d) {
   const seriya = DASH.ach ? DASH.ach.find(a => a.c === 'seriya') : null, dt = new Date(d.d + 'T12:00:00');
   const done = d.tasks.filter(t => t.done), acc = done.length ? Math.round(done.reduce((s, t) => s + t.acc, 0) / done.length) : 0;
-  const tg0 = targetSVG(d.d, d.tasks, null, 'c').replace('<svg class="tgt" viewBox="-10 -10 220 220">', '<svg x="250" y="300" width="580" height="580" viewBox="-12 -12 224 224" overflow="visible">');
+  const tg0 = targetSVG(d.d, d.tasks, null, 'c', d.full).replace('<svg class="tgt" viewBox="-10 -10 220 220">', '<svg x="250" y="300" width="580" height="580" viewBox="-12 -12 224 224" overflow="visible">');
   const stat = (x, v, l) => `<text x="${x}" y="1000" text-anchor="middle" font-size="64" font-weight="700" fill="#fbf2da">${v}</text><text x="${x}" y="1046" text-anchor="middle" font-size="26" fill="#b9a982" letter-spacing="2">${l}</text>`;
   const chips = d.tasks.slice(0, 6).map((t, i) => {
     const [ic, nm] = splitTitle(t.title), x = i % 2 ? 556 : 96, y = 1100 + Math.floor(i / 2) * 62;
-    const zc = ['#f0cd6e', '#d9aa52', '#bf8a40', '#9a7246', '#7a6450', '#64584c'][t.done ? t.zone : 5];
-    return `<rect x="${x}" y="${y}" width="428" height="50" rx="25" fill="rgba(255,255,255,.06)" stroke="rgba(233,196,106,.22)"/>
+    const zc = ['#e2462f', '#c9603f', '#a8714b', '#867058', '#6c6359', '#575250'][t.done ? t.zone : 5];
+    return `<rect x="${x}" y="${y}" width="428" height="50" rx="25" fill="rgba(255,255,255,.06)" stroke="rgba(226,80,59,.3)"/>
       <text x="${x + 26}" y="${y + 34}" font-size="25" fill="#efe4c8">${ic} ${esc(nm.length > 18 ? nm.slice(0, 17) + '…' : nm)}</text>
       <rect x="${x + 324}" y="${y + 8}" width="92" height="34" rx="17" fill="${t.done ? zc : 'rgba(255,255,255,.08)'}"/>
-      <text x="${x + 370}" y="${y + 32}" text-anchor="middle" font-size="22" font-weight="700" fill="${t.done ? '#1a140a' : '#9c9078'}">${t.done ? t.acc + '%' : '—'}</text>`;
+      <text x="${x + 370}" y="${y + 32}" text-anchor="middle" font-size="22" font-weight="700" fill="${t.done ? '#fff7f1' : '#9c9078'}">${t.done ? t.acc + '%' : '—'}</text>`;
   }).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
-    <defs><radialGradient id="cbg" cx=".5" cy=".38" r=".8"><stop offset="0" stop-color="#2b2112"/><stop offset=".55" stop-color="#120e08"/><stop offset="1" stop-color="#050403"/></radialGradient>
-      <linearGradient id="cfr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc93"/><stop offset=".5" stop-color="#8a6420"/><stop offset="1" stop-color="#f6dc93"/></linearGradient>
-      <radialGradient id="cgl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f0c35a" stop-opacity=".35"/><stop offset="1" stop-color="#f0c35a" stop-opacity="0"/></radialGradient></defs>
+    <defs><radialGradient id="cbg" cx=".5" cy=".38" r=".8"><stop offset="0" stop-color="#3a1512"/><stop offset=".55" stop-color="#140c0c"/><stop offset="1" stop-color="#060404"/></radialGradient>
+      <linearGradient id="cfr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a6c"/><stop offset=".5" stop-color="#7a140b"/><stop offset="1" stop-color="#ff8a6c"/></linearGradient>
+      <radialGradient id="cgl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e2503b" stop-opacity=".35"/><stop offset="1" stop-color="#f0c35a" stop-opacity="0"/></radialGradient></defs>
     <rect width="1080" height="1350" fill="url(#cbg)"/>
     <rect x="28" y="28" width="1024" height="1294" rx="44" fill="none" stroke="url(#cfr)" stroke-width="3"/>
-    <text x="540" y="128" text-anchor="middle" font-size="30" fill="#e9c46a" letter-spacing="10" font-weight="700">KUN YAKUNI</text>
-    <text x="540" y="196" text-anchor="middle" font-size="54" fill="#fff6dd" font-weight="700">${dt.getDate()}-${MONTHS[dt.getMonth()].toLowerCase()}, ${WDL[dt.getDay()]}</text>
-    ${d.full ? `<text x="540" y="252" text-anchor="middle" font-size="28" fill="#cdbf9f">🏆 Reja to'liq bajarildi</text>` : ''}
+    <rect x="380" y="78" width="320" height="62" rx="6" fill="#c8372d"/><rect x="386" y="84" width="308" height="50" rx="4" fill="none" stroke="rgba(255,240,230,.5)" stroke-width="2"/><text x="540" y="121" text-anchor="middle" font-size="32" fill="#fff4ec" letter-spacing="8" font-weight="700">KUN YAKUNI</text>
+    <text x="540" y="210" text-anchor="middle" font-size="54" fill="#fff6dd" font-weight="700">${dt.getDate()}-${MONTHS[dt.getMonth()].toLowerCase()}, ${WDL[dt.getDay()]}</text>
+    ${d.full ? `<text x="540" y="260" text-anchor="middle" font-size="28" fill="#cdbf9f">🏆 Reja to'liq bajarildi</text>` : ''}
     <circle cx="540" cy="590" r="380" fill="url(#cgl)"/>
     ${tg0}
-    ${stat(180, acc + '%', 'ANIQLIK')}${stat(420, done.length + '/' + d.tasks.length, 'O\'QLAR')}${stat(660, d.center || done.filter(t => t.zone === 0).length, 'MARKAZDA')}${stat(900, '🔥' + (seriya ? seriya.cur : 0), 'SERIYA')}
+    ${stat(180, acc + '%', 'ANIQLIK')}${stat(420, done.length + '/' + d.tasks.length, 'ZARBALAR')}${stat(660, d.center || done.filter(t => t.zone === 0).length, 'MARKAZDA')}${stat(900, '🔥' + (seriya ? seriya.cur : 0), 'SERIYA')}
     ${chips}
-    <text x="540" y="1296" text-anchor="middle" font-size="24" fill="#8f8165" letter-spacing="3">TAKRORLASH · HAR KUNI OZ-OZ</text></svg>`;
+    <text x="540" y="1306" text-anchor="middle" font-size="22" fill="#8f8165" letter-spacing="3">TAKRORLASH · NINJA YO'LI — HAR KUNI OZ-OZ</text></svg>`;
 }
 function resolveVars(str) {
   const cs = getComputedStyle(document.body);
@@ -1276,7 +1516,7 @@ async function shareDayCard() {
   try {
     const dataUrl = await cardImage(d);
     const done = d.tasks.filter(t => t.done), acc = done.length ? Math.round(done.reduce((s, t) => s + t.acc, 0) / done.length) : 0;
-    const cap = '🎯 <b>' + fmtD(d.d) + '</b> — aniqlik ' + acc + '%, ' + done.length + '/' + d.tasks.length + ' o\'q' + (d.full ? ' · reja to\'liq bajarildi 🏆' : '');
+    const cap = '🎯 <b>' + fmtD(d.d) + '</b> — aniqlik ' + acc + '%, ' + done.length + '/' + d.tasks.length + ' zarba' + (d.full ? ' · reja to\'liq bajarildi 🏆' : '');
     // telefon "Ulashish" oynasini qo'llasa — to'g'ridan-to'g'ri
     try {
       const blob = await (await fetch(dataUrl)).blob(), file = new File([blob], 'kun-yakuni.jpg', { type: 'image/jpeg' });
@@ -1293,6 +1533,289 @@ async function apiPost(action, data) {
   const j = await r.json();
   if (j.error) throw new Error(j.error);
   return j;
+}
+
+// ===================================================================
+// ---------- NINJA QOBILIYATLARI (original dizayn) ----------
+// 1) Tortishish zarbasi — markazga (90%+) tekkanda   2) Keng nigoh — 3 kun ketma-ket 90%+ da ochiladi
+// 3) Energiya halqasi — seriyaga qarab   4) Uchlik zarba — kombo ×3 va undan ko'p   5) Kun muhri — reja to'liq
+// 6) Fon aurasi — kunning natijasiga qarab
+// ===================================================================
+function seriyaCur() { const a = DASH && DASH.ach ? DASH.ach.find(x => x.c === 'seriya') : null; return a ? a.cur : 0; }
+function auraLevel() { const n = seriyaCur(); return n >= 100 ? 'a3' : n >= 30 ? 'a2' : n >= 7 ? 'a1' : ''; }
+// --- fon aurasi: kunning o'rtacha halqasi ---
+function setAura() {
+  const d = DASH && DASH.plan ? curDay() : null, seen = ls.get('seen', {});
+  const done = d ? d.tasks.filter(t => t.done && (!isActive(d.d) || seen[seenKey(d.d, t)])) : [];
+  if (!done.length) { delete document.documentElement.dataset.aura; return; }
+  document.documentElement.dataset.aura = String(Math.round(done.reduce((s, t) => s + t.zone, 0) / done.length));
+}
+// --- 1) TORTISHISH ZARBASI ---
+function gravityFx(x, y) {
+  const g = document.querySelector('#home #arws');
+  if (g && g.animate) { g.style.transformOrigin = '100px 100px'; g.style.transformBox = 'view-box';
+    g.animate([{ transform: 'scale(1)' }, { transform: 'scale(.82)', offset: .35 }, { transform: 'scale(1.05)', offset: .7 }, { transform: 'scale(1)' }], { duration: 760, easing: 'cubic-bezier(.3,.7,.3,1)' }); }
+  const h = document.getElementById('home');
+  if (h && h.animate) h.animate([{ transform: 'scale(1)', filter: 'none' }, { transform: 'scale(.975)', filter: 'contrast(1.25) saturate(1.3)', offset: .3 }, { transform: 'scale(1)', filter: 'none' }], { duration: 620, easing: 'ease-out' });
+  sparks(x, y, 0, { n: 0, smoke: 0, ink: 0, ring: true, ringR: 190, ringMax: 40 });
+  setTimeout(() => sparks(x, y, 0, { n: 0, smoke: 0, ink: 0, ring: true, ringR: 120, ringMax: 30 }), 120);
+  playGravity();
+}
+function playGravity() {
+  if (!SOUND) return;
+  const a = audio(); if (!a) return;
+  const t = a.currentTime + 0.04, o = a.createOscillator(), g = a.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(70, t); o.frequency.exponentialRampToValueAtTime(34, t + 0.9);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.75, t + 0.05); g.gain.exponentialRampToValueAtTime(0.001, t + 1.1);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + 1.15);
+  const n = a.createBufferSource(); n.buffer = noiseBuf(a, 0.9);
+  const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(900, t); lp.frequency.exponentialRampToValueAtTime(120, t + 0.8);
+  const ng = a.createGain(); ng.gain.setValueAtTime(0.35, t); ng.gain.exponentialRampToValueAtTime(0.001, t + 0.9);
+  n.connect(lp); lp.connect(ng); ng.connect(a.destination); n.start(t);
+}
+// --- 5) KUN MUHRI ---
+function sealG(x, y, s) {
+  return `<g transform="translate(${x} ${y}) rotate(-12) scale(${s || 1})" class="seal">
+    <rect x="-17" y="-17" width="34" height="34" rx="3" fill="#c8372d" opacity=".93"/>
+    <rect x="-14.5" y="-14.5" width="29" height="29" rx="2" fill="none" stroke="rgba(255,240,230,.75)" stroke-width="1.2"/>
+    <text x="0" y="7.5" text-anchor="middle" font-size="21" font-weight="700" fill="#fff4ec" font-family="serif">完</text></g>`;
+}
+async function stampFx() {
+  const svg = document.querySelector('#home svg.tgt'); if (!svg) return;
+  const r = svg.getBoundingClientRect(), [x, y] = svgToScreen(svg, 156, 156);
+  const el = document.createElement('div'); el.className = 'stamp-fx';
+  el.innerHTML = `<svg viewBox="-20 -20 40 40" width="130" height="130">${sealG(0, 0, 1)}</svg>`;
+  el.style.left = x + 'px'; el.style.top = y + 'px';
+  document.body.appendChild(el);
+  await sleep(330);
+  playStamp(); hap('i', 'heavy');
+  sparks(x, y, 3, { n: 0, smoke: 12, ink: 28 });
+  await sleep(500); el.remove();
+}
+function playStamp() {
+  if (!SOUND) return;
+  const a = audio(); if (!a) return;
+  const t = a.currentTime, o = a.createOscillator(), g = a.createGain(); o.type = 'sine';
+  o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.45);
+  g.gain.setValueAtTime(0.9, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.6); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + 0.65);
+  const n = a.createBufferSource(); n.buffer = noiseBuf(a, 0.12); const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 700;
+  const ng = a.createGain(); ng.gain.setValueAtTime(0.8, t); ng.gain.exponentialRampToValueAtTime(0.001, t + 0.12); n.connect(f); f.connect(ng); ng.connect(a.destination); n.start(t);
+}
+// --- 2) KENG NIGOH: nishon "rentgen"ga o'tadi, mavzular nuqta bo'lib chiqadi ---
+function insightOpen() { const a = DASH && DASH.ach ? DASH.ach.find(x => x.c === 'mergan') : null; return !!(a && a.best >= 3); }
+function toggleInsight() {
+  const w = document.querySelector('#home .tgw'); if (!w) return;
+  if (!insightOpen()) { const a = DASH.ach.find(x => x.c === 'mergan'); hap('n', 'warning'); toast('🔒 Keng nigoh — 3 kun ketma-ket 90%+ aniqlikda ochiladi (' + (a ? a.best : 0) + '/3)'); return; }
+  if (w.classList.contains('insight')) { w.classList.remove('insight'); const o = w.querySelector('.ins'); if (o) o.remove(); return; }
+  w.classList.add('insight'); hap('i', 'medium'); playInsight();
+  const list = (DASH.subjects || []).flatMap(s => s.topics);
+  const pts = list.map((t, i) => {
+    const a = i * 2.39996 + 0.6, r = 12 + (100 - t.mastery) * 0.74, x = 100 + r * Math.cos(a), y = 100 + r * Math.sin(a);
+    const c = t.mastery >= 80 ? '#ffd36a' : t.mastery >= 50 ? '#ffa05a' : '#ff4a3a';
+    const nm = String(t.title).split(/[ —-]/)[0].slice(0, 12);
+    return `<g class="ip ${t.mastery < 50 ? 'weak' : ''}" onclick='event.stopPropagation();topicMenu(${t.id}, ${JSON.stringify(t.title).replace(/'/g, '&#39;')}, ${t.due})'>
+      <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="transparent"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="${c}"/>
+      <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="none" stroke="${c}" stroke-width="1" opacity=".6"/>
+      <text x="${x.toFixed(1)}" y="${(y - 8).toFixed(1)}" text-anchor="middle" font-size="7" fill="#e9fbff">${esc(nm)} ${t.mastery}%</text></g>`;
+  }).join('');
+  w.insertAdjacentHTML('beforeend', `<svg class="ins" viewBox="-10 -10 220 220"><circle cx="100" cy="100" r="92" fill="none" stroke="rgba(150,230,255,.5)" stroke-dasharray="2 4"/>
+    <line class="scan" x1="100" y1="100" x2="100" y2="8" stroke="rgba(150,230,255,.55)" stroke-width="1.4"/>${pts}</svg>`);
+  toast('◉ Keng nigoh: qizil — zaif mavzular. Bosib takrorlang');
+}
+function playInsight() {
+  if (!SOUND) return;
+  const a = audio(); if (!a) return;
+  const t = a.currentTime;
+  [523.25, 784, 1046.5, 1568].forEach((f, i) => { const o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t + i * 0.06); g.gain.linearRampToValueAtTime(0.06, t + i * 0.06 + 0.02); g.gain.exponentialRampToValueAtTime(0.0005, t + i * 0.06 + 0.9);
+    o.connect(g); g.connect(a.destination); o.start(t + i * 0.06); o.stop(t + i * 0.06 + 1); });
+}
+function bindInsight(w) {
+  if (!w) return;
+  let last = 0;
+  w.addEventListener('touchend', e => { const now = Date.now(); if (now - last < 320) { e.preventDefault(); toggleInsight(); last = 0; } else last = now; });
+  w.addEventListener('dblclick', toggleInsight);
+}
+// yangi qobiliyatlar ochilganda tantana
+async function checkPowers() {
+  const seen = ls.get('powSeen', null), cur = { insight: insightOpen(), a1: seriyaCur() >= 7, a2: seriyaCur() >= 30, a3: seriyaCur() >= 100 };
+  if (seen === null) { ls.set('powSeen', cur); return; }
+  const P = [['insight', '◉', 'Keng nigoh', 'Nishonni ikki marta bosing — mavzular xaritasi ochiladi, zaiflari qizil yonadi'],
+    ['a1', '🔥', 'Energiya halqasi', '7 kunlik seriya — nishon atrofida energiya aylanadi'],
+    ['a2', '🔥', 'Kuchli energiya', '30 kunlik seriya — halqa yorqinlashdi'],
+    ['a3', '🔥', 'Alangali energiya', '100 kunlik seriya — nishon alangada']];
+  for (const [k, i, n, d] of P) if (cur[k] && !seen[k]) { seen[k] = true; ls.set('powSeen', seen); await ceremony({ c: 'pw' + k, i, n, d, t: [1], u: '', max: 1 }, 1, { kicker: 'YANGI QOBILIYAT', tier: 3, btn: 'Zo\'r!' }); }
+  ls.set('powSeen', Object.assign(seen, cur));
+}
+
+// ===================================================================
+// ---------- NINJA ACADEMY: ninja qiyofasi, unvonlar, jang ----------
+// ===================================================================
+const ZONE_CHAKRA = [12, 9, 7, 5, 3, 1];
+const RANK_LOOK = [
+  { suit: '#6c717b', dark: '#4b4f57', acc: '#9aa0aa', name: 'Shogird' },
+  { suit: '#2d3f68', dark: '#1d2a48', acc: '#c8372d', name: 'Yosh ninja' },
+  { suit: '#1c1b21', dark: '#0f0e12', acc: '#c8372d', name: 'Ninja' },
+  { suit: '#1c1b21', dark: '#0f0e12', acc: '#e0a52a', name: 'Usta ninja' },
+  { suit: '#efe8d6', dark: '#cfc5ad', acc: '#e0a52a', name: 'Afsonaviy ninja' }
+];
+// O'zimizning original ninja: kapyushon, niqob, peshonaband; unvonga qarab sharf, qilich, zirh, plash, alanga qo'shiladi
+function ninjaSVG(r, opt) {
+  opt = opt || {};
+  const L = RANK_LOOK[Math.max(0, Math.min(4, r || 0))], id = 'nj' + r + (opt.id || '');
+  const eye = opt.foe ? '#f4f7ff' : '#1a1416';
+  const skin = opt.foe ? '#2a2233' : '#f0cfb2';
+  const suit = opt.foe ? '#1a1420' : L.suit, dark = opt.foe ? '#0d0a12' : L.dark, acc = opt.foe ? '#6b2a7a' : L.acc;
+  return `<svg class="ninja ${opt.foe ? 'foe' : ''}" viewBox="0 0 120 150"><defs>
+      <radialGradient id="${id}au" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="${opt.foe ? '#8a2be2' : r >= 4 ? '#ffcc55' : '#ff5a3c'}" stop-opacity=".55"/><stop offset="1" stop-color="${opt.foe ? '#8a2be2' : '#ff5a3c'}" stop-opacity="0"/></radialGradient></defs>
+    ${r >= 3 || opt.foe ? `<ellipse class="njaura" cx="60" cy="82" rx="58" ry="68" fill="url(#${id}au)"/>` : ''}
+    ${r >= 4 && !opt.foe ? `<g class="njflame">${[18, 34, 50, 66, 82, 98].map((x, i) => `<path d="M${x} 128 C${x - 8} 108 ${x + 2} 96 ${x + 4} ${80 - i % 2 * 10} C${x + 8} 98 ${x + 14} 110 ${x + 6} 128Z" fill="#ffb347" opacity=".55"/>`).join('')}</g>` : ''}
+    <ellipse cx="60" cy="144" rx="30" ry="4.5" fill="rgba(0,0,0,.28)"/>
+    ${r >= 3 && !opt.foe ? `<path d="M34 62 C24 92 22 120 28 140 L92 140 C98 120 96 92 86 62Z" fill="#7a1a14"/>` : ''}
+    ${r >= 2 && !opt.foe ? `<g transform="rotate(-28 60 80)"><rect x="57.5" y="28" width="5" height="88" rx="1.5" fill="#2b2b30"/><rect x="56" y="22" width="8" height="16" rx="2" fill="#5a1d18"/><rect x="54" y="37" width="12" height="3" rx="1" fill="${L.acc}"/></g>` : ''}
+    <path d="M42 118 L40 142 L52 142 L56 120Z M78 118 L80 142 L68 142 L64 120Z" fill="${dark}"/>
+    <path d="M38 64 C36 84 38 104 42 122 L78 122 C82 104 84 84 82 64 C76 58 44 58 38 64Z" fill="${suit}"/>
+    <path d="M60 60 L52 122 M60 60 L68 122" stroke="${dark}" stroke-width="1.2" opacity=".6"/>
+    <rect x="40" y="96" width="40" height="6" rx="2" fill="${acc}"/>
+    <path d="M38 66 C30 78 28 92 30 104 L37 104 C37 92 39 80 44 70Z M82 66 C90 78 92 92 90 104 L83 104 C83 92 81 80 76 70Z" fill="${suit}"/>
+    <circle cx="33.5" cy="106" r="4.5" fill="${skin}"/><circle cx="86.5" cy="106" r="4.5" fill="${skin}"/>
+    ${r >= 3 && !opt.foe ? `<path d="M32 62 C38 54 50 56 52 66 L36 74Z M88 62 C82 54 70 56 68 66 L84 74Z" fill="#2a2a30" stroke="${L.acc}" stroke-width="1.4"/>` : ''}
+    ${r >= 1 && !opt.foe ? `<path class="njscarf" d="M40 60 C50 66 70 66 80 60 L80 67 C70 72 50 72 40 67Z" fill="${L.acc}"/><path class="njtail" d="M76 64 C88 66 98 60 106 52 C100 64 92 72 80 72Z" fill="${L.acc}"/>` : ''}
+    <circle cx="60" cy="40" r="22" fill="${suit}"/>
+    <path d="M40 40 C40 26 50 18 60 18 C70 18 80 26 80 40 L80 46 C74 42 46 42 40 46Z" fill="${dark}"/>
+    <path d="M43 36 C48 32 72 32 77 36 L77 46 C71 43 49 43 43 46Z" fill="${skin}"/>
+    <path d="M42 30 C50 26 70 26 78 30 L78 35 C70 31 50 31 42 35Z" fill="${acc}"/>
+    ${r >= 1 || opt.foe ? `<path class="njtail" d="M77 31 C86 28 92 22 96 16 C94 26 88 33 79 35Z" fill="${acc}"/>` : ''}
+    <path d="M46 39 L55 41 M74 39 L65 41" stroke="${opt.foe ? '#c99' : '#3a2a22'}" stroke-width="1.6" stroke-linecap="round"/>
+    <ellipse cx="52.5" cy="43.5" rx="3" ry="${opt.foe ? 1.6 : 2.4}" fill="${eye}"/><ellipse cx="67.5" cy="43.5" rx="3" ry="${opt.foe ? 1.6 : 2.4}" fill="${eye}"/>
+    ${opt.foe ? '' : '<circle cx="53.4" cy="42.6" r=".9" fill="#fff"/><circle cx="68.4" cy="42.6" r=".9" fill="#fff"/>'}
+    <path d="M41 46 C48 50 72 50 79 46 L80 56 C72 62 48 62 40 56Z" fill="${dark}"/>
+    ${r >= 4 && !opt.foe ? '<circle cx="60" cy="30.5" r="2.4" fill="#fff6d0"/>' : ''}</svg>`;
+}
+function rankBar(n) {
+  const pct = n.nextAt ? Math.round((n.chakra - n.rankAt) / (n.nextAt - n.rankAt) * 100) : 100;
+  return `<div class="ckbar"><i style="width:${Math.max(2, pct)}%"></i></div>`;
+}
+function academyHtml() {
+  const n = DASH.ninja; if (!n) return '';
+  const f = n.foe, B = n.battles;
+  return `<div class="row between"><h1>Ninja Akademiyasi</h1><span class="chip">⚡ ${n.chakra}</span></div>
+    <div class="card njcard">
+      <div class="njbig">${ninjaSVG(n.rank, { id: 'big' })}</div>
+      <div class="njinfo"><div class="hint">Unvon</div><h2 class="njrank">${esc(n.rankName)}</h2>
+        <div class="hint" style="margin-top:8px">Chakra</div><b class="njck">${n.chakra}${n.nextAt ? `<span> / ${n.nextAt}</span>` : ''}</b>
+        ${rankBar(n)}
+        <div class="hint" style="margin-top:6px">${n.nextAt ? 'Keyingi unvon: <b>' + esc(n.nextName) + '</b> — ' + (n.nextAt - n.chakra) + ' chakra' : 'Eng yuqori unvon!'}</div></div>
+      <div class="ladder">${n.ranks.map((x, i) => `<div class="${i <= n.rank ? 'on' : ''}">${ninjaSVG(i, { id: 'l' + i })}<span>${esc(x.n)}</span></div>`).join('')}</div>
+    </div>
+    <div class="card battle">
+      <div class="row between"><h2>⚔️ Jang</h2><span class="hint">${B.wins} g'alaba · ${B.losses} mag'lubiyat</span></div>
+      ${f ? `<div class="foe"><div class="foeav">${ninjaSVG(2, { foe: true, id: 'foe' })}</div>
+        <div><div class="hint">Raqib — eng zaif mavzungiz</div><b>${esc(f.title)}</b><div class="hint">O'zlashtirish ${f.mastery}% · ${f.n} kartochka</div></div></div>
+        <div class="hint" style="margin:10px 0 12px">10 ta savol. 70% to'g'ri javob — g'alaba, <b>+50 chakra</b> va mavzu "zabt etildi". Ko'p xato qilsangiz raqib yutadi. Jang takrorlash jadvalini o'zgartirmaydi.</div>
+        <button class="pill shoot" onclick="startBattle(${f.tid})">⚔️ Jangga kirish</button>`
+      : `<p class="hint">Jang uchun kamida 4 ta kartochkali mavzu kerak.</p>`}
+    </div>
+    ${n.boss ? `<div class="card battle boss"><div class="row between"><h2>🏯 Katta jang</h2><span class="hint">${n.boss.wonThisWeek ? '✓ shu hafta yutildi' : 'haftalik sinov'}</span></div>
+      <div class="hint" style="margin:8px 0 12px">O'rganilgan hamma mavzulardan aralash ${n.boss.n} ta savol. 70% to'g'ri — g'alaba va <b>+${n.boss.win} chakra</b> (haftasiga bir marta).</div>
+      <button class="pill ghost" ${n.boss.pool < 8 ? 'disabled style="opacity:.4"' : ''} onclick="startBattle(-1)">🏯 Katta jangga kirish</button></div>` : ''}
+    ${n.tech ? `<div class="card"><div class="row between"><h2>📜 Texnikalar</h2><span class="hint">${n.tech.filter(t => t.open).length} / ${n.tech.length}</span></div>
+      <div class="techgrid">${n.tech.map(t => `<div class="tech ${t.open ? 'on' : ''}"><span class="ti2">${t.i}</span><b>${esc(t.n)}</b><span>${t.open ? esc(t.d) : '🔒 ' + t.cur + '/' + t.need + ' · ' + esc(t.d)}</span></div>`).join('')}</div></div>` : ''}
+    ${B.conquered.length ? `<div class="card"><h2>🏯 Zabt etilgan mavzular</h2><div class="tomo">${B.conquered.map(x => `<span>✓ ${esc(x.title)}</span>`).join('')}</div></div>` : ''}
+    <div class="card"><h2>⚡ Chakra qanday yig'iladi</h2><div class="hint" style="margin-top:8px;line-height:1.6">
+      To'g'ri javob — <b>+1</b><br>Vazifa nishonga tegsa — markaz <b>+12</b>, 1-halqa +9, 2-halqa +7, 3-halqa +5…<br>Reja to'liq bajarilgan kun — <b>+15</b><br>Jangda g'alaba — <b>+50</b> (bir mavzu uchun kuniga bir marta)<br>
+      Chakra faqat aniqlik uchun beriladi — ko'p savol yechish emas, to'g'ri yechish muhim.</div></div>`;
+}
+// --- unvon ko'tarilishi tantanasi ---
+async function checkRank() {
+  const n = DASH && DASH.ninja; if (!n) return;
+  const prev = ls.get('rank', null);
+  if (prev === null) { ls.set('rank', n.rank); return; }
+  if (n.rank > prev) {
+    ls.set('rank', n.rank);
+    await ceremony({ c: 'rank' + n.rank, i: '🥷', n: n.rankName, d: 'Ninjangiz kuchaydi — yangi kiyim va qurol ochildi', t: [n.rankAt], u: 'chakra', max: 1 }, 1,
+      { kicker: 'YANGI UNVON', tier: 3, btn: 'Davom etamiz!', svg: ninjaSVG(n.rank, { id: 'cer' }) });
+  } else if (n.rank < prev) ls.set('rank', n.rank);
+}
+// --- JANG ---
+let BAT = null;
+async function startBattle(tid) {
+  hap('i', 'heavy'); unlockAudio();
+  show('study'); document.body.classList.add('study');
+  $('#study').innerHTML = '<div class="skel" style="height:60px"></div><div class="skel" style="height:300px"></div>';
+  if (tg) { tg.BackButton.show(); tg.BackButton.onClick(quitStudy); }
+  try {
+    const r = await api('battle', { tid: String(tid) });
+    if (r.error) throw new Error(r.error);
+    S = { mode: 'battle', task: null, title: r.title, practice: true, tag: todayKey() + '|battle|' + Date.now().toString(36), cards: r.cards.map(mix), i: 0, ok: 0, n: 0, answers: [], done: {}, requeued: {},
+      battle: { foe: r.foe, foeHP: 100, myHP: 100, over: false, need: Math.ceil(r.cards.length * 0.7), lives: r.cards.length - Math.ceil(r.cards.length * 0.7) + 1 } };
+    playGong();
+    renderCard();
+  } catch (e) { $('#study').innerHTML = `<div class="card" style="text-align:center"><h2>Jang boshlanmadi</h2><p class="hint">${esc(e.message)}</p><button class="pill" onclick="quitStudy()">Orqaga</button></div>`; }
+}
+function battleBar() {
+  const B = S.battle, rk = DASH.ninja ? DASH.ninja.rank : 0;
+  return `<div class="bbar"><button class="x" onclick="quitStudy()">✕</button>
+    <div class="bside me"><div class="av" id="meAv">${ninjaSVG(rk, { id: 'bme' })}</div><div class="hp"><i id="meHP" style="width:${B.myHP}%"></i></div></div>
+    <b class="vs">VS</b>
+    <div class="bside fo"><div class="hp"><i id="foHP" style="width:${B.foeHP}%"></i></div><div class="av" id="foAv">${ninjaSVG(2, { foe: true, id: 'bfo' })}</div></div></div>
+    <div class="hint" style="text-align:center;margin:-4px 0 10px">${esc(B.foe.title)} · ${Math.min(S.i + 1, S.cards.length)}/${S.cards.length}</div>`;
+}
+function battleHit(good) {
+  const B = S.battle; if (!B || B.over) return;
+  if (good) {
+    B.foeHP = Math.max(0, B.foeHP - 100 / B.need);
+    const av = $('#foAv'), hp = $('#foHP');
+    if (hp) hp.style.width = B.foeHP + '%';
+    if (av) { const r = av.getBoundingClientRect(); throwAt(r.left + r.width / 2, r.top + r.height / 2); setTimeout(() => { av.classList.remove('hurt'); void av.offsetWidth; av.classList.add('hurt'); }, 300); }
+  } else {
+    B.myHP = Math.max(0, B.myHP - 100 / B.lives);
+    const hp = $('#meHP'), av = $('#meAv'); if (hp) hp.style.width = B.myHP + '%';
+    if (av) { av.classList.remove('hurt'); void av.offsetWidth; av.classList.add('hurt'); }
+    const fl = document.createElement('div'); fl.className = 'redflash'; document.body.appendChild(fl); setTimeout(() => fl.remove(), 500);
+    playHit(4); hap('n', 'error');
+  }
+  if (B.foeHP <= 0.01 || B.myHP <= 0) B.over = true;
+}
+function throwAt(x, y) {
+  const el = document.createElement('div'); el.className = 'bthrow';
+  el.innerHTML = `<svg viewBox="-13 -13 26 26" width="34" height="34">${weaponG('shuriken', 0, 0, 0, 1)}</svg>`;
+  const sx = innerWidth / 2, sy = innerHeight - 140;
+  el.style.left = sx + 'px'; el.style.top = sy + 'px'; document.body.appendChild(el);
+  playThrow('shuriken', 0.3);
+  el.animate([{ transform: 'translate(-50%,-50%) rotate(0)' }, { transform: `translate(calc(-50% + ${x - sx}px), calc(-50% + ${y - sy}px)) rotate(1080deg)` }], { duration: 320, easing: 'linear' }).finished
+    .then(() => { el.remove(); playHit(1); sparks(x, y, 1, { n: 14, smoke: 4, ink: 6 }); hap('i', 'medium'); }).catch(() => el.remove());
+}
+function playGong() {
+  if (!SOUND) return;
+  const a = audio(); if (!a) return;
+  const t = a.currentTime;
+  [[110, 0.5], [164.8, 0.25], [221, 0.18], [297, 0.1]].forEach(([f, v]) => { const o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f * 1.02, t); o.frequency.exponentialRampToValueAtTime(f, t + 1.5);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0005, t + 2.6); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + 2.7); });
+}
+async function finishBattle() {
+  const B = S.battle, win = B.foeHP <= 0.01 && S.n > 0 && S.ok / S.n >= 0.7;
+  await flush();
+  let res = { win: win };
+  try { res = await api('battleEnd', { tid: String(B.foe.tid), win: win ? '1' : '0', ok: String(S.ok), n: String(S.n) }); } catch (_) {}
+  const W = res.win;
+  $('#study').innerHTML = `<div class="done bres ${W ? 'win' : 'lose'}">
+    <div class="bk">${W ? 'G\'ALABA' : 'MAG\'LUBIYAT'}</div>
+    <div class="bpair"><div class="av me">${ninjaSVG(DASH.ninja ? DASH.ninja.rank : 0, { id: 'rme' })}</div><div class="av fo ${W ? 'down' : ''}">${ninjaSVG(2, { foe: true, id: 'rfo' })}</div></div>
+    <h2>${W ? '«' + esc(B.foe.title) + '» zabt etildi!' : 'Raqib hali kuchli'}</h2>
+    <p class="hint">${S.ok} / ${S.n} to'g'ri${W ? ' · <b style="color:var(--gold)">+50 chakra</b>' : ' — bu mavzuni takrorlab, yana urinib ko\'ring'}</p>
+    ${W ? '' : `<button class="pill ghost" onclick="startBattle(${B.foe.tid})">⚔️ Yana jang</button>`}
+    <button class="pill shoot" style="margin-top:10px" onclick="leaveBattle()">Akademiyaga qaytish</button></div>`;
+  if (W) { playFanfare(); sparks(innerWidth / 2, innerHeight * 0.35, 0, { n: 70, speed: 8, ring: true, ringR: 150, bias: 0 }); hap('n', 'success'); }
+  else hap('n', 'warning');
+}
+async function leaveBattle() {
+  S = null;
+  if (tg) { tg.BackButton.offClick(quitStudy); tg.BackButton.hide(); }
+  document.body.classList.remove('study');
+  await loadHome(true);
+  show('ach');
+  if (!BUSY) { BUSY = true; try { await checkRank(); } finally { BUSY = false; } }
 }
 
 // ---------- MAVZULAR ----------
@@ -1459,10 +1982,11 @@ async function startStudy(mode, tid, k, day) {
   } catch (e) { $('#study').innerHTML = `<div class="card" style="text-align:center"><h2>Xato</h2><p class="hint">${esc(e.message)}</p><button class="pill" onclick="quitStudy()">Orqaga</button></div>`; }
 }
 function topBar() {
+  if (S.battle) return battleBar();
   return `<div class="top"><button class="x" onclick="quitStudy()">✕</button><div class="pbar"><i style="width:${S.i / S.cards.length * 100}%"></i></div><span class="cnt">${Math.min(S.i + 1, S.cards.length)}/${S.cards.length}</span></div>`;
 }
 function renderCard() {
-  if (S.i >= S.cards.length) return finishStudy();
+  if (S.i >= S.cards.length || (S.battle && S.battle.over)) return finishStudy();
   const c = S.cards[S.i];
   const tags = (S.done[c.id] ? '<span class="tag" style="color:var(--warn);background:rgba(224,163,42,.12)">🔁 Qayta</span>' : '') + (c.hard ? '<span class="tag hard">🧩 Qiyin</span>' : '') + `<span class="tag">${esc(c.topic)}</span>`;
   const pic = c.img ? `<div class="pic"><img id="pic" alt=""><span class="hint" id="picMsg">Rasm yuklanmoqda…</span></div>` : '';
@@ -1550,10 +2074,11 @@ function record(c, g) {
   const good = g >= 1;
   if (!S.done[c.id]) {
     S.done[c.id] = 1; S.n++; if (good) S.ok++;
+    if (S.battle) battleHit(good);
     S.answers.push(Object.assign({ id: c.id, grade: g, good: good, practice: S.practice }, S.tag ? { tag: S.tag } : {}));
     if (S.answers.length >= 10) flush();
   }
-  if (g === 0 && !S.requeued[c.id]) { S.requeued[c.id] = 1; S.cards.push(mix(c)); }
+  if (g === 0 && !S.requeued[c.id] && !S.battle) { S.requeued[c.id] = 1; S.cards.push(mix(c)); }
 }
 let sending = Promise.resolve(null);
 function flush() {
@@ -1577,6 +2102,7 @@ async function loadRe(id) {
 }
 async function finishStudy() {
   const pct = S.n ? Math.round(S.ok / S.n * 100) : 0;
+  if (S.battle) return finishBattle();
   if (S.task) return finishTask(pct);
   const label = pct >= 90 ? "A'lo" : pct >= 70 ? 'Yaxshi' : pct >= 50 ? 'Yomon emas' : 'Mashq qilamiz';
   $('#study').innerHTML = `<div class="done">
@@ -1606,14 +2132,14 @@ function finishTask(pct) {
     <div style="display:flex;justify-content:center;margin-top:10px">${ring(pct, pct + '%', 'aniqlik', 170, 12)}</div>
     <div class="zonepred">${pred}</div>
     <div class="st3"><div><span class="hint">To'g'ri</span><b style="color:var(--good)">${S.ok}</b></div><div><span class="hint">Xato</span><b style="color:var(--bad)">${S.n - S.ok}</b></div></div>
-    <button class="pill shoot" id="shootBtn" onclick="shootBack()">🏹 O'qni olib, nishonga qaytish</button>
+    <button class="pill shoot" id="shootBtn" onclick="shootBack()">🥷 Qurolni olib, nishonga qaytish</button>
     <p class="hint" id="saveMsg" style="margin-top:12px">Natijalar saqlanmoqda…</p></div>`;
   animate($('#study'));
   hap('n', 'success');
   flush().then(r => { const m = $('#saveMsg'); if (m) m.textContent = r && r.ok ? '✓ Saqlandi' : DEMO ? '' : '⚠️ Internet uzildi — keyingi safar saqlanadi'; });
 }
 async function shootBack() {
-  const b = $('#shootBtn'); if (b) { b.textContent = '🏹 …'; b.onclick = null; }
+  const b = $('#shootBtn'); if (b) { b.textContent = '🥷 …'; b.onclick = null; }
   unlockAudio();
   await flush();
   S = null;
@@ -1648,7 +2174,7 @@ function show(v) {
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => { hap('i'); show(b.dataset.v); });
 
 // ---------- DEMO (brauzerda ko'rish uchun) ----------
-const DM = {
+const DM = { chakra: 960, wins: 1,
   cards: [
     { id: 2, tid: 1, topic: 'Bakteriya hujayrasi', type: 'flash', q: 'Mureinning eng asosiy vazifasi nima?', a: 'Osmotik himoya: hujayrani ichki bosimdan yorilib ketishdan saqlaydi.' },
     { id: 1, tid: 2, topic: 'Anemiyalar', type: 'case', q: '3 yoshli bola. Hb 86 g/l, MCV 64 fl, MCH 19 pg, ferritin 6 ng/ml. Eng ehtimolli tashxis?', options: ['Temir tanqisligi anemiyasi', 'B12 tanqisligi anemiyasi', 'Talassemiya minor', 'Aplastik anemiya'], correct: 0, a: 'Past MCV + past ferritin — temir tanqisligining klassik belgisi.' },
@@ -1700,8 +2226,8 @@ function demoApi(action, params) {
     const ahead = DM.ahead ? (() => { const ts = DM.aheadTasks.map(t => demoState(t, tk)), dn = ts.filter(t => t.done); return { d: tk, tasks: ts, plan: true, cnt: 0, ok: 0, acc: dn.length ? Math.round(dn.reduce((a, t) => a + t.acc, 0) / dn.length) : null, full: dn.length === ts.length, arrows: dn.length, center: dn.filter(t => t.zone === 0).length, last: '' }; })() : null;
     const A = (c, i, n, d, t, u, tier, cur, best, streak) => ({ c, i, n, d, t, u, tier, max: t.length, cur, best, need: tier < t.length ? t[tier] : null, streak: !!streak, dates: tier ? { 1: key(day(9)), 2: key(day(2)) } : {} });
     const ach = [A('mergan', '🎯', 'Mergan', 'Ketma-ket kunlar aniqlik 90% dan yuqori', [3, 7, 14], 'kun', 1, 2, 5, 1), A('seriya', '🔥', 'Seriya', 'Kunlik reja ketma-ket to\'liq bajarildi', [7, 30, 100], 'kun', 1, 12, 12, 1),
-      A('toza', '◎', 'Toza nishon', 'Hamma o\'qlar ichki halqalarda', [1, 5, 20], 'kun', 2, 6, 6), A('mukammal', '✦', 'Mukammal kun', 'Hamma o\'qlar markazda', [1, 5, 15], 'kun', 1, 2, 2),
-      A('oqdon', '🏹', 'To\'liq o\'qdon', 'Markazga tekkan o\'qlar jami', [10, 50, 200], 'o\'q', 1, 38, 38), A('notiq', '🎙', 'Notiq', 'Og\'zaki javoblarda ketma-ket 85+', [3, 5, 10], 'javob', 0, 2, 2, 1),
+      A('toza', '◎', 'Toza nishon', 'Hamma zarbalar ichki halqalarda', [1, 5, 20], 'kun', 2, 6, 6), A('mukammal', '✦', 'Mukammal kun', 'Hamma zarbalar markazda', [1, 5, 15], 'kun', 1, 2, 2),
+      A('oqdon', '✴️', 'Markaz ustasi', 'Markazga tekkan zarbalar jami', [10, 50, 200], 'zarba', 1, 38, 38), A('notiq', '🎙', 'Notiq', 'Og\'zaki javoblarda ketma-ket 85+', [3, 5, 10], 'javob', 0, 2, 2, 1),
       A('klinik', '🩺', 'Klinitsist', 'Klinik masalalar ketma-ket to\'g\'ri', [10, 25, 50], 'masala', 1, 14, 14, 1), A('ustoz', '🧠', 'Mavzu ustasi', 'O\'zlashtirilishi 90% ga yetgan mavzular', [1, 3, 5], 'mavzu', 0, 0, 0),
       A('yengdi', '💪', 'Qiyinni yengdi', 'Qiyin kartochka 3 marta ketma-ket eslandi', [1, 5, 15], 'kartochka', 1, 2, 2), A('erta', '🌅', 'Erta qush', 'Reja 9:00 gacha bajarilgan kunlar', [5, 15, 40], 'kun', 1, 7, 7),
       A('qaytish', '↩️', 'Qaytish', 'O\'tkazib yuborilgan kundan keyin reja bajarildi', [1, 3, 10], 'marta', 2, 4, 4), A('yuzlik', '📚', 'Yuzlik', 'Bir kunda 100+ savol', [1, 5, 20], 'kun', 0, 0, 0),
@@ -1711,6 +2237,12 @@ function demoApi(action, params) {
       plan, hist, ahead, tomorrow: DM.ahead ? { est: 3, spill: 0, tasks: DM.aheadTasks.map(t => ({ k: t.k, title: t.title, n: t.ids.length })) } : { est: 42, spill: 0, tasks: [{ k: 'due', title: '🔁 Takrorlash', n: 24 }, { k: 'case', title: '🩺 Klinik masalalar', n: 3 }, { k: 'oral', title: '🎙 Og\'zaki savol', n: 1 }, { k: 'new', title: '✨ Yangi savollar', n: 15 }] },
       ach, next: { c: 'mergan', i: '🎯', n: 'Mergan', tier: 2, tierName: 'kumush', cur: 5, need: 7, u: 'kun', hint: 'bugun aniqlik 90% dan oshsa +1 kun' },
       records: { streak: 12, center: 4, oral: 91, acc: 98, answers: 86 }, settings: { minutes: DM.minutes, exam: DM.exam, linked: true },
+      ninja: (() => { const R = [['Shogird', 0], ['Yosh ninja', 300], ['Ninja', 1000], ['Usta ninja', 3000], ['Afsonaviy ninja', 8000]], c = DM.chakra, r = R.reduce((a, x, i) => c >= x[1] ? i : a, 0);
+        return { chakra: c, rank: r, rankName: R[r][0], rankAt: R[r][1], nextAt: R[r + 1] ? R[r + 1][1] : null, nextName: R[r + 1] ? R[r + 1][0] : null,
+          foe: { tid: 3, title: 'Bakteriyalarning kislorodga munosabati', mastery: 22, n: 30 }, ranks: R.map(x => ({ n: x[0], at: x[1] })),
+          battles: { wins: DM.wins, losses: 1, today: 0, conquered: DM.wins ? [{ tid: 1, title: 'Bakteriya hujayrasi' }] : [], last: [] },
+          boss: { n: 15, win: 120, wonThisWeek: false, pool: 40 },
+          tech: [['🌀', 'Tortishish zarbasi', 'Birinchi marta markazga tegish', 1, 1], ['🍃', 'Shamol uchligi', 'Kombo ×3', 10, 10], ['◉', 'Keng nigoh', '3 kun ketma-ket 90%+', 2, 3], ['🔥', 'Temir iroda', '7 kunlik seriya', 7, 7], ['🜂', 'Olov muhri', 'Qiyin kartochkani yengish', 1, 1], ['🌙', 'Soya qadami', 'Reja 5 marta 9:00 gacha', 5, 5], ['🍂', 'Ming yaproq', 'Bir kunda 100 savol', 0, 1], ['🪨', 'Tog\' tayanchi', '50 ta o\'zlashtirilgan kartochka', 31, 50], ['🎙', 'So\'z kuchi', 'Og\'zaki 3 marta 85+', 2, 3], ['🐉', 'Ajdar ruhi', '30 kunlik seriya', 12, 30]].map((t, i) => ({ c: 't' + i, i: t[0], n: t[1], d: t[2], cur: t[3], need: t[4], open: t[3] >= t[4] })) }; })(),
       counts: { total: 148, mastered: 31, learning: 86, fresh: 31, weak: 7 },
       oral: [{ id: 2, title: 'Anemiyalar — bolalar laboratoriyasi qo\'llanmasi', subject: 'Gematologiya', avg: 64, n: 7 }, { id: 4, title: 'Eritrotsit indekslari', subject: 'Gematologiya', avg: null, n: 0 }, { id: 1, title: 'Bakteriya hujayrasi', subject: 'Mikrobiologiya', avg: 88, n: 4 }, { id: 3, title: 'Bakteriyalarning kislorodga munosabati', subject: 'Mikrobiologiya', avg: 72, n: 2 }],
       ranking: [{ id: 1, title: 'Bakteriya hujayrasi', acc: 92 }, { id: 4, title: 'Eritrotsit indekslari', acc: 84 }, { id: 3, title: 'Bakteriyalarning kislorodga munosabati', acc: 76 }, { id: 2, title: 'Anemiyalar — bolalar laboratoriyasi', acc: 64 }],
@@ -1719,6 +2251,9 @@ function demoApi(action, params) {
         { name: 'Mikrobiologiya', mastery: 61, cards: 76, topics: [{ id: 1, title: 'Bakteriya hujayrasi', mastery: 92, cards: 46, due: 5, next: '' }, { id: 3, title: 'Bakteriyalarning kislorodga munosabati', mastery: 22, cards: 30, due: 0, next: key(day(-11)) }] }
       ] });
   }
+  if (action === 'battle') { const T = +params.tid === -1;
+    return Promise.resolve({ foe: T ? { tid: -1, title: 'Katta jang — haftalik sinov', boss: true } : { tid: 3, title: 'Bakteriyalarning kislorodga munosabati' }, practice: true, task: 'battle', title: T ? '🏯 Katta jang' : '⚔️ Jang', cards: DM.cards.filter(c => c.type !== 'oral').slice(0, 10).map(c => Object.assign({}, c)) }); }
+  if (action === 'battleEnd') { const w = params.win === '1' && +params.ok / +params.n >= 0.7; if (w) { DM.chakra += 50; DM.wins++; } return Promise.resolve({ ok: true, win: w }); }
   if (action === 'cards') {
     if (params.mode === 'task') {
       const A = !!params.day, t = (A ? DM.aheadTasks : DM.tasks).find(x => x.k === params.k), store = A ? DM.ansA : DM.ans;
