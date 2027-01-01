@@ -1333,8 +1333,27 @@ function openSettings() {
     <div class="hint">Nishon terisi — uzun seriya uchun mukofot</div>
     ${skinPicker()}
     <div class="row between" style="margin-bottom:18px"><span>🔊 Nishon ovozi</span><button class="chip" id="sndBtn" onclick="toggleSound()">${SOUND ? 'Yoqilgan' : 'O\'chirilgan'}</button></div>
+    <div class="row between" style="margin-bottom:18px"><span>📱 Bosh ekranga ilova</span><button class="chip" id="hsBtn" onclick="addHome()">Qo'shish</button></div>
     <div class="hint" style="margin-bottom:18px">🔗 Maqsad boti: ${s.linked ? '<b class="gold">ulangan</b> — reja bajarilsa Maqsad nishoniga ham o\'q tegadi' : 'ulanmagan (yo\'riqnoma botdagi /yordam da)'}</div>
     <button class="pill" id="setSave" onclick="saveSettings()">Saqlash</button>`);
+  hsLabel();
+}
+// --- bosh ekranga qo'shish (Telegram Mini App yorlig'i) ---
+const hsOk = () => !!(tg && tg.addToHomeScreen && (!tg.isVersionAtLeast || tg.isVersionAtLeast('8.0')));
+function hsLabel() {
+  const b = $('#hsBtn'); if (!b) return;
+  if (!hsOk() || !tg.checkHomeScreenStatus) return;
+  try { tg.checkHomeScreenStatus(st => { const x = $('#hsBtn'); if (x && st === 'added') x.textContent = '✓ Qo\'shilgan'; }); } catch (_) {}
+}
+function addHome() {
+  hap('i', 'medium');
+  if (hsOk()) {
+    try { tg.onEvent('homeScreenAdded', () => { toast('📱 Ilova bosh ekranga qo\'shildi'); const x = $('#hsBtn'); if (x) x.textContent = '✓ Qo\'shilgan'; }); } catch (_) {}
+    try { tg.addToHomeScreen(); return; } catch (_) {}
+  }
+  openSheet(`<h2>📱 Bosh ekranga qo'shish</h2>
+    <p class="hint" style="margin:8px 0 12px">Telegram'ingiz bu tugmani qo'llamadi. Telegram'ni yangilang yoki iPhone'da «Shortcuts» (Команды) ilovasi orqali qo'shing:</p>
+    <div class="hint" style="line-height:1.7">1. «Shortcuts» → <b>+</b> → «Add Action» → <b>Open URLs</b><br>2. Manzil: <b>https://t.me/mavzu_takrorlashbot?startapp</b><br>3. Yuqoridagi nom → «Add to Home Screen», nom va belgini tanlang</div>`);
 }
 let SELMIN = null;
 function selMin(m) { SELMIN = m; document.querySelectorAll('#minSel button').forEach(b => b.classList.toggle('on', b.textContent === m + ' daq')); hap('i'); }
