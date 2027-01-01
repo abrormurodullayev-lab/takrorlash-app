@@ -407,6 +407,108 @@ body.tushinv #study{animation:tinv .46s}
 @keyframes shp{50%{opacity:.5;transform:scale(1.06)}}
 .bbar .av{position:relative}
 .slash{position:fixed;z-index:58;pointer-events:none;height:6px;width:240px;border-radius:6px;background:linear-gradient(90deg,transparent,#fff,#ff5a3c,transparent);box-shadow:0 0 18px #ff5a3c;transform-origin:center}
+/* ===== v18: katta nishon, sahna, qarg'alar, gipnoz, yangi mukofotlar ===== */
+.hero{flex-direction:column;align-items:center;gap:10px;margin:6px 0 4px}
+.tgw{width:min(calc(100vw - 44px),420px);height:auto;aspect-ratio:1}
+.side{flex:none;width:100%;flex-direction:row;justify-content:space-around;gap:6px;padding:0;text-align:center}
+.side .sv b{font-size:22px}
+.tgw .perch{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:3;pointer-events:none}
+.perch .crw{transition:opacity .35s}
+.perch .crw.gone{opacity:0}
+.perch .crw.back{animation:land .6s cubic-bezier(.2,1.3,.4,1)}
+@keyframes land{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.perch .bob{transform-box:fill-box;transform-origin:55% 100%;animation:peck 5s ease-in-out infinite}
+.perch .crw:nth-child(2) .bob{animation-delay:-1.7s;animation-duration:6.2s}
+.perch .crw:nth-child(3) .bob{animation-delay:-3.1s;animation-duration:4.6s}
+.perch .crw:nth-child(4) .bob{animation-delay:-.6s;animation-duration:7s}
+.perch .crw:nth-child(5) .bob{animation-delay:-2.4s}
+@keyframes peck{0%,60%,100%{transform:none}64%{transform:rotate(9deg)}70%{transform:rotate(-3deg)}76%{transform:rotate(6deg)}84%{transform:translateY(-.6px) rotate(-2deg)}90%{transform:none}}
+.rdychips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%;margin:2px 0 4px}
+.rchip{display:flex;align-items:center;gap:7px;padding:8px 12px 8px 8px;border-radius:99px;font-weight:600;font-size:13px;color:#fff6ef;
+  background:radial-gradient(circle at 20% 30%,#ff9b84,#d23a27 55%,#7a150c);box-shadow:0 4px 16px rgba(210,58,39,.45);animation:rdyP 1.5s ease-out infinite}
+.rchip .wi{width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
+.rchip .wi svg{width:20px;height:20px}
+.rchip small{opacity:.8;font-weight:500}
+.rchip.all{background:var(--pill);color:var(--pillt);animation:none;box-shadow:none;padding:8px 14px}
+/* otish sahnasi */
+#arena{position:fixed;inset:0;z-index:45;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .55s ease}
+#arena.on{opacity:1;pointer-events:auto}
+#arena .bg{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 60%}
+#arena .fog{position:absolute;left:-30%;right:-30%;height:34%;filter:blur(16px);opacity:.55;pointer-events:none}
+#arena .fog.f1{top:48%;background:radial-gradient(50% 50% at 30% 50%,rgba(200,190,200,.28),transparent 70%),radial-gradient(40% 50% at 75% 60%,rgba(200,190,200,.22),transparent 70%);animation:fogm 22s linear infinite alternate}
+#arena .fog.f2{top:62%;background:radial-gradient(45% 50% at 60% 50%,rgba(210,200,205,.3),transparent 70%);animation:fogm 16s linear infinite alternate-reverse}
+@keyframes fogm{from{transform:translateX(-8%)}to{transform:translateX(8%)}}
+#arena .atgt{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#arena .atgt .tgw{width:100%}
+#arena .stand{position:absolute;left:0;top:0;pointer-events:none}
+#arena .skipb{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));padding:7px 13px;border-radius:99px;background:rgba(0,0,0,.45);color:#f3e7df;font-size:12px}
+body.inarena #home,body.inarena nav{transition:opacity .45s,transform .6s cubic-bezier(.3,.8,.3,1)}
+body.inarena.cam #home{opacity:0;transform:scale(1.08)}
+body.inarena.cam nav{opacity:0}
+body.inarena #home .tgw{visibility:hidden}
+.leaf{position:absolute;top:-20px;width:12px;height:8px;border-radius:12px 0 12px 0;background:#8a2a1c;opacity:.7;pointer-events:none;animation:leaf linear infinite}
+@keyframes leaf{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(-160px,110vh) rotate(720deg)}}
+.flycrow{position:fixed;z-index:53;width:34px;height:26px;pointer-events:none;margin:-13px 0 0 -17px}
+.flycrow svg{width:100%;height:100%;overflow:visible}
+.flycrow .w{transform-box:fill-box;transform-origin:50% 100%;animation:flap .16s ease-in-out infinite alternate}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.75)}}
+/* sahifa foni: tungi osmon, oy, simyog'ochlar, tuman */
+body::before{height:100vh;opacity:.85;background:no-repeat center bottom/cover url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 800' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3CradialGradient id='m' cx='.5' cy='.5' r='.5'%3E%3Cstop offset='0' stop-color='%23f6e7d0' stop-opacity='.35'/%3E%3Cstop offset='1' stop-color='%23f6e7d0' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='318' cy='92' r='90' fill='url(%23m)'/%3E%3Ccircle cx='318' cy='92' r='30' fill='%23efe0c6' opacity='.55'/%3E%3Cpath d='M0 640 L60 580 L100 606 L160 540 L215 600 L255 566 L310 618 L350 578 L400 626 V800 H0Z' fill='%23000' opacity='.3'/%3E%3Cpath d='M0 690 L70 652 L130 676 L190 640 L250 682 L320 648 L400 688 V800 H0Z' fill='%23000' opacity='.38'/%3E%3Cg fill='%23000' opacity='.45'%3E%3Crect x='44' y='420' width='4' height='300'/%3E%3Crect x='30' y='432' width='32' height='3'/%3E%3Crect x='352' y='380' width='5' height='340'/%3E%3Crect x='336' y='394' width='38' height='3'/%3E%3C/g%3E%3Cpath d='M31 434 Q200 500 337 396 M61 434 Q210 520 373 396 M0 470 Q20 440 31 434 M373 396 Q390 410 400 420' stroke='%23000' stroke-width='1' fill='none' opacity='.45'/%3E%3C/svg%3E")}
+[data-theme="light"] body::before{opacity:.3}
+.bgfog{position:fixed;left:-20%;right:-20%;bottom:0;height:45vh;pointer-events:none;z-index:-1;background:radial-gradient(40% 40% at 30% 70%,rgba(190,170,180,.12),transparent 70%),radial-gradient(35% 35% at 75% 80%,rgba(190,170,180,.1),transparent 70%);filter:blur(10px);animation:fogm 26s linear infinite alternate}
+/* gipnoz */
+.hypno{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;animation:hyIn 2.7s ease-in-out forwards}
+.hypno .hz{position:absolute;inset:0;animation:recede 2.7s cubic-bezier(.25,.6,.3,1) forwards}
+.hypno i{position:absolute;left:50%;top:46%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;border-radius:50%}
+.hypno .r1{background:repeating-radial-gradient(circle,rgba(210,20,20,0) 0 26px,rgba(210,20,20,.42) 26px 31px);animation:hyR 1.3s linear infinite}
+.hypno .r2{background:conic-gradient(from 0deg,rgba(120,0,0,0),rgba(170,10,10,.4),rgba(120,0,0,0) 30%,rgba(170,10,10,.34) 55%,rgba(120,0,0,0) 80%);animation:spin 2.2s linear infinite}
+.hypno .r3{background:radial-gradient(circle,rgba(150,10,10,.25) 10%,rgba(40,0,0,.55) 65%)}
+@keyframes recede{from{transform:scale(1.4)}to{transform:scale(.45)}}
+@keyframes hyR{from{transform:scale(.85)}to{transform:scale(1.15)}}
+@keyframes hyIn{0%{opacity:0}12%{opacity:1}72%{opacity:1}100%{opacity:0}}
+body.hypnoon #study{animation:hyJ .11s linear 6}
+@keyframes hyJ{0%,100%{transform:none}25%{transform:translate(1.2px,-.6px)}75%{transform:translate(-1.2px,.6px)}}
+/* yangi mukofot shakllari */
+.md .sw{transform-box:view-box;transform-origin:50px 56px;animation:spin 7s linear infinite}
+.md .sw2{transform-box:view-box;transform-origin:50px 56px;animation:spin 4s linear infinite reverse}
+.md .mrays{transform-box:view-box;transform-origin:50px 56px;animation:spin 14s linear infinite}
+.md .flk{animation:flick .25s ease-in-out infinite alternate;transform-box:view-box;transform-origin:50px 80px}
+.md .glo{animation:auraP 2.6s ease-in-out infinite}
+/* seriya bosqichlari */
+.tgt .halo{transform-box:view-box;transform-origin:100px 100px;animation:spin 30s linear infinite}
+.tgt .rune{transform-box:view-box;transform-origin:100px 100px;animation:spin 60s linear infinite reverse}
+.tgt .shide{transform-box:fill-box;transform-origin:50% 0;animation:sway 3s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+
+[data-theme="dark"]{--sky1:#06050b;--sky2:#1b0c16;--sky3:#4a1518;--moon:#f1e3cb;--hill1:#140b0f;--hill2:#0b0709;--ground:#070506;--pole:#0c090a}
+[data-theme="light"]{--sky1:#2b2446;--sky2:#8a4048;--sky3:#e79a6e;--moon:#fff3dc;--hill1:#4a2a32;--hill2:#351c22;--ground:#24141a;--pole:#1d1014}
+[data-skin="qarga"]{--moon:#e04a36}
+[data-skin="chempion"]{--moon:#ffd98a}
+#arena .dist{position:absolute;left:50%;top:calc(18px + env(safe-area-inset-top));transform:translateX(-50%);padding:6px 14px;border-radius:99px;background:rgba(0,0,0,.45);color:#f4e6da;font-weight:700;font-size:13px;letter-spacing:.5px}
+.rchip{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.bflabel{position:fixed;z-index:55;pointer-events:none;transform:translate(-50%,-50%);font-weight:800;font-size:13px;letter-spacing:2px;color:#dff3ff;text-shadow:0 0 12px #3d8bff,0 0 4px #9fd6ff;animation:pf 1.9s ease-out forwards}
+.tbar{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px;font-size:12px;color:var(--hint)}
+.tbar .seg5{display:flex;gap:4px}.tbar .seg5 i{width:22px;height:7px;border-radius:4px;background:var(--card2)}
+.tbar .seg5 i.on{background:linear-gradient(90deg,#ffb12a,#ff5a1f);box-shadow:0 0 6px rgba(255,120,40,.6)}
+.tbar.full .tl{color:#ffb12a;font-weight:700}.tbar.full .seg5 i{animation:auraP 1s ease-in-out infinite}
+.tbtns{display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;gap:6px;margin:-2px -16px 10px;padding:4px 16px 6px;animation:fade .3s;scrollbar-width:none}
+.tbtn{flex:none;display:flex;align-items:center;gap:4px;padding:6px 10px;border-radius:99px;font-weight:700;font-size:12px;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.35);animation:rdyP 1.4s ease-out infinite}
+.tbtn b{font-size:15px}
+.el-shuriken.tbtn{background:linear-gradient(135deg,#8a94a0,#3b4048)}.el-olov.tbtn{background:linear-gradient(135deg,#ffb12a,#d1300f)}
+.el-suv.tbtn{background:linear-gradient(135deg,#5ec8ff,#0b4fb0)}.el-daraxt.tbtn{background:linear-gradient(135deg,#8ccf5a,#2d6a22)}
+.el-chaqmoq.tbtn{background:linear-gradient(135deg,#fff08a,#9a7a00);color:#1a1400}.el-kok.tbtn{background:linear-gradient(135deg,#8fd8ff,#1a3fd6)}
+.techname{position:fixed;left:50%;top:38%;z-index:58;transform:translate(-50%,-50%);pointer-events:none;text-align:center;font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:28px;color:#fff;letter-spacing:1px;animation:cmb 1.7s cubic-bezier(.2,1.4,.4,1) forwards;text-shadow:0 0 18px currentColor,2px 2px 0 rgba(0,0,0,.6)}
+.techname b{display:block;font-size:44px;font-style:normal}
+.techname.el-olov{color:#ffb12a}.techname.el-suv{color:#6fd0ff}.techname.el-daraxt{color:#8ccf5a}.techname.el-chaqmoq{color:#fff08a}.techname.el-kok{color:#8fd8ff}.techname.el-shuriken{color:#e6ebf0}
+.fxlayer{position:fixed;inset:0;z-index:55;pointer-events:none;overflow:visible}
+.av.burn svg{filter:drop-shadow(0 0 10px #3d8bff) brightness(.7) saturate(1.4)}
+.tstage{position:fixed;inset:0;z-index:54;pointer-events:none;background:radial-gradient(circle at 50% 40%,rgba(30,10,14,.55),rgba(4,2,3,.88) 70%);opacity:0;transition:opacity .35s}
+.tstage.on{opacity:1}
+.tstage .tfoe{position:absolute;left:50%;top:40%;width:150px;height:185px;margin:-92px 0 0 -75px}
+.tstage .tme{position:absolute;left:8%;bottom:8%;width:120px;height:148px;transform:scaleX(1)}
+.tstage .av,.tstage .tfoe.hurt{}
+.tstage .tfoe.hurt{animation:hurt .45s}
+.tstage .tfoe.burn svg{filter:drop-shadow(0 0 14px #3d8bff) brightness(.7) saturate(1.4)}
 </style>
 </head>
 <body>
@@ -444,6 +546,10 @@ function applyTheme() {
   try { const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(); tg.setHeaderColor(bg); tg.setBackgroundColor(bg); tg.setBottomBarColor && tg.setBottomBarColor(bg); } catch (_) {}
 }
 applyTheme();
+(() => { const f = document.createElement('div'); f.className = 'bgfog'; document.body.appendChild(f);
+  const L = document.createElement('div'); L.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden';
+  L.innerHTML = [0, 1, 2, 3].map(i => `<i class="leaf" style="left:${20 + i * 24}%;opacity:.35;animation-duration:${11 + i * 3}s;animation-delay:-${i * 4}s"></i>`).join('');
+  document.body.appendChild(L); })();
 if (tg) { tg.ready(); tg.expand(); try { tg.onEvent('themeChanged', applyTheme); } catch (_) {} }
 
 async function api(action, params) {
@@ -677,11 +783,7 @@ function crows(x, y, n) {
   document.body.appendChild(L); setTimeout(() => L.remove(), 1100);
 }
 // "esimda yo'q" — qisqa qizil-qora tush
-function tushPulse() {
-  const f = document.createElement('div'); f.className = 'tushfx'; document.body.appendChild(f);
-  document.body.classList.remove('tushinv'); void document.body.offsetWidth; document.body.classList.add('tushinv');
-  setTimeout(() => { f.remove(); document.body.classList.remove('tushinv'); }, 480);
-}
+function tushPulse() { hypno(); }
 const WISDOM = [['Zaiflikni bilish', 'kuchli bo\'lishning birinchi sharti. Qiyin kartochkalar — yo\'l ko\'rsatkich.'], ['Shoshma', 'tez javobdan ko\'ra to\'g\'ri javob qimmat.'],
   ['Takror', 'har bir zarba avvalgisidan aniqroq bo\'lsin.'], ['Sabr', 'bilim bir kunda emas, har kuni ozdan yig\'iladi.'], ['Sovuqqonlik', 'xato — dushman emas, u nimani takrorlash kerakligini aytadi.'],
   ['Nega?', 'faktni emas, sababini eslab qol — shunda u unutilmaydi.']];
@@ -713,8 +815,8 @@ function landRot(day, t) {
   return isSpin(w) ? hsh(day + t.k + 's') * 6.283 : ARROW_DIR + (hsh(day + t.k + 'a') - 0.5) * 0.22;
 }
 // ---------- YOG'OCH NISHON (tush bilan chizilgan halqalar, arqon gardish, qizil muhr) ----------
-function targetSVG(day, tasks, skip, pre, full) {
-  pre = pre || '';
+function targetSVG(day, tasks, skip, pre, full, st) {
+  pre = pre || ''; st = st || 0;
   const done = (tasks || []).filter(t => t.done);
   const brush = ['70 2 24 3 110 2', '50 3 80 2 30 2', '90 2 40 3 60 2', '40 2 70 3 90 2', '100 3 30 2 50 2'];
   let rings = '';
@@ -734,7 +836,10 @@ function targetSVG(day, tasks, skip, pre, full) {
       <linearGradient id="${pre}gbz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--bez1)"/><stop offset=".55" style="stop-color:var(--bez2)"/><stop offset="1" style="stop-color:var(--bez3)"/></linearGradient>
       <radialGradient id="${pre}gsh" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
       <clipPath id="${pre}cf"><circle cx="100" cy="100" r="92"/></clipPath>
+      <radialGradient id="${pre}hal"><stop offset=".78" style="stop-color:var(--gold)" stop-opacity="0"/><stop offset=".86" style="stop-color:var(--gold)" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--gold)" stop-opacity="0"/></radialGradient>
       <filter id="${pre}tsh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-opacity=".45"/></filter></defs>
+    ${st >= 2 ? `<circle cx="100" cy="100" r="116" fill="url(#${pre}hal)"/><circle class="halo" cx="100" cy="100" r="107" fill="none" style="stroke:var(--gold)" stroke-width="2.4" stroke-dasharray="3 7" stroke-linecap="round" opacity=".8"/>` : ''}
+    ${st >= 3 ? `<g class="rune">${[...Array(36)].map((_, i) => { const q = i * Math.PI / 18, r1 = i % 9 ? 110 : 106, r2 = 114; return `<line x1="${(100 + r1 * Math.cos(q)).toFixed(1)}" y1="${(100 + r1 * Math.sin(q)).toFixed(1)}" x2="${(100 + r2 * Math.cos(q)).toFixed(1)}" y2="${(100 + r2 * Math.sin(q)).toFixed(1)}" stroke="#f2c75c" stroke-width="${i % 9 ? 1 : 2.4}"/>`; }).join('')}</g>` : ''}
     <g filter="url(#${pre}tsh)"><circle cx="100" cy="100" r="99" fill="url(#${pre}gbz)"/></g>
     <circle cx="100" cy="100" r="95.6" fill="none" style="stroke:var(--bez3)" stroke-width="6.4" stroke-dasharray="2.4 1.3"/>
     <circle cx="100" cy="100" r="95.6" fill="none" style="stroke:var(--bez1)" stroke-width="2.2" stroke-dasharray="2.4 1.3" stroke-dashoffset="1.2" opacity=".75"/>
@@ -745,6 +850,7 @@ function targetSVG(day, tasks, skip, pre, full) {
     <circle cx="100" cy="100" r="${ZR[0] + 1.4}" fill="none" style="stroke:var(--zl)" stroke-width="1.6" stroke-dasharray="30 2 50 3" stroke-linecap="round"/>
     <text x="100" y="104.6" text-anchor="middle" font-size="12.5" font-weight="700" fill="rgba(255,240,225,.92)" font-family="serif">的</text>
     <circle cx="100" cy="100" r="92" fill="url(#${pre}gsh)"/>
+    ${st >= 1 ? [25, 68, 112, 155].map(a => { const q = a * Math.PI / 180; return `<g transform="translate(${(100 + 97 * Math.cos(q)).toFixed(1)} ${(100 + 97 * Math.sin(q)).toFixed(1)})"><g class="shide"><path d="M-3 0 L3 0 L1 6 L5 6 L2 12 L6 12 L2 19 L-2 19 L1 13 L-3 13 L0 7 L-4 7Z" fill="#f4efe4" stroke="rgba(0,0,0,.25)" stroke-width=".4"/><circle r="1.6" fill="#c8372d"/></g></g>`; }).join('') : ''}
     <g id="arws">${arrows}</g>${full ? sealG(156, 156, 1) : ''}</svg>`;
 }
 
@@ -907,7 +1013,7 @@ function audio() {
   if (AC.state === 'suspended') AC.resume();
   return AC;
 }
-function unlockAudio() { const a = audio(); if (!a) return; const b = a.createBuffer(1, 1, 22050), s = a.createBufferSource(); s.buffer = b; s.connect(a.destination); s.start(0); }
+function unlockAudio() { const a = audio(); if (!a) return; loadCrow(); const b = a.createBuffer(1, 1, 22050), s = a.createBufferSource(); s.buffer = b; s.connect(a.destination); s.start(0); }
 document.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
 document.addEventListener('mousedown', unlockAudio, { once: true });
 function noiseBuf(a, dur) { const n = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2); return b; }
@@ -926,14 +1032,13 @@ async function flyArrow(k, o) {
   o = o || {};
   const d = curDay(), done = d.tasks.filter(t => t.done), i = done.findIndex(t => t.k === k);
   if (i < 0) return;
-  const t = done[i], svg = document.querySelector('#home svg.tgt'), btn = document.querySelector(`.trow[data-k="${k}"] .shot`);
+  const t = done[i], svg = o.svg || document.querySelector('#home svg.tgt'), btn = o.arena ? null : document.querySelector(`.trow[data-k="${k}"] .shot`);
   if (!svg) return;
-  if (document.body.dataset.skin === 'qarga') { const r = svg.getBoundingClientRect(); setTimeout(() => crows(r.left + r.width / 2, r.top + r.height * .55, 5), 350); }
   const [hx, hy] = hitPoint(d.d, t, i, done.length);
   const [ex, ey, sc] = svgToScreen(svg, hx, hy);
   const br = btn ? btn.getBoundingClientRect() : { left: innerWidth - 40, top: innerHeight - 120, width: 0, height: 0 };
-  const sx = o.sx || br.left + br.width / 2, sy = o.sy || br.top + br.height / 2;
-  const L = Math.hypot(ex - sx, ey - sy), lift = Math.min(40, L * 0.09);    // yengil yoy
+  const sx = o.arena ? innerWidth + 24 : o.sx || br.left + br.width / 2, sy = o.arena ? innerHeight * 0.9 : o.sy || br.top + br.height / 2;
+  const L = Math.hypot(ex - sx, ey - sy), lift = o.arena ? Math.min(230 + (o.dist || 0) * 120, L * (0.42 + (o.dist || 0) * 0.15)) : Math.min(40, L * 0.09);    // sahnada — baland, uzoq yoy
   const cx = (sx + ex) / 2, cy = (sy + ey) / 2 - lift;
   let ov = document.getElementById('fly');
   if (!ov) { ov = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); ov.id = 'fly'; document.body.appendChild(ov); }
@@ -945,14 +1050,14 @@ async function flyArrow(k, o) {
   const fxs = extra.map((q, j) => ov.querySelector('#fx' + j));
   const fa = ov.querySelector('#fa'), trail = ov.querySelector('#trail');
   if (btn) btn.style.visibility = 'hidden';
-  const D = o.power ? Math.round(430 - o.power * 170) : 420, t0 = performance.now(), pts = [];
+  const D = o.arena ? (o.power ? Math.round(950 - o.power * 250) : 880) + Math.round((o.dist || 0) * 380) : o.power ? Math.round(430 - o.power * 170) : 420, t0 = performance.now(), pts = [];
   hap('i', 'medium'); playThrow(w, D / 1000 + 0.05);
   await new Promise(res => {
     const step = now => {
       let u = Math.min(1, (now - t0) / D); const e = u < 1 ? u * (0.75 + 0.25 * u) : 1;
       const x = (1 - e) * (1 - e) * sx + 2 * (1 - e) * e * cx + e * e * ex, y = (1 - e) * (1 - e) * sy + 2 * (1 - e) * e * cy + e * e * ey;
       const vx = 2 * (1 - e) * (cx - sx) + 2 * e * (ex - cx), vy = 2 * (1 - e) * (cy - sy) + 2 * e * (ey - cy);
-      const s = sc * (1.12 - 0.12 * e);
+      const s = o.arena ? sc * (1 + 2.8 * (1 - e) * (1 - e)) : sc * (1.12 - 0.12 * e);        // yaqindan uzoqqa — kichrayib boradi
       const ang = spin ? e * turns * 360 + landRot(d.d, t) * 180 / Math.PI - turns * 360 : Math.atan2(vy, vx) * 180 / Math.PI - 180;
       fa.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${s.toFixed(3)})`);
       extra.forEach((q, j) => {
@@ -970,15 +1075,20 @@ async function flyArrow(k, o) {
   });
   ov.innerHTML = '';
   extra.forEach(q => { const [px, py] = [ex + q[2], ey + q[3]]; sparks(px, py, 1, { n: 10, smoke: 3, ink: 4 }); });
-  // nishonga qadaldi
-  const g = document.querySelector('#home #arws');
-  if (g) g.querySelectorAll(`.arw[data-k="${k}"]`).forEach(x => x.remove());
-  if (g) {
+  // nishonga qadaldi (sahnadagi va bosh sahifadagi nishonga)
+  const groups = [svg.querySelector('#arws')];
+  if (o.arena) groups.push(document.querySelector('#home #arws'));
+  groups.forEach((g, gi) => {
+    if (!g) return;
+    g.querySelectorAll(`.arw[data-k="${k}"]`).forEach(x => x.remove());
     g.insertAdjacentHTML('beforeend', `<g class="arw" data-k="${k}">${embedG(w, hx, hy, landRot(d.d, t))}</g>`);
-    wobble(g.querySelector(`.arw[data-k="${k}"] .spr`));
-  }
-  impact(t, ex, ey);
+    if (gi === 0) wobble(g.querySelector(`.arw[data-k="${k}"] .spr`));
+  });
+  impact(t, ex, ey, o.wrap);
+  if (o.arena) { if (!o.arena.scattered) { o.arena.scattered = true; setTimeout(() => arenaFlock(o.arena), 60); } }
+  else { const hp = document.querySelector('#home .tgw .perch'); if (hp && scatterCrows(hp)) CROWS_AWAY = true; }
   if (o.combo >= 2) comboFx(o.combo, ex, ey);
+  if (o.combo >= 3) setTimeout(() => blueFire(ex, ey, Math.max(26, sc * 34), 2600), 250);
   if (btn) { btn.className = 'shot hit zc' + t.zone; btn.innerHTML = t.acc + '%'; btn.style.visibility = ''; btn.animate && btn.animate([{ transform: 'scale(.4)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 380, easing: 'ease-out' }); }
   const sub = document.querySelector(`.trow[data-k="${k}"] .tm > span`);
   if (sub) sub.textContent = sub.textContent.replace(' · bajarildi', ' · ' + ZNAME[t.zone].toLowerCase());
@@ -987,13 +1097,13 @@ async function flyArrow(k, o) {
   setAura();
   await sleep(650);
 }
-function impact(t, x, y) {
+function impact(t, x, y, wrap) {
   playHit(t.zone);
   hap('i', t.zone === 0 ? 'heavy' : t.zone <= 2 ? 'medium' : 'light');
   if (t.zone === 0) setTimeout(() => hap('n', 'success'), 120);
   sparks(x, y, t.zone);
-  if (t.zone === 0) gravityFx(x, y);
-  const w = document.querySelector('#home .tgw');
+  if (t.zone === 0) gravityFx(x, y, wrap);
+  const w = wrap || document.querySelector('#home .tgw');
   if (w) { w.classList.remove('jig'); void w.offsetWidth; w.classList.add('jig'); }
   const f = document.createElement('div'); f.className = 'pfloat'; f.style.left = x + 'px'; f.style.top = y + 'px';
   f.textContent = (t.zone === 0 ? '🎯 ' : '') + t.acc + '%'; document.body.appendChild(f); setTimeout(() => f.remove(), 1500);
@@ -1005,19 +1115,6 @@ function impact(t, x, y) {
 function dayStats(d) {
   const done = d.tasks.filter(t => t.done);
   return { arrows: done.length, n: d.tasks.length, acc: d.acc, pts: done.length ? Math.round(done.reduce((a, t) => a + t.pts, 0) / done.length * 10) : null };
-}
-function medalSVG(a, tier, size) {
-  const T = [['#5a5048', '#2a2622', '#8a7e70'], ['#f0b37a', '#8a4f1e', '#ffd9b0'], ['#eef2f6', '#7d8794', '#ffffff'], ['#ffe39a', '#a8731c', '#fff6d6']][tier || 0];
-  const id = 'm' + a.c + tier + (size || 0);
-  return `<svg class="md" viewBox="0 0 100 100"><defs>
-      <linearGradient id="${id}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${T[2]}"/><stop offset=".45" stop-color="${T[0]}"/><stop offset="1" stop-color="${T[1]}"/></linearGradient>
-      <linearGradient id="${id}b" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T[0]}"/><stop offset="1" stop-color="${T[1]}"/></linearGradient></defs>
-    <path d="M30 6 L44 6 L56 34 L42 34Z" fill="#7a2230"/><path d="M70 6 L56 6 L44 34 L58 34Z" fill="#a8323f"/>
-    <circle cx="50" cy="60" r="34" fill="url(#${id}a)"/>
-    <circle cx="50" cy="60" r="27" fill="url(#${id}b)" stroke="${T[2]}" stroke-opacity=".6" stroke-width="1.2"/>
-    <circle cx="50" cy="60" r="31" fill="none" stroke="${T[1]}" stroke-opacity=".5" stroke-dasharray="2 2.6"/>
-    <text x="50" y="69" text-anchor="middle" font-size="25">${a.i}</text>
-    <path d="M28 44 A30 30 0 0 1 60 30" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/></svg>`;
 }
 function renderHome() {
   const d0 = DASH;
@@ -1069,12 +1166,13 @@ function renderHome() {
     </div>
     <div class="dstrip">${strip}</div>
     <div class="hero" id="hero">
-      <div class="tgw"><div class="aura ${auraLevel()}"></div>${targetSVG(d.d, d.tasks.filter(t => skipNew.indexOf(t.k) < 0), null, '', d.full && !skipNew.length)}</div>
+      <div class="tgw"><div class="aura ${auraLevel()}"></div>${targetSVG(d.d, d.tasks.filter(t => skipNew.indexOf(t.k) < 0), null, '', d.full && !skipNew.length, isToday || isAhead ? stageLv() : 0)}${perchSVG(crowCount(), CROWS_AWAY)}</div>
+      <div class="rdychips" id="rdychips"></div>
       <div class="side" id="side"></div>
     </div>
     <div class="dlabel">${isToday ? '‹ suring — boshqa kun ›<button class="inbtn" onclick="toggleInsight()">◉ Keng nigoh</button>' : isAhead ? '📅 Ertangi reja — bugun oldindan bajaryapsiz' : fmtD(d.d)}</div>
     ${fullHtml}${nextHtml}
-    ${skipNew.length ? `<div class="readybar">🥷 <b>${skipNew.length} ta qurol</b> otishga tayyor — tortib yoki bosib oting</div>` : ''}
+
     <div class="tlist">${tasksHtml}</div>
     ${pastInfo}${tomHtml}`;
   updateSide(skipNew);
@@ -1082,6 +1180,8 @@ function renderHome() {
   bindInsight(document.querySelector('#home .tgw'));
   bindSwipe($('#hero'));
   READY = skipNew.slice();
+  renderChips();
+  CROWS_LAND = false;
   document.querySelectorAll('#home .trow.ready').forEach(bindPull);
 }
 function avgZone(h) { const a = h.tasks.filter(t => t.done); return a.length ? Math.round(a.reduce((s, t) => s + t.zone, 0) / a.length) : 5; }
@@ -1097,23 +1197,36 @@ function updateSide(skip) {
 }
 // Bajarilgan vazifaning o'qi "tayyor" bo'lib turadi — foydalanuvchi bosganda otiladi
 let READY = [];
-async function fireArrow(k, o) {
+async function fireArrow(k, o) { return fireMany([k], o || {}); }
+async function fireAll() { return fireMany(READY.slice(), {}); }
+async function fireMany(keys, o) {
   o = o || {};
-  if (BUSY || READY.indexOf(k) < 0) return;
+  keys = keys.filter(k => READY.indexOf(k) >= 0);
+  if (o.A) { if (!keys.length) { await exitArena(); BUSY = false; return; } }
+  else { if (BUSY || !keys.length) return; }
   BUSY = true; unlockAudio();
-  const row = document.querySelector(`.trow[data-k="${k}"]`);
-  if (row) { row.classList.remove('ready'); row.onclick = null; row.removeAttribute('onclick'); }
-  const dd = curDay(), tt = dd.tasks.find(x => x.k === k);
-  o.combo = tt && tt.done ? comboNext(tt.zone) : 0;
-  try { await flyArrow(k, o); } finally { BUSY = false; }
-  READY = READY.filter(x => x !== k);
-  if (row) {
+  const dd = curDay();
+  keys.forEach(k => { const row = document.querySelector(`.trow[data-k="${k}"]`); if (row) { row.classList.remove('ready'); row.onclick = null; row.removeAttribute('onclick'); } });
+  const chips = $('#rdychips'); if (chips) chips.style.visibility = 'hidden';
+  let A = null;
+  try {
+    if (o.A) A = o.A; else { try { A = await enterArena(); } catch (_) { A = null; } }
+    for (const k of keys) {
+      const tt = dd.tasks.find(x => x.k === k);
+      const oo = Object.assign({}, o, { A: null, combo: tt && tt.done ? comboNext(tt.zone) : 0 }, A ? { svg: A.svg, wrap: A.tw, arena: A, dist: A.f } : {});
+      READY = READY.filter(x => x !== k);
+      await flyArrow(k, oo);
+    }
+    if (A) await sleep(650);
+  } finally { if (A) { try { await exitArena(); } catch (_) {} } BUSY = false; if (chips) chips.style.visibility = ''; }
+  keys.forEach(k => {
+    const row = document.querySelector(`.trow[data-k="${k}"]`);
+    if (!row) return;
     row.setAttribute('onclick', `startTask('${k}')`);
     const t = dd.tasks.find(x => x.k === k), rd = row.querySelector('.rdy');
     if (rd && t) { const sp = document.createElement('span'); sp.textContent = (t.k === 'oral' ? (t.topic || 'ovozli javob') : t.n + ' ta') + ' · ' + ZNAME[t.zone].toLowerCase(); rd.replaceWith(sp); }
-  }
-  const bar = document.querySelector('.readybar');
-  if (bar) { if (READY.length) bar.innerHTML = `🥷 <b>${READY.length} ta qurol</b> otishga tayyor — tortib yoki bosib oting`; else bar.remove(); }
+  });
+  renderChips();
   if (!READY.length && dd.d !== todayKey()) {
     if (dd.full) { await sleep(300); await stampFx(); renderHome(); toast('📅 Ertangi reja ham to\'liq bajarildi!'); sparks(innerWidth / 2, 160, 0, { n: 50, ring: true, ringR: 110 }); }
     return;
@@ -1595,12 +1708,12 @@ function setAura() {
   document.documentElement.dataset.aura = String(Math.round(done.reduce((s, t) => s + t.zone, 0) / done.length));
 }
 // --- 1) TORTISHISH ZARBASI ---
-function gravityFx(x, y) {
-  const g = document.querySelector('#home #arws');
+function gravityFx(x, y, wrap) {
+  const g = wrap ? wrap.querySelector('#arws') : document.querySelector('#home #arws');
   if (g && g.animate) { g.style.transformOrigin = '100px 100px'; g.style.transformBox = 'view-box';
     g.animate([{ transform: 'scale(1)' }, { transform: 'scale(.82)', offset: .35 }, { transform: 'scale(1.05)', offset: .7 }, { transform: 'scale(1)' }], { duration: 760, easing: 'cubic-bezier(.3,.7,.3,1)' }); }
-  const h = document.getElementById('home');
-  if (h && h.animate) h.animate([{ transform: 'scale(1)', filter: 'none' }, { transform: 'scale(.975)', filter: 'contrast(1.25) saturate(1.3)', offset: .3 }, { transform: 'scale(1)', filter: 'none' }], { duration: 620, easing: 'ease-out' });
+  const h = wrap ? document.querySelector('#arena .bg') : document.getElementById('home');
+  if (h && h.animate) h.animate([{ transform: 'scale(1)', filter: 'none' }, { transform: wrap ? 'scale(1.035)' : 'scale(.975)', filter: 'contrast(1.25) saturate(1.3)', offset: .3 }, { transform: 'scale(1)', filter: 'none' }], { duration: 620, easing: 'ease-out' });
   sparks(x, y, 0, { n: 0, smoke: 0, ink: 0, ring: true, ringR: 190, ringMax: 40 });
   setTimeout(() => sparks(x, y, 0, { n: 0, smoke: 0, ink: 0, ring: true, ringR: 120, ringMax: 30 }), 120);
   playGravity();
@@ -1682,11 +1795,13 @@ function bindInsight(w) {
 }
 // yangi qobiliyatlar ochilganda tantana
 async function checkPowers() {
-  const seen = ls.get('powSeen', null), cur = { insight: insightOpen(), a1: seriyaCur() >= 7, a2: seriyaCur() >= 30, a3: seriyaCur() >= 100 };
+  const seen = ls.get('powSeen', null), cur = { insight: insightOpen(), a1: seriyaCur() >= 7, s15: seriyaCur() >= 15, a2: seriyaCur() >= 30, s60: seriyaCur() >= 60, a3: seriyaCur() >= 100 };
   if (seen === null) { ls.set('powSeen', cur); return; }
   const P = [['insight', '◉', 'Keng nigoh', 'Nishonni ikki marta bosing — mavzular xaritasi ochiladi, zaiflari qizil yonadi'],
     ['a1', '🔥', 'Energiya halqasi', '7 kunlik seriya — nishon atrofida energiya aylanadi'],
-    ['a2', '🔥', 'Kuchli energiya', '30 kunlik seriya — halqa yorqinlashdi'],
+    ['s15', '🎐', 'Qog\'oz tumorlar', '15 kunlik seriya — nishonda qog\'oz tumorlar, gardishga yana bir qarg\'a qo\'ndi'],
+    ['a2', '🔥', 'Kuchli energiya', '30 kunlik seriya — nishon atrofida yorug\' halqa, energiya kuchaydi'],
+    ['s60', '✦', 'Oltin doira', '60 kunlik seriya — nishon atrofida oltin doira aylanadi'],
     ['a3', '🔥', 'Alangali energiya', '100 kunlik seriya — nishon alangada']];
   for (const [k, i, n, d] of P) if (cur[k] && !seen[k]) { seen[k] = true; ls.set('powSeen', seen); await ceremony({ c: 'pw' + k, i, n, d, t: [1], u: '', max: 1 }, 1, { kicker: 'YANGI QOBILIYAT', tier: 3, btn: 'Zo\'r!' }); }
   ls.set('powSeen', Object.assign(seen, cur));
@@ -1763,6 +1878,9 @@ function academyHtml() {
     ${n.boss ? `<div class="card battle boss"><div class="row between"><h2>🏯 Katta jang</h2><span class="hint">${n.boss.wonThisWeek ? '✓ shu hafta yutildi' : 'haftalik sinov'}</span></div>
       <div class="hint" style="margin:8px 0 12px">O'rganilgan hamma mavzulardan aralash ${n.boss.n} ta savol. 70% to'g'ri — g'alaba va <b>+${n.boss.win} chakra</b> (haftasiga bir marta).</div>
       <button class="pill ghost" ${n.boss.pool < 8 ? 'disabled style="opacity:.4"' : ''} onclick="startBattle(-1)">🏯 Katta jangga kirish</button></div>` : ''}
+    <div class="card"><div class="row between"><h2>🌀 Element hujumlari</h2><span class="hint">${ELEMS.filter(e => e.rank <= n.rank).length} / ${ELEMS.length}</span></div>
+      <div class="hint" style="margin:6px 0 10px">Jangda ${TECH_NEED} ta to'g'ri javob — zaryad to'ladi va element hujumi bilan raqibga ikki barobar zarba berasiz. Yangi unvon — yangi element.</div>
+      <div class="techgrid">${ELEMS.map(e => `<div class="tech ${e.rank <= n.rank ? 'on' : ''}"><span class="ti2">${e.i}</span><b>${esc(e.n)}</b><span>${e.rank <= n.rank ? esc(e.d) : '🔒 ' + esc(n.ranks[e.rank] ? n.ranks[e.rank].n : '') + ' unvonida'}</span></div>`).join('')}</div></div>
     ${n.tech ? `<div class="card"><div class="row between"><h2>📜 Texnikalar</h2><span class="hint">${n.tech.filter(t => t.open).length} / ${n.tech.length}</span></div>
       <div class="techgrid">${n.tech.map(t => `<div class="tech ${t.open ? 'on' : ''}"><span class="ti2">${t.i}</span><b>${esc(t.n)}</b><span>${t.open ? esc(t.d) : '🔒 ' + t.cur + '/' + t.need + ' · ' + esc(t.d)}</span></div>`).join('')}</div></div>` : ''}
     ${B.conquered.length ? `<div class="card"><h2>🏯 Zabt etilgan mavzular</h2><div class="tomo">${B.conquered.map(x => `<span>✓ ${esc(x.title)}</span>`).join('')}</div></div>` : ''}
@@ -1792,7 +1910,7 @@ async function startBattle(tid) {
     const r = await api('battle', { tid: String(tid) });
     if (r.error) throw new Error(r.error);
     S = { mode: 'battle', task: null, title: r.title, practice: true, tag: todayKey() + '|battle|' + Date.now().toString(36), cards: r.cards.map(mix), i: 0, ok: 0, n: 0, answers: [], done: {}, requeued: {},
-      battle: { foe: r.foe, foeHP: 100, myHP: 100, over: false, need: Math.ceil(r.cards.length * 0.7), lives: r.cards.length - Math.ceil(r.cards.length * 0.7) + 1 } };
+      battle: { foe: r.foe, foeHP: 100, myHP: 100, over: false, energy: 0, need: Math.ceil(r.cards.length * 0.7), lives: r.cards.length - Math.ceil(r.cards.length * 0.7) + 1 } };
     playGong();
     renderCard();
   } catch (e) { $('#study').innerHTML = `<div class="card" style="text-align:center"><h2>Jang boshlanmadi</h2><p class="hint">${esc(e.message)}</p><button class="pill" onclick="quitStudy()">Orqaga</button></div>`; }
@@ -1803,11 +1921,14 @@ function battleBar() {
     <div class="bside me"><div class="av" id="meAv">${ninjaSVG(rk, { id: 'bme' })}${B.shield ? '<i class="shield"></i>' : ''}</div><div class="hp"><i id="meHP" style="width:${B.myHP}%"></i></div></div>
     <b class="vs">VS</b>
     <div class="bside fo"><div class="hp"><i id="foHP" style="width:${B.foeHP}%"></i></div><div class="av" id="foAv">${ninjaSVG(2, { foe: true, id: 'bfo' })}</div></div></div>
-    <div class="hint" style="text-align:center;margin:-4px 0 10px">${esc(B.foe.title)} · ${Math.min(S.i + 1, S.cards.length)}/${S.cards.length}</div>`;
+    <div class="hint" style="text-align:center;margin:-4px 0 6px">${esc(B.foe.title)} · ${Math.min(S.i + 1, S.cards.length)}/${S.cards.length}</div>
+    <div id="techbox">${techBarHtml(B)}</div>`;
 }
 function battleHit(good) {
   const B = S.battle; if (!B || B.over) return;
   if (good) {
+    B.energy = Math.min(TECH_NEED, (B.energy || 0) + 1);
+    if (B.energy === TECH_NEED) { setTimeout(() => { techUpdate(); toast('⚡ Zaryad to\'ldi — element hujumini tanlang!'); hap('n', 'success'); }, 350); } else setTimeout(techUpdate, 50);
     B.streak = (B.streak || 0) + 1;
     if (B.streak === 3 && !B.shield) { B.shield = true; const av = $('#meAv'); if (av) av.insertAdjacentHTML('beforeend', '<i class="shield"></i>'); }
     B.foeHP = Math.max(0, B.foeHP - 100 / B.need);
@@ -1879,6 +2000,550 @@ async function leaveBattle() {
   await loadHome(true);
   show('ach');
   if (!BUSY) { BUSY = true; try { await checkRank(); } finally { BUSY = false; } }
+}
+
+// ===================================================================
+// ---------- v18: SAHNA — uzoqdagi nishon, qarg'alar, simyog'ochlar ----------
+// ===================================================================
+function stageLv() { const s = seriyaCur(); return s >= 60 ? 3 : s >= 30 ? 2 : s >= 15 ? 1 : 0; }
+function crowCount() { return 2 + stageLv(); }
+const CROW_BODY = `<g class="bob">
+  <path d="M-8.2 -4.6 L-16.2 -.8 L-15.7 -2.5 L-16.4 -3.7 L-8.6 -6.6Z" fill="#0a090c"/>
+  <path d="M-16.2 -.8 L-15.7 -2.5 M-16.4 -3.7 L-11 -4.8" stroke="#24232b" stroke-width=".35"/>
+  <path d="M-9 -6.2 C-6.2 -9.6 -2 -10.9 1.6 -11.3 C3.6 -11.7 4.7 -13.5 6.3 -15 C7.7 -16.1 9.5 -15.7 10.3 -14.3 L10.5 -12.7 C9.7 -11.7 8.5 -11.1 7.9 -10.3 C7.9 -8.3 6.9 -5.7 4.5 -3.9 C2.1 -2.5 -2.1 -2.3 -5.7 -3.5 C-7 -4 -8.2 -5 -9 -6.2Z" fill="#131218"/>
+  <path d="M-7.8 -6.3 C-3.8 -9.7 2.3 -9.7 4.6 -7.1 C2.6 -5.3 -2 -4.5 -11.8 -3.1 C-9.8 -4.1 -8.8 -5.1 -7.8 -6.3Z" fill="#08070a"/>
+  <path d="M-6.8 -7.3 C-3.2 -9.5 1.6 -9.4 3.6 -7.6" fill="none" stroke="rgba(120,140,215,.38)" stroke-width=".5"/>
+  <path d="M-10.4 -3.4 L-4.6 -4.6 M-9 -3.8 L-3.4 -5.3 M-7.4 -4.2 L-2.2 -6" stroke="#25242d" stroke-width=".35"/>
+  <path d="M5 -13.2 C6.5 -14.8 8.6 -14.9 9.8 -13.6" fill="none" stroke="rgba(120,140,215,.3)" stroke-width=".45"/>
+  <path d="M10.1 -14.5 C12.4 -14.6 14.5 -13.7 15.5 -12.7 L10.5 -12.5Z" fill="#1d1b1f"/><path d="M10.5 -12.5 L15.5 -12.7 C14.1 -11.7 12.3 -11.4 10.6 -11.6Z" fill="#0f0e11"/>
+  <path d="M10 -14.3 L11.8 -13.7 M10.1 -13.6 L11.6 -13.2" stroke="#3a3840" stroke-width=".45"/>
+  <circle cx="8.7" cy="-13.6" r=".9" fill="#e3261c"/><circle cx="8.9" cy="-13.85" r=".3" fill="#ffd0c8"/>
+  <path d="M1 -3.1 L.6 0 M3 -3.4 L3.3 0 M-1 0 L2 0 M2 0 L5 .1" stroke="#1a181c" stroke-width=".55" stroke-linecap="round"/></g>`;
+function crowAt(x, y, rot, flip, s) { return `<g class="crw" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${flip ? -s : s} ${s})">${CROW_BODY}</g>`; }
+// nishon gardishi ustida o'tirgan qarg'alar
+let CROWS_AWAY = false, CROWS_LAND = false;   // uchib ketgan qarg'alar keyingi mashg'ulotdan qaytganda qo'nadi
+function perchSVG(n, gone) {
+  const A = [-120, -62, -92, -142, -38].slice(0, n);
+  return `<svg class="perch" viewBox="-10 -10 220 220">${A.map((a, i) => {
+    const r = a * Math.PI / 180;
+    return crowAt(100 + 99.5 * Math.cos(r), 100 + 99.5 * Math.sin(r), (a + 90) * 0.55, i % 2 === 0, 1.35).replace('class="crw"', 'class="crw' + (gone ? ' gone' : CROWS_LAND ? ' back' : '') + '"');
+  }).join('')}</svg>`;
+}
+// qarg'alar qo'rqib uchib ketadi
+function scatterCrows(root) {
+  if (!root) return 0;
+  const list = [...root.querySelectorAll('.crw:not(.gone)')];
+  list.forEach((c, i) => {
+    const r = c.getBoundingClientRect(); if (!r.width) return;
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2, sz = Math.max(22, Math.min(48, r.width * 1.5));
+    c.classList.remove('back'); c.classList.add('gone');
+    const el = document.createElement('div'); el.className = 'flycrow';
+    el.style.left = cx + 'px'; el.style.top = cy + 'px'; el.style.width = sz + 'px'; el.style.height = sz * 0.76 + 'px';
+    el.innerHTML = `<svg viewBox="-24 -20 48 34"><g fill="#0d0c10">
+      <path class="w" d="M-5 -1 C-6 -8 -10 -13 -16 -16 L-14.4 -13.4 L-19 -14 L-16 -11.4 L-19.6 -10.8 L-15.6 -9.2 L-18 -7.8 C-12 -6.6 -8 -4 -6 -1Z" opacity=".78"/>
+      <path d="M-12 .6 L-21 -1 L-20.4 1.4 L-21.2 3 L-12 2.6Z"/>
+      <path d="M-13 1.4 C-9 -2.4 6 -3.6 11 -1.6 C13 -.6 12.6 1.8 10 2.6 C3 4.4 -8 4.2 -13 1.4Z"/>
+      <path d="M9.6 -1.6 C10.2 -4.2 13.4 -5 15.2 -3.4 C16 -2.6 15.8 -1.2 14.6 -.4 L10.4 .8Z"/><path d="M15 -3 L20.6 -1.9 L15.2 -.6Z" fill="#1d1b1f"/>
+      <path class="w" d="M-3 -1 C-1 -9 3 -15 10 -18 L8.6 -15.2 L13.2 -16 L10.2 -13 L14 -12.6 L10 -10.8 L12.6 -9.4 C7 -8 3 -5 1 -1Z"/></g></svg>`;
+    document.body.appendChild(el);
+    const dir = cx < innerWidth / 2 ? -1 : 1, dx = dir * (160 + Math.random() * 220), dy = -(260 + Math.random() * 260);
+    el.animate([{ transform: `scaleX(${dir}) translate(0,0)` },
+      { transform: `scaleX(${dir}) translate(${(Math.abs(dx) * 0.18).toFixed(0)}px,${(-30 - Math.random() * 20).toFixed(0)}px)`, offset: .18 },
+      { transform: `scaleX(${dir}) translate(${Math.abs(dx).toFixed(0)}px,${dy.toFixed(0)}px) scale(.55)`, opacity: 0 }],
+      { duration: 1300 + Math.random() * 600, delay: i * 70 + Math.random() * 90, easing: 'cubic-bezier(.3,.5,.4,1)', fill: 'forwards' });
+    setTimeout(() => el.remove(), 2300);
+  });
+  if (list.length) playCaw();
+  return list.length;
+}
+function returnCrows(root, delay) {
+  setTimeout(() => { if (!root) return; root.querySelectorAll('.crw.gone').forEach((c, i) => setTimeout(() => { c.classList.remove('gone'); c.classList.add('back'); }, i * 260)); }, delay || 2600);
+}
+// haqiqiy qarg'a ovozi (foydalanuvchi yuborgan yozuv, siqilgan mp3)
+const CROW_MP3 = 'data:audio/mpeg;base64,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igIlxps+wcgNiVqTxW8n99NAgAAQC79OFi1slQmevk8Uoi7Z41pnp3W6SkIC//tYxL0ADqnRXeewScG/n+v0ww6KgsCAVBQ1IVtY5QZgMMgHC5tVNy+xoqEwTP/rZHTwcpPlynnKDKLq4RxwswXBR8Eg298NkirmLOu+xdrCzQ0MUl9YBV9FDlngWe13/QBRxsaQSpSVoVRSGeiAYAAIBc8yrLz5qfL3V13utbi3Zz717sTjZDQxTybk8rNsDWzsVUk5x5WJSY1aC+kZ8TCrCk9CL/vr7al3JmOGwmqLBAjMOqNHFNmwoszMnMJ96cgUWPu+lhMQNNGgofMGQVi4c/Y4Kkxjl//vLwgFiyNV869XWUhAABAFTez+Dlkhv8xB8MG71kcvnUXGpH52i7D7LhHed6uGF6hUrWhOEPYoq1u8jFqHvFY0kZ7WNH/+//tYxM+ADrzzaaSgeBHUGmr0xI1w761nP1SPbVva+dZ8Hdn0rjCtq+PTe/WDArVzzJFtaD/T7/hfWMxIZEpNX0mxQSiIc7OlWq1ZYclobArg5V+rXg8iHCCHqMq6KiywIDEQAAAAIIjk+ivteWpDjxlYLWTgFuFjrg3WGAVlKGDqcq2IpTXVLSBRIuwcJ0ShqnMJEZBLUl1RUJDUEhKIySt3EdGSbaAy+Loll7mTFuok/0Pf+//eFqNQzADpspgG7HJFi0p3rL/f//+v9NZOdhipExlLoYom/cZYKBWXSqAnxSmkMThFbLutfrLv8hmPK3wJLrPz1SFvjL2kslm7Vibz5S8v0UZ/97/////X1cYrcrzduT0kxc5UtfYwyuY///tYxN+ADuEBU6Y8coIVH2n2nvAA3LH/y3j9Ljnh//////////////lnvH9fzff///+4XcKQoWtXIDKBlUgAAJEuWlniVTw6s6Iix4FRh4GgKCoiGHhK7+Ip0l/8sWPCWeI/9R4SrcW/ys8Rnf//6niWeT/klHiq3f8SzxFMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//tYxOaAHS3PN3mMgAkCgB1rgjAAqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';
+let CROW_BUF = null, CROW_LOADING = false;
+function loadCrow() {
+  const a = AC; if (!a || CROW_BUF || CROW_LOADING) return;
+  CROW_LOADING = true;
+  try {
+    const bin = atob(CROW_MP3.split(',')[1]), u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    a.decodeAudioData(u8.buffer, b => { CROW_BUF = b; }, () => { CROW_LOADING = false; });
+  } catch (_) { CROW_LOADING = false; }
+}
+function playCaw() {
+  if (!SOUND) return;
+  const a = audio(); if (!a) return;
+  if (playCaw.last && a.currentTime - playCaw.last < 1.2) return;     // bir vaqtda faqat bittasi
+  if (CROW_BUF) {
+    playCaw.last = a.currentTime;
+    const src = a.createBufferSource(), g = a.createGain();
+    src.buffer = CROW_BUF; src.playbackRate.value = 0.96 + Math.random() * 0.08; g.gain.value = 0.9;
+    src.connect(g); g.connect(a.destination); src.start(a.currentTime + 0.03);
+    return;
+  }
+  loadCrow();
+  playCawSynth();
+}
+function playCawSynth() {
+  // zaxira: yozuv hali yuklanmagan bo'lsa
+  const a = audio(); if (!a) return;
+  playCaw.last = a.currentTime;
+  const out = a.createDynamicsCompressor(); out.connect(a.destination);
+  const ws = a.createWaveShaper(), cv = new Float32Array(256);
+  for (let i = 0; i < 256; i++) { const x = i / 128 - 1; cv[i] = Math.tanh(x * 3.2); }
+  ws.curve = cv;
+  const f1 = a.createBiquadFilter(), f2 = a.createBiquadFilter(), f3 = a.createBiquadFilter(), mix = a.createGain();
+  f1.type = 'bandpass'; f1.frequency.value = 1150; f1.Q.value = 5; f2.type = 'bandpass'; f2.frequency.value = 2300; f2.Q.value = 6; f3.type = 'bandpass'; f3.frequency.value = 3400; f3.Q.value = 7;
+  const g1 = a.createGain(), g2 = a.createGain(), g3 = a.createGain(); g1.gain.value = 1; g2.gain.value = 0.55; g3.gain.value = 0.25;
+  ws.connect(f1); ws.connect(f2); ws.connect(f3); f1.connect(g1); f2.connect(g2); f3.connect(g3); g1.connect(mix); g2.connect(mix); g3.connect(mix); mix.connect(out);
+  [0, 0.42].forEach((dl, k) => {
+    const t = a.currentTime + 0.05 + dl, d = k ? 0.3 : 0.36, p = k ? 540 : 580;
+    const env = a.createGain(); env.gain.setValueAtTime(0.0001, t); env.gain.exponentialRampToValueAtTime(0.55, t + 0.025);
+    env.gain.setValueAtTime(0.5, t + d * 0.55); env.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    env.connect(ws);
+    const o = a.createOscillator(), o2 = a.createOscillator(); o.type = 'sawtooth'; o2.type = 'square';
+    [o, o2].forEach((x, q) => { const m = q ? 1.005 : 1; x.frequency.setValueAtTime(p * m, t); x.frequency.linearRampToValueAtTime(p * 1.16 * m, t + 0.06); x.frequency.linearRampToValueAtTime(p * 1.05 * m, t + d * 0.6); x.frequency.exponentialRampToValueAtTime(p * 0.72 * m, t + d); });
+    const jit = a.createOscillator(), jg = a.createGain(); jit.type = 'square'; jit.frequency.value = 43; jg.gain.value = 18; jit.connect(jg); jg.connect(o.frequency); jg.connect(o2.frequency);
+    const og = a.createGain(), o2g = a.createGain(); og.gain.value = 0.6; o2g.gain.value = 0.25; o.connect(og); o2.connect(o2g); og.connect(env); o2g.connect(env);
+    const n = a.createBufferSource(); n.buffer = noiseBuf(a, d); const ng = a.createGain(); ng.gain.value = 0.35; n.connect(ng); ng.connect(env);
+    [o, o2, jit].forEach(x => { x.start(t); x.stop(t + d + 0.02); }); n.start(t);
+  });
+}
+// sahna foni: osmon, oy, tog'lar, simyog'ochlar va simlar (simlarda ham qarg'a)
+function arenaBg() {
+  const stars = [...Array(22)].map((_, i) => `<circle cx="${(hsh('sx' + i) * 400).toFixed(0)}" cy="${(hsh('sy' + i) * 330).toFixed(0)}" r="${(0.5 + hsh('sr' + i) * 1.1).toFixed(1)}" fill="#fff" opacity="${(0.25 + hsh('so' + i) * 0.5).toFixed(2)}"/>`).join('');
+  const q = (p0, c, p2, t) => [(1 - t) * (1 - t) * p0[0] + 2 * (1 - t) * t * c[0] + t * t * p2[0], (1 - t) * (1 - t) * p0[1] + 2 * (1 - t) * t * c[1] + t * t * p2[1]];
+  const W1 = [[324, 183], [200, 300], [56, 393]], W2 = [[394, 183], [230, 330], [84, 393]];
+  const wc = [0.42, 0.55].map((t, i) => { const [x, y] = q(W1[0], W1[1], W1[2], t); return crowAt(x, y - 0.6, 0, i === 1, 1.5); }).join('') + (() => { const [x, y] = q(W2[0], W2[1], W2[2], 0.3); return crowAt(x, y - 0.6, 0, true, 1.5); })();
+  return `<defs><linearGradient id="asky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset=".55" style="stop-color:var(--sky2)"/><stop offset=".78" style="stop-color:var(--sky3)"/></linearGradient>
+      <radialGradient id="amg"><stop offset="0" style="stop-color:var(--moon)" stop-opacity=".5"/><stop offset="1" style="stop-color:var(--moon)" stop-opacity="0"/></radialGradient>
+      <linearGradient id="agr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--hill2)"/><stop offset="1" style="stop-color:var(--ground)"/></linearGradient></defs>
+    <rect width="400" height="800" fill="url(#asky)"/>${stars}
+    <circle cx="300" cy="150" r="120" fill="url(#amg)"/><circle cx="300" cy="150" r="40" style="fill:var(--moon)"/>
+    <circle cx="288" cy="140" r="7" fill="#000" opacity=".06"/><circle cx="312" cy="162" r="5" fill="#000" opacity=".05"/>
+    <path d="M0 520 L50 470 L95 500 L150 440 L210 505 L255 470 L310 515 L350 480 L400 512 V800 H0Z" style="fill:var(--hill1)"/>
+    <path d="M0 585 L60 556 L120 574 L185 548 L245 580 L310 555 L400 586 V800 H0Z" style="fill:var(--hill2)"/>
+    <rect y="600" width="400" height="200" fill="url(#agr)"/>
+    <g style="fill:var(--pole)"><rect x="68" y="382" width="4.5" height="236"/><rect x="53" y="390" width="34" height="3"/><rect x="55" y="388" width="2" height="4"/><rect x="83" y="388" width="2" height="4"/>
+      <rect x="352" y="150" width="13" height="680"/><rect x="316" y="180" width="84" height="6"/><rect x="330" y="214" width="58" height="5"/>
+      <rect x="321" y="174" width="4" height="7"/><rect x="392" y="174" width="4" height="7"/><rect x="334" y="208" width="4" height="7"/><rect x="380" y="208" width="4" height="7"/></g>
+    <g fill="none" style="stroke:var(--pole)" stroke-width="1.1">
+      <path d="M${W1[0]} Q${W1[1]} ${W1[2]}"/><path d="M${W2[0]} Q${W2[1]} ${W2[2]}"/><path d="M336 211 Q210 360 57 394"/>
+      <path d="M56 393 Q20 400 -10 420"/><path d="M84 393 Q40 420 -10 440"/></g>
+    ${wc}
+    <path d="M0 800 L0 760 C20 740 30 770 40 748 C50 770 64 744 74 766 L90 800Z M310 800 L326 762 C336 780 346 752 356 772 C366 748 380 776 400 750 L400 800Z" style="fill:var(--ground)"/>`;
+}
+let ARENA = null;
+async function enterArena() {
+  const hw = document.querySelector('#home .tgw'); if (!hw) return null;
+  const r = hw.getBoundingClientRect(); if (!r.width) return null;
+  const d = curDay();
+  const el = document.createElement('div'); el.id = 'arena';
+  const W = Math.min(innerWidth * 0.56, 280), X = (innerWidth - W) / 2, Y = innerHeight * 0.27;
+  const SH = Math.max(40, innerHeight * 0.8 - Y - W * 0.8);
+  el.innerHTML = `<svg class="bg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice">${arenaBg()}</svg><div class="fog f1"></div><div class="fog f2"></div>
+    <div class="dist"></div>
+    ${[...Array(6)].map((_, i) => `<i class="leaf" style="left:${(10 + i * 17 + hsh('lf' + i) * 10).toFixed(0)}%;animation-duration:${(6 + hsh('ld' + i) * 5).toFixed(1)}s;animation-delay:-${(hsh('lz' + i) * 6).toFixed(1)}s;transform:scale(${(0.6 + hsh('ls' + i) * 0.6).toFixed(2)})"></i>`).join('')}`;
+  const at = document.createElement('div'); at.className = 'atgt';
+  at.style.cssText = `position:fixed;z-index:46;left:${X}px;top:${Y}px;width:${W}px;transform-origin:0 0`;
+  at.innerHTML = `<div class="adist" style="position:relative;transform-origin:50% 0">
+      <svg class="stand" viewBox="0 0 100 120" preserveAspectRatio="none" style="position:absolute;left:17%;top:${(W * 0.8).toFixed(0)}px;width:66%;height:${SH.toFixed(0)}px">
+        <path d="M38 0 L45 0 L20 120 L10 120Z M62 0 L55 0 L80 120 L90 120Z" fill="#2c1d12"/><path d="M41 0 L43 0 L17 120 L14 120Z" fill="#4a321e"/><rect x="18" y="62" width="64" height="6" fill="#2c1d12"/></svg>
+      <div class="tgw" style="width:${W}px">${targetSVG(d.d, d.tasks.filter(t => t.done && READY.indexOf(t.k) < 0), null, 'ar', false, stageLv())}${perchSVG(crowCount(), CROWS_AWAY)}</div></div>`;
+  document.body.append(el, at);
+  document.body.classList.add('inarena');
+  const from = `translate(${(r.left - X).toFixed(1)}px,${(r.top - Y).toFixed(1)}px) scale(${(r.width / W).toFixed(4)})`;
+  at.style.transform = from;
+  requestAnimationFrame(() => { el.classList.add('on'); document.body.classList.add('cam'); });
+  playWhoosh(0.7);
+  const bg = el.querySelector('.bg');
+  if (bg.animate) bg.animate([{ transform: 'scale(1.3) translateY(4%)' }, { transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.4,0,.2,1)' });
+  await at.animate([{ transform: from }, { transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' }).finished.catch(() => {});
+  at.style.transform = 'none';
+  ARENA = { el, at, r, X, Y, W, svg: at.querySelector('svg.tgt'), tw: at.querySelector('.tgw'), dz: at.querySelector('.adist'), f: 0, scattered: false, hadCrows: !CROWS_AWAY };
+  setArenaDist(ARENA, 0);
+  return ARENA;
+}
+// bosib turganda nishon uzoqlashadi: f = 0..1
+function setArenaDist(A, f) {
+  A.f = f;
+  A.dz.style.transform = `translateY(${(-f * A.W * 0.42).toFixed(1)}px) scale(${(1 - 0.58 * f).toFixed(3)})`;
+  const bg = A.el.querySelector('.bg'); if (bg) bg.style.transform = `scale(${(1 + 0.06 * f).toFixed(3)})`;
+  const ds = A.el.querySelector('.dist'); if (ds) ds.textContent = '📏 ' + Math.round(12 + f * 38) + ' m';
+}
+// qarg'alar galasi: qo'nganlar + uzoqdan 8–9 ta, bittasi ekran yonidan uchib o'tadi
+function flyCrowEl(x, y, sz) {
+  const el = document.createElement('div'); el.className = 'flycrow';
+  el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.width = sz + 'px'; el.style.height = sz * 0.72 + 'px';
+  el.style.margin = `${-sz * 0.36}px 0 0 ${-sz / 2}px`;
+  el.innerHTML = `<svg viewBox="-24 -20 48 34"><g fill="#0d0c10" stroke="rgba(255,225,205,.28)" stroke-width=".6" stroke-linejoin="round">
+    <path class="w" d="M-5 -1 C-6 -8 -10 -13 -16 -16 L-14.4 -13.4 L-19 -14 L-16 -11.4 L-19.6 -10.8 L-15.6 -9.2 L-18 -7.8 C-12 -6.6 -8 -4 -6 -1Z" opacity=".78"/>
+    <path d="M-12 .6 L-21 -1 L-20.4 1.4 L-21.2 3 L-12 2.6Z"/>
+    <path d="M-13 1.4 C-9 -2.2 4 -3.4 8.6 -2.9 C9.6 -4.6 12.6 -5.3 14.6 -4 C15.6 -3.2 15.8 -1.8 15 -1 C13.4 .2 11.6 1.2 10 2 C3 4.4 -8 4.2 -13 1.4Z"/>
+    <path d="M14.8 -3.2 L20.6 -2 L15 -.8Z" fill="#1d1b1f"/>
+    <circle cx="13.2" cy="-2.6" r=".9" fill="#ff2a1c"/>
+    <path class="w" d="M-3 -1 C-1 -9 3 -15 10 -18 L8.6 -15.2 L13.2 -16 L10.2 -13 L14 -12.6 L10 -10.8 L12.6 -9.4 C7 -8 3 -5 1 -1Z"/></g></svg>`;
+  document.body.appendChild(el);
+  return el;
+}
+function arenaFlock(A) {
+  const n0 = scatterCrows(A.tw) + scatterCrows(A.el);
+  if (n0) { CROWS_AWAY = true; const hp = document.querySelector('#home .tgw .perch'); if (hp) hp.querySelectorAll('.crw').forEach(c => c.classList.add('gone')); }
+  if (!A.hadCrows) return;
+  const r = A.svg.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const extra = Math.max(4, 9 - n0);
+  for (let i = 0; i < extra; i++) {
+    const x = cx + (hsh('fx' + i + Date.now()) - 0.5) * innerWidth * 0.9, y = r.top + (Math.random() - 0.3) * r.height * 0.9;
+    const sz = 22 + Math.random() * 14, el = flyCrowEl(x, y, sz), dir = x < cx ? -1 : 1;
+    el.style.opacity = '0';
+    el.animate([{ transform: `scaleX(${dir}) translate(0,0)`, opacity: 0 }, { opacity: 1, offset: .1 },
+      { transform: `scaleX(${dir}) translate(${(140 + Math.random() * 200).toFixed(0)}px,${(-200 - Math.random() * 240).toFixed(0)}px) scale(.6)`, opacity: 0 }],
+      { duration: 1600 + Math.random() * 700, delay: 120 + Math.random() * 450, easing: 'cubic-bezier(.3,.5,.4,1)', fill: 'forwards' });
+    setTimeout(() => el.remove(), 3000);
+  }
+  // bittasi kameraga qarab uchib, ekran yonidan o'tib ketadi
+  setTimeout(() => {
+    const dir = Math.random() < 0.5 ? -1 : 1, el = flyCrowEl(cx + dir * r.width * 0.2, cy - r.height * 0.1, 36);
+    el.style.zIndex = '60';
+    el.animate([{ transform: `scaleX(${dir}) translate(0,0) scale(1)` },
+      { transform: `scaleX(${dir}) translate(${(innerWidth * 0.32).toFixed(0)}px,${(innerHeight * 0.1).toFixed(0)}px) scale(3.2)`, offset: .6 },
+      { transform: `scaleX(${dir}) translate(${(innerWidth * 0.75).toFixed(0)}px,${(innerHeight * 0.2).toFixed(0)}px) scale(7)`, opacity: .9 }],
+      { duration: 1100, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'forwards' });
+    setTimeout(() => hap('i', 'light'), 500);
+    setTimeout(() => el.remove(), 1200);
+  }, 350);
+  playCaw();
+}
+async function exitArena() {
+  const A = ARENA; if (!A) return;
+  ARENA = null;
+  document.body.classList.remove('cam'); A.el.classList.remove('on');
+  const to = `translate(${(A.r.left - A.X).toFixed(1)}px,${(A.r.top - A.Y).toFixed(1)}px) scale(${(A.r.width / A.W).toFixed(4)})`;
+  if (A.dz.animate && A.f) A.dz.animate([{ transform: A.dz.style.transform }, { transform: 'none' }], { duration: 750, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' });
+  await A.at.animate([{ transform: 'none' }, { transform: to }], { duration: 750, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' }).finished.catch(() => {});
+  document.body.classList.remove('inarena'); A.at.remove(); setTimeout(() => A.el.remove(), 600);
+  if (A.scattered) { CROWS_AWAY = true; const hp = document.querySelector('#home .tgw .perch'); if (hp) hp.querySelectorAll('.crw').forEach(c => c.classList.add('gone')); }
+}
+// tayyor qurol tugmasi: qisqa bosish — otish; bosib turish — nishon uzoqlashadi, qo'yib yuborilganda otiladi
+let HOLD = null;
+function bindHold(btn, keysFn) {
+  let tm = null, down = false;
+  btn.addEventListener('contextmenu', e => e.preventDefault());
+  btn.addEventListener('pointerdown', e => {
+    if (BUSY || HOLD) return;
+    down = true; unlockAudio();
+    try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+    const gup = ev => { removeEventListener('pointerup', gup, true); removeEventListener('pointercancel', gup, true); up(ev); };
+    addEventListener('pointerup', gup, true); addEventListener('pointercancel', gup, true);
+    tm = setTimeout(() => { if (down) beginHold(keysFn()); }, 230);
+  });
+  function up(e) {
+    if (!down) return;
+    down = false; clearTimeout(tm);
+    if (HOLD) HOLD.rel = true;
+    else if (!BUSY) fireMany(keysFn(), {});
+  }
+}
+async function beginHold(keys) {
+  keys = keys.filter(k => READY.indexOf(k) >= 0);
+  if (BUSY || !keys.length) return;
+  BUSY = true; HOLD = { keys, rel: false };
+  hap('i', 'medium');
+  let A = null;
+  try { A = await enterArena(); } catch (_) { A = null; }
+  if (!A) { HOLD = null; BUSY = false; return fireMany(keys, {}); }
+  const t0 = performance.now(); let step = -1;
+  await new Promise(res => {
+    const tick = now => {
+      if (HOLD.rel) return res();
+      const f = Math.min(1, (now - t0) / 2200), st = Math.floor(f * 6);
+      setArenaDist(A, f);
+      if (st !== step) { step = st; hap('i', 'light'); playCreak(f); }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  HOLD = null;
+  fireMany(keys, { A });
+}
+function renderChips() {
+  const el = $('#rdychips'); if (!el) return;
+  const d = curDay();
+  if (!READY.length) { el.innerHTML = ''; return; }
+  el.innerHTML = READY.map(k => {
+    const t = d.tasks.find(x => x.k === k); if (!t) return '';
+    const nm = splitTitle(t.title)[1];
+    return `<button class="rchip" data-k="${k}"><span class="wi">${weaponIcon(t.zone)}</span>${esc(nm.length > 12 ? nm.slice(0, 11) + '…' : nm)} <small>${t.acc}%</small></button>`;
+  }).join('') + (READY.length > 1 ? `<button class="rchip all">🥷 Hammasini otish · ${READY.length}</button>` : '') +
+    `<div class="hint" style="width:100%;text-align:center;font-size:11.5px;margin-top:2px">Bosing — otish · bosib turing — nishon uzoqlashadi</div>`;
+  el.querySelectorAll('.rchip').forEach(b => bindHold(b, () => b.dataset.k ? [b.dataset.k] : READY.slice()));
+}
+// ---------- GIPNOZ: xato javobda 2–3 soniya qizil to'lqin ----------
+function hypno() {
+  document.querySelectorAll('.hypno').forEach(x => x.remove());
+  const f = document.createElement('div'); f.className = 'hypno';
+  f.innerHTML = '<div class="hz"><i class="r2"></i><i class="r1"></i></div><i class="r3"></i>';
+  document.body.appendChild(f);
+  document.body.classList.remove('hypnoon'); void document.body.offsetWidth; document.body.classList.add('hypnoon');
+  playHypno();
+  [0, 110, 230, 380, 560].forEach((d, i) => setTimeout(() => hap('i', i % 2 ? 'soft' : 'light'), d));   // yengil vibratsiya
+  try { if (!tg && navigator.vibrate) navigator.vibrate([35, 70, 35, 90, 30]); } catch (_) {}
+  clearTimeout(hypno.t);
+  hypno.t = setTimeout(() => { f.remove(); document.body.classList.remove('hypnoon'); }, 2750);
+}
+function playHypno() {
+  if (!SOUND) return;
+  const a = audio(); if (!a) return;
+  const t = a.currentTime, out = a.createGain(); out.gain.setValueAtTime(0.0001, t); out.gain.exponentialRampToValueAtTime(0.22, t + 0.25); out.gain.exponentialRampToValueAtTime(0.0001, t + 2.6); out.connect(a.destination);
+  const trem = a.createGain(), lfo = a.createOscillator(), dp = a.createGain(); trem.gain.value = 0.6; lfo.frequency.value = 5.5; dp.gain.value = 0.4; lfo.connect(dp); dp.connect(trem.gain); trem.connect(out);
+  [[55, 'sine', 1], [82.5, 'triangle', 0.5], [110.6, 'sine', 0.35]].forEach(([fq, ty, v]) => { const o = a.createOscillator(), g = a.createGain(); o.type = ty; o.frequency.setValueAtTime(fq * 1.06, t); o.frequency.exponentialRampToValueAtTime(fq, t + 2.4); g.gain.value = v; o.connect(g); g.connect(trem); o.start(t); o.stop(t + 2.7); });
+  lfo.start(t); lfo.stop(t + 2.7);
+}
+// ---------- YANGI MUKOFOT SHAKLLARI: element sharlari, kristallar, tilsimlar ----------
+const ELC = { fire: ['#ffd27a', '#ff5a1f', '#7a1204'], water: ['#bff0ff', '#1f8fff', '#062a66'], wind: ['#e6fff0', '#35d08a', '#07402a'], thunder: ['#fffbd0', '#ffd21f', '#6a4a00'],
+  earth: ['#f3d9a6', '#b5793a', '#3e2410'], shadow: ['#e4d2ff', '#8a55ff', '#22104a'], light: ['#ffffff', '#ffe9a8', '#a8781c'] };
+const ACH_LOOK = { seriya: ['orb', 'fire'], mergan: ['crystal', 'wind'], toza: ['orb', 'water'], mukammal: ['crystal', 'light'], oqdon: ['crystal', 'fire'], notiq: ['ofuda', 'wind'],
+  klinik: ['ofuda', 'earth'], ustoz: ['orb', 'shadow'], yengdi: ['orb', 'thunder'], erta: ['ofuda', 'light'], qaytish: ['ofuda', 'water'], yuzlik: ['crystal', 'earth'],
+  hafta: ['ofuda', 'thunder'], marafon: ['orb', 'earth'], bilimdon: ['crystal', 'shadow'], imtihon: ['orb', 'light'] };
+function elementMark(e) {
+  switch (e) {
+    case 'fire': return '<path class="flk" d="M50 69 C42 65 43 55 48 50 C48 55 51 56 52 53 C51 48 54 44 57 42 C56 49 62 53 60 61 C59 66 55 69 50 69Z" fill="#fff3c4" opacity=".92"/>';
+    case 'water': return '<path d="M50 42 C55 50 59 55 59 60 A9 9 0 0 1 41 60 C41 55 45 50 50 42Z" fill="#e8fbff" opacity=".88"/>';
+    case 'wind': return '<path d="M38 52 C46 48 56 50 60 54 C64 58 58 62 54 59 M40 61 C48 59 56 63 56 67" fill="none" stroke="#f0fff6" stroke-width="2.6" stroke-linecap="round"/>';
+    case 'thunder': return '<path d="M53 40 L42 58 L50 58 L46 72 L59 52 L51 52Z" fill="#fffbe0"/>';
+    case 'earth': return '<path d="M37 67 L46 50 L51 58 L55 52 L64 67Z" fill="#fff0d6" opacity=".88"/>';
+    case 'shadow': return '<path d="M56 44 A13 13 0 1 0 56 68 A10 10 0 1 1 56 44Z" fill="#f1e6ff" opacity=".88"/>';
+    default: return '<path d="M50 42 L53 53 L64 56 L53 59 L50 70 L47 59 L36 56 L47 53Z" fill="#fff" opacity=".92"/>';
+  }
+}
+function medalSVG(a, tier, size) {
+  const c = String(a.c || '');
+  let look = ACH_LOOK[c];
+  if (!look) look = /^rank/.test(c) ? ['crystal', 'fire'] : /^skin/.test(c) ? ['orb', 'shadow'] : /^pw/.test(c) ? ['orb', 'fire'] : ['ofuda', Object.keys(ELC)[Math.floor(hsh(c) * 7)]];
+  const kind = look[0], elm = look[1], C = ELC[elm], t = tier || 0, id = 'm' + c.replace(/\W/g, '') + t + (size || 0);
+  const glow = [0, 0.3, 0.5, 0.75][t];
+  const rays = t >= 3 ? `<g class="mrays" opacity=".45">${[...Array(12)].map((_, i) => { const q = i * Math.PI / 6; return `<path d="M50 56 L${(50 + 47 * Math.cos(q - 0.07)).toFixed(1)} ${(56 + 47 * Math.sin(q - 0.07)).toFixed(1)} L${(50 + 47 * Math.cos(q + 0.07)).toFixed(1)} ${(56 + 47 * Math.sin(q + 0.07)).toFixed(1)}Z" fill="${C[1]}"/>`; }).join('')}</g>` : '';
+  const defs = `<defs><radialGradient id="${id}h"><stop offset="0" stop-color="${C[1]}" stop-opacity="${glow}"/><stop offset="1" stop-color="${C[1]}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="${id}o" cx=".36" cy=".32" r=".78"><stop offset="0" stop-color="${C[0]}"/><stop offset=".45" stop-color="${C[1]}"/><stop offset="1" stop-color="${C[2]}"/></radialGradient>
+    <linearGradient id="${id}p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf3df"/><stop offset="1" stop-color="#e3d1aa"/></linearGradient></defs>`;
+  const halo = glow ? `<circle class="glo" cx="50" cy="56" r="44" fill="url(#${id}h)"/>` : '';
+  let body;
+  if (kind === 'orb') body = `<circle cx="50" cy="56" r="27" fill="url(#${id}o)"/>
+    <g class="sw" opacity=".85"><path d="M50 33 A23 23 0 0 1 73 56" fill="none" stroke="${C[0]}" stroke-width="3" stroke-linecap="round"/><path d="M50 79 A23 23 0 0 1 27 56" fill="none" stroke="${C[0]}" stroke-width="3" stroke-linecap="round"/></g>
+    <g class="sw2" opacity=".55"><path d="M38 44 A17 17 0 0 1 62 44" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M62 68 A17 17 0 0 1 38 68" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>
+    ${elementMark(elm)}<ellipse cx="41" cy="45" rx="7" ry="4.5" fill="#fff" opacity=".42" transform="rotate(-30 41 45)"/>
+    ${t >= 2 ? `<circle cx="50" cy="56" r="31.5" fill="none" stroke="${C[0]}" stroke-opacity=".75" stroke-dasharray="3 4"/>` : ''}`;
+  else if (kind === 'crystal') body = `<path d="M50 20 L70 40 L64 86 L36 86 L30 40Z" fill="url(#${id}o)" stroke="${C[0]}" stroke-width="1.2"/>
+    <path d="M50 20 L56 42 L50 86 L44 42Z" fill="#fff" opacity=".22"/><path d="M30 40 L44 42 L36 86Z" fill="#000" opacity=".2"/><path d="M70 40 L56 42 L64 86Z" fill="#fff" opacity=".12"/>
+    <path d="M30 40 L44 42 L50 20 M70 40 L56 42 L50 20 M44 42 L56 42" stroke="${C[0]}" stroke-opacity=".75" stroke-width=".8" fill="none"/>
+    <text x="50" y="69" text-anchor="middle" font-size="19">${a.i || ''}</text>
+    ${t >= 2 ? `<path class="flk" d="M43 14 L50 3 L57 14" fill="none" stroke="${C[0]}" stroke-width="2" stroke-linecap="round"/>` : ''}`;
+  else body = `<g transform="rotate(-4 50 56)"><rect x="31" y="14" width="38" height="76" rx="2" fill="url(#${id}p)" stroke="#b89a6a" stroke-width=".8"/>
+    <rect x="34" y="17" width="32" height="70" fill="none" stroke="${C[1]}" stroke-width="1.5"/>
+    <text x="50" y="46" text-anchor="middle" font-size="19">${a.i || ''}</text>
+    <path d="M42 55 C46 59 54 51 58 57 M41 63 C47 66 53 60 59 65 M44 71 C48 73 52 69 56 72" stroke="#2a1c14" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <rect x="43" y="76" width="14" height="9" rx="1" fill="#c8372d"/><path d="M50 90 L50 97" stroke="${C[1]}" stroke-width="2"/><circle cx="50" cy="98.5" r="2.4" fill="${C[1]}"/></g>`;
+  return `<svg class="md" viewBox="0 0 100 100" overflow="visible">${defs}${rays}${halo}${body}</svg>`;
+}
+
+// ---------- KO'K ALANGA: ketma-ket 3+ marta markazga tekkanda nishonda ko'k olov yonadi ----------
+function blueFire(x, y, R, ms) {
+  let cv = document.getElementById('bfire');
+  if (!cv) { cv = document.createElement('canvas'); cv.id = 'bfire'; cv.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:52'; document.body.appendChild(cv); }
+  const dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
+  const ctx = cv.getContext('2d'), P = [], t0 = performance.now();
+  playBlueFire(ms / 1000);
+  const step = now => {
+    const el = now - t0, k = el / ms, live = k < 1;
+    const rate = live ? Math.round(7 * (k < 0.15 ? k / 0.15 : k > 0.75 ? (1 - k) / 0.25 : 1)) : 0;
+    for (let i = 0; i < rate; i++) { const a = Math.random() * 6.283, rr = Math.sqrt(Math.random()) * R; P.push({ x: x + Math.cos(a) * rr, y: y + Math.sin(a) * rr * 0.9, vx: (Math.random() - .5) * .5, vy: -(1.6 + Math.random() * 2.4), s: 6 + Math.random() * 8 * (1 - rr / R * 0.5), life: 0, max: 30 + Math.random() * 26 }); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, innerWidth, innerHeight);
+    if (live) { const g = ctx.createRadialGradient(x, y, 0, x, y, R * 1.7); g.addColorStop(0, `rgba(90,170,255,${0.32 * Math.min(1, k * 6) * (1 - k * 0.6)})`); g.addColorStop(1, 'rgba(40,80,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R * 1.7, 0, 6.283); ctx.fill(); }
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = P.length - 1; i >= 0; i--) {
+      const p = P[i]; p.life++; const q = p.life / p.max;
+      if (q >= 1) { P.splice(i, 1); continue; }
+      p.x += p.vx + Math.sin((p.life + i) * 0.3) * 0.35; p.y += p.vy; p.vy *= 0.985;
+      const s = p.s * (1 - q * 0.75), g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, s);
+      g.addColorStop(0, `rgba(235,250,255,${0.9 * (1 - q)})`); g.addColorStop(0.3, `rgba(110,200,255,${0.75 * (1 - q)})`); g.addColorStop(0.7, `rgba(40,90,255,${0.45 * (1 - q)})`); g.addColorStop(1, 'rgba(20,30,160,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(p.x, p.y, s * 0.55, s * 1.9, p.vx * 0.4, 0, 6.283); ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    if (live || P.length) requestAnimationFrame(step); else ctx.clearRect(0, 0, innerWidth, innerHeight);
+  };
+  requestAnimationFrame(step);
+  const w = document.createElement('div'); w.className = 'bflabel'; w.textContent = '🔵 KO\'K ALANGA'; w.style.left = x + 'px'; w.style.top = (y - R - 28) + 'px';
+  document.body.appendChild(w); setTimeout(() => w.remove(), 1900);
+}
+function playBlueFire(dur) {
+  if (!SOUND) return;
+  const a = audio(); if (!a) return;
+  const t = a.currentTime, n = a.createBufferSource(), b = a.createBuffer(1, Math.floor(a.sampleRate * dur), a.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (Math.random() < 0.02 ? 1 : 0.4);
+  n.buffer = b;
+  const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(300, t); lp.frequency.linearRampToValueAtTime(1400, t + 0.3); lp.frequency.linearRampToValueAtTime(700, t + dur);
+  const g = a.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.15); g.gain.setValueAtTime(0.45, t + dur * 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  n.connect(lp); lp.connect(g); g.connect(a.destination); n.start(t);
+  const o = a.createOscillator(), og = a.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(880, t); o.frequency.exponentialRampToValueAtTime(1760, t + 0.4);
+  og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.06, t + 0.1); og.gain.exponentialRampToValueAtTime(0.0001, t + 1.2); o.connect(og); og.connect(a.destination); o.start(t); o.stop(t + 1.3);
+}
+
+// ===================================================================
+// ---------- ELEMENT HUJUMLARI: jangda 5 ta to'g'ri javob — zaryad to'ladi ----------
+// Unvonga qarab ochiladi: Shogird — shuriken yomg'iri, Yosh ninja — olov, Ninja — suv,
+// Usta ninja — daraxt va chaqmoq, Afsonaviy ninja — ko'k alanga
+// ===================================================================
+const ELEMS = [
+  { id: 'shuriken', i: '✴️', n: 'Shuriken yomg\'iri', rank: 0, d: 'Osmondan o\'nlab shuriken yog\'iladi' },
+  { id: 'olov', i: '🔥', n: 'Olov shari', rank: 1, d: 'Qaynoq olov shari raqibga uchadi va portlaydi' },
+  { id: 'suv', i: '🌊', n: 'Suv to\'lqini', rank: 2, d: 'Ulkan to\'lqin raqibni yuvib ketadi' },
+  { id: 'daraxt', i: '🌿', n: 'Daraxt ildizlari', rank: 3, d: 'Yerdan ildizlar chiqib, raqibni o\'rab oladi' },
+  { id: 'chaqmoq', i: '⚡', n: 'Chaqmoq zarbasi', rank: 3, d: 'Osmondan chaqmoq tushadi' },
+  { id: 'kok', i: '🔵', n: 'Ko\'k alanga', rank: 4, d: 'Raqib ko\'k olov ichida qoladi' }
+];
+const TECH_NEED = 5;
+const myRank = () => DASH && DASH.ninja ? DASH.ninja.rank : 0;
+const elemsOpen = () => ELEMS.filter(e => e.rank <= myRank());
+function techBarHtml(B) {
+  const full = B.energy >= TECH_NEED;
+  return `<div class="tbar ${full ? 'full' : ''}"><span class="tl">⚡ Zaryad</span><span class="seg5">${[...Array(TECH_NEED)].map((_, i) => `<i class="${i < B.energy ? 'on' : ''}"></i>`).join('')}</span></div>
+    ${full && !B.over ? `<div class="tbtns">${elemsOpen().map(e => `<button class="tbtn el-${e.id}" onclick="castTech('${e.id}')"><b>${e.i}</b>${esc(e.n.split(' ')[0])}</button>`).join('')}</div>` : ''}`;
+}
+function techUpdate() {
+  const box = document.getElementById('techbox'); if (box && S && S.battle) box.innerHTML = techBarHtml(S.battle);
+}
+function svgLayer() {
+  const ov = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  ov.setAttribute('class', 'fxlayer'); ov.setAttribute('viewBox', `0 0 ${innerWidth} ${innerHeight}`);
+  ov.setAttribute('width', innerWidth); ov.setAttribute('height', innerHeight);
+  document.body.appendChild(ov); return ov;
+}
+async function castTech(id) {
+  const B = S && S.battle; if (!B || B.over || B.energy < TECH_NEED || B.casting) return;
+  const e = ELEMS.find(x => x.id === id); if (!e || e.rank > myRank()) return;
+  B.casting = true; B.energy = 0; techUpdate();
+  hap('i', 'heavy'); unlockAudio();
+  const foSmall = $('#foAv'); if (!foSmall) { B.casting = false; return; }
+  // jang sahnasi: raqib markazda katta, ninjangiz pastda
+  const stg = document.createElement('div'); stg.className = 'tstage';
+  stg.innerHTML = `<div class="tfoe">${ninjaSVG(2, { foe: true, id: 'tsf' })}</div><div class="tme">${ninjaSVG(myRank(), { id: 'tsm' })}</div>`;
+  document.body.appendChild(stg); requestAnimationFrame(() => stg.classList.add('on'));
+  await sleep(380);
+  const me = stg.querySelector('.tme'), fo = stg.querySelector('.tfoe');
+  const mr = me.getBoundingClientRect(), fr = fo.getBoundingClientRect();
+  const sx = mr.left + mr.width / 2, sy = mr.top + mr.height / 2, tx = fr.left + fr.width / 2, ty = fr.top + fr.height / 2;
+  const lbl = document.createElement('div'); lbl.className = 'techname el-' + id; lbl.style.top = '16%'; lbl.innerHTML = `<b>${e.i}</b>${esc(e.n).toUpperCase()}`;
+  document.body.appendChild(lbl); setTimeout(() => lbl.remove(), 1700);
+  await sleep(350);
+  if (id === 'olov') await fxFire(sx, sy, tx, ty);
+  else if (id === 'suv') await fxWater(tx, ty);
+  else if (id === 'daraxt') await fxWood(tx, ty, fr);
+  else if (id === 'chaqmoq') await fxLightning(tx, ty);
+  else if (id === 'kok') { blueFire(tx, ty, fr.width * 0.5, 1800); fo.classList.add('burn'); await sleep(1500); fo.classList.remove('burn'); }
+  else await fxShurikenRain(tx, ty);
+  // zarar: ikki to'g'ri javobga teng
+  B.foeHP = Math.max(0, B.foeHP - 2 * 100 / B.need);
+  fo.classList.remove('hurt'); void fo.offsetWidth; fo.classList.add('hurt');
+  await sleep(450);
+  stg.classList.remove('on'); setTimeout(() => stg.remove(), 400);
+  const hp = $('#foHP'); if (hp) hp.style.width = B.foeHP + '%';
+  foSmall.classList.remove('hurt'); void foSmall.offsetWidth; foSmall.classList.add('hurt');
+  B.casting = false;
+  if (B.foeHP <= 0.01) { B.over = true; finalStrike(); await sleep(700); finishStudy(); }
+}
+// --- olov shari ---
+async function fxFire(sx, sy, tx, ty) {
+  playTech('olov');
+  const ov = svgLayer();
+  ov.innerHTML = `<defs><radialGradient id="fb"><stop offset="0" stop-color="#fff6c8"/><stop offset=".35" stop-color="#ffb12a"/><stop offset=".75" stop-color="#ff4a12"/><stop offset="1" stop-color="#ff2a00" stop-opacity="0"/></radialGradient></defs><g id="fbg"><circle r="30" fill="url(#fb)"/><circle r="16" fill="#fff3b0" opacity=".8"/></g>`;
+  const g = ov.querySelector('#fbg'), t0 = performance.now(), D = 620;
+  await new Promise(res => { const st = now => { const u = Math.min(1, (now - t0) / D), e = u * u * (3 - 2 * u);
+    const x = sx + (tx - sx) * e, y = sy + (ty - sy) * e - Math.sin(e * Math.PI) * 60, sc = 0.6 + e * 0.9;
+    g.setAttribute('transform', `translate(${x} ${y}) scale(${sc})`);
+    if (Math.random() < 0.9) sparks(x, y, 3, { n: 4, speed: 2.2, smoke: 1, ink: 0, bias: 0 });
+    if (u < 1) requestAnimationFrame(st); else res(); }; requestAnimationFrame(st); });
+  ov.remove();
+  sparks(tx, ty, 0, { n: 80, speed: 9, smoke: 14, ink: 0, ring: true, ringR: 120, bias: 0 });
+  flashScreen('rgba(255,140,40,.35)');
+  await sleep(500);
+}
+// --- suv to'lqini ---
+async function fxWater(tx, ty) {
+  playTech('suv');
+  const ov = svgLayer(), W = innerWidth, y0 = ty + 40;
+  ov.innerHTML = `<defs><linearGradient id="wv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8f6ff"/><stop offset=".3" stop-color="#4fb8ff"/><stop offset="1" stop-color="#0b3f9a" stop-opacity=".9"/></linearGradient></defs><path id="wp" fill="url(#wv)" opacity=".92"/><path id="wf" fill="none" stroke="#f2fcff" stroke-width="4" stroke-linecap="round" opacity=".9"/>`;
+  const wp = ov.querySelector('#wp'), wf = ov.querySelector('#wf'), t0 = performance.now(), D = 1100;
+  await new Promise(res => { const st = now => { const u = Math.min(1, (now - t0) / D);
+    const front = -W * 0.5 + u * W * 1.9, h = 150 * Math.sin(Math.min(1, u * 1.4) * Math.PI * 0.5) * (u > 0.75 ? (1 - u) / 0.25 : 1);
+    let d = `M${front - W} ${y0 + 80}`, f = '';
+    for (let x = front - W; x <= front + 40; x += 20) { const k = (x - (front - W)) / (W + 40), yy = y0 - h * Math.pow(k, 2.2) + Math.sin(x * 0.05 + now * 0.01) * 6; d += ` L${x} ${yy}`; if (k > 0.55) f += (f ? ' L' : 'M') + x + ' ' + (yy + 3); }
+    d += ` Q${front + 70} ${y0 - h * 1.05} ${front + 50} ${y0 - h * 0.55} L${front + 30} ${y0 + 80} Z`;
+    wp.setAttribute('d', d); wf.setAttribute('d', f);
+    if (Math.random() < 0.6) sparks(front + 40, y0 - h * 0.9, 4, { n: 3, speed: 3, smoke: 0, ink: 0, bias: 1.5 });
+    if (u < 1) requestAnimationFrame(st); else res(); }; requestAnimationFrame(st); });
+  ov.remove(); flashScreen('rgba(80,180,255,.25)');
+}
+// --- daraxt ildizlari ---
+async function fxWood(tx, ty, fr) {
+  playTech('daraxt');
+  const ov = svgLayer(), base = fr.bottom + 20;
+  const vines = [[-1, 0], [1, 0.1], [-0.6, 0.2], [0.7, 0.25], [0, 0.15]].map(([sd, dl], i) => {
+    const x0 = tx + sd * fr.width * 0.9, c1 = tx + sd * fr.width * 1.2, c2 = tx - sd * fr.width * 0.9, ex = tx + sd * fr.width * 0.3, ey = ty - fr.height * (0.2 + i * 0.08);
+    return `<path d="M${x0} ${base} C${c1} ${ty + 20} ${c2} ${ty - 10} ${ex} ${ey}" fill="none" stroke="${i % 2 ? '#3f7a2c' : '#5a8f34'}" stroke-width="${9 - i}" stroke-linecap="round" style="--dl:${dl}s"/>`;
+  }).join('');
+  ov.innerHTML = `<g class="vines">${vines}</g>`;
+  ov.querySelectorAll('path').forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 700, delay: parseFloat(p.style.getPropertyValue('--dl')) * 1000, easing: 'cubic-bezier(.3,.8,.3,1)', fill: 'forwards' }); });
+  for (let i = 0; i < 14; i++) setTimeout(() => leafBurst(tx + (Math.random() - .5) * fr.width * 1.4, ty + (Math.random() - .5) * fr.height), 300 + i * 50);
+  await sleep(1000);
+  ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }); setTimeout(() => ov.remove(), 420);
+}
+function leafBurst(x, y) {
+  const l = document.createElement('i'); l.className = 'leaf g'; l.style.cssText = `position:fixed;left:${x}px;top:${y}px;z-index:56;animation:none;background:#6fae3e`;
+  document.body.appendChild(l);
+  l.animate([{ transform: 'translate(0,0) rotate(0)', opacity: 1 }, { transform: `translate(${(Math.random() - .5) * 120}px,${40 + Math.random() * 80}px) rotate(${Math.random() * 540}deg)`, opacity: 0 }], { duration: 1100, easing: 'ease-out', fill: 'forwards' });
+  setTimeout(() => l.remove(), 1150);
+}
+// --- chaqmoq ---
+async function fxLightning(tx, ty) {
+  playTech('chaqmoq');
+  const ov = svgLayer();
+  const bolt = () => { let x = tx + (Math.random() - .5) * 40, y = -10, d = `M${x} ${y}`; while (y < ty) { y += 18 + Math.random() * 22; x += (Math.random() - .5) * 34; d += ` L${x.toFixed(1)} ${Math.min(y, ty).toFixed(1)}`; } return d; };
+  for (let k = 0; k < 3; k++) {
+    ov.innerHTML = `<path d="${bolt()}" fill="none" stroke="#bfe6ff" stroke-width="9" opacity=".35" stroke-linejoin="round"/><path d="${bolt()}" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>`;
+    flashScreen(k === 0 ? 'rgba(220,240,255,.6)' : 'rgba(220,240,255,.3)');
+    if (k === 0) { sparks(tx, ty, 0, { n: 60, speed: 8, smoke: 8, ink: 0, ring: true, ringR: 100, bias: 0 }); hap('i', 'heavy'); }
+    await sleep(110); ov.innerHTML = ''; await sleep(70);
+  }
+  ov.remove(); await sleep(300);
+}
+// --- shuriken yomg'iri ---
+async function fxShurikenRain(tx, ty) {
+  for (let i = 0; i < 9; i++) setTimeout(() => {
+    const el = document.createElement('div'); el.className = 'bthrow';
+    el.innerHTML = `<svg viewBox="-13 -13 26 26" width="30" height="30">${weaponG('shuriken', 0, 0, 0, 1)}</svg>`;
+    const sx = tx + (Math.random() - .5) * 260, sy = -30; el.style.left = sx + 'px'; el.style.top = sy + 'px'; document.body.appendChild(el);
+    const ex = tx + (Math.random() - .5) * 40, ey = ty + (Math.random() - .5) * 40;
+    playThrow('shuriken', 0.25);
+    el.animate([{ transform: 'translate(-50%,-50%) rotate(0)' }, { transform: `translate(calc(-50% + ${ex - sx}px), calc(-50% + ${ey - sy}px)) rotate(1440deg)` }], { duration: 360, easing: 'linear' }).finished
+      .then(() => { el.remove(); playHit(2); sparks(ex, ey, 2, { n: 8, smoke: 1, ink: 2 }); }).catch(() => el.remove());
+  }, i * 90);
+  await sleep(1300);
+}
+function flashScreen(c) {
+  const f = document.createElement('div'); f.style.cssText = `position:fixed;inset:0;z-index:57;pointer-events:none;background:${c}`;
+  document.body.appendChild(f); f.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, fill: 'forwards' }); setTimeout(() => f.remove(), 400);
+}
+function playTech(id) {
+  if (!SOUND) return;
+  const a = audio(); if (!a) return;
+  const t = a.currentTime;
+  const noise = (dur, type, f0, f1, v) => { const n = a.createBufferSource(); n.buffer = noiseBuf(a, dur); const f = a.createBiquadFilter(); f.type = type; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur); const g = a.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); n.connect(f); f.connect(g); g.connect(a.destination); n.start(t); };
+  const tone = (f0, f1, dur, v, type) => { const o = a.createOscillator(), g = a.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.05); };
+  if (id === 'olov') { noise(0.9, 'lowpass', 600, 2400, 0.7); tone(120, 50, 0.9, 0.5); }
+  else if (id === 'suv') { noise(1.3, 'bandpass', 400, 1600, 0.9); tone(90, 60, 1.2, 0.3); }
+  else if (id === 'daraxt') { noise(0.8, 'lowpass', 300, 900, 0.6); tone(70, 110, 0.8, 0.45, 'triangle'); }
+  else if (id === 'chaqmoq') { noise(0.6, 'highpass', 3000, 800, 0.9); tone(60, 30, 1.2, 0.8); }
 }
 
 // ---------- MAVZULAR ----------
@@ -2033,6 +2698,7 @@ function setCal(k) { CALM = Math.min(0, Math.max(-11, CALM + k)); hap('i'); rend
 let S = null;
 async function startStudy(mode, tid, k, day) {
   hap('i', 'medium');
+  if (CROWS_AWAY) { CROWS_AWAY = false; CROWS_LAND = true; }
   show('study');
   document.body.classList.add('study');
   $('#study').innerHTML = '<div class="skel" style="height:40px"></div><div class="skel" style="height:320px"></div>';
@@ -2357,224 +3023,4 @@ function demoApi(action, params) {
 loadHome();
 </script>
 </body>
-  <!-- === UCHIHA ITACHI THEME + SHARINGAN LAYER (</body> OLDIGA JOYLASH) === -->
-<style>
-[data-skin="itachi"]{
-  --bg:#090708;--card:#141013;--card2:#1f181d;--line:rgba(215,48,40,.22);
-  --text:#f3ece6;--hint:#988b86;--gold:#d63028;--gold2:#ff6b57;
-  --z5:#191418;--z4:#261b20;--z3:#1d1418;--z2:#331d22;--z1:#241418;
-  --zl:rgba(220,55,45,.75);--c0a:#ff7a66;--c0b:#c8231b;--c0c:#450706
-}
-.crow-layer{position:fixed;inset:0;pointer-events:none;z-index:54;overflow:hidden}
-.crow{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%);filter:drop-shadow(0 4px 10px rgba(0,0,0,.65))}
-.tsukuyomi-fx{position:fixed;inset:0;pointer-events:none;z-index:58;
-  background:radial-gradient(circle at 50% 45%,rgba(214,48,40,.35),rgba(10,4,6,.88) 72%);
-  animation:tsuku .48s ease-out forwards}
-@keyframes tsuku{0%{opacity:0;filter:invert(0)}25%{opacity:1;filter:invert(1) contrast(1.4)}100%{opacity:0;filter:invert(0)}}
-.itachi-quote{margin:10px 0 12px;padding:10px 14px;border-radius:16px;
-  border-left:3px solid var(--gold);background:var(--card2);font-size:13px;color:var(--hint)}
-.itachi-quote b{color:var(--text);font-weight:600}
-
-.uchiha-emblem-layer{
-  position:fixed;pointer-events:none;z-index:24;
-  transform:translate(-50%,-50%);opacity:0;transition:opacity .25s ease;
-  filter:drop-shadow(0 0 10px rgba(214,48,40,.55))
-}
-[data-skin="itachi"] .uchiha-emblem-layer.is-active{opacity:.94}
-.uchiha-emblem-layer .fan-base{transform-box:fill-box;transform-origin:center}
-.uchiha-emblem-layer .sharingan-ring{
-  transform-box:fill-box;transform-origin:100px 92px;
-  animation:sharinganSpin 7.5s linear infinite
-}
-.uchiha-emblem-layer.is-pulse .sharingan-ring{
-  animation:sharinganSpin 1.1s cubic-bezier(.22,.85,.36,1) 2
-}
-@keyframes sharinganSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){
-  .uchiha-emblem-layer .sharingan-ring{animation:none}
-}
-</style>
-
-<script>
-(function(){
-  const SVG_NS = 'http://www.w3.org/2000/svg';
-  const ITACHI_LINES = [
-    ['Zaiflikni bilish', 'O‘z kuchingni tan olishning birinchi sharti.'],
-    ['Shoshqaloqlik', 'Genjutsu ichida eng katta dushman.'],
-    ['Takror', 'Har bir zarba avvalgisidan aniqroq bo‘lishi kerak.']
-  ];
-
-  // 1. Yangi teri: "Qarg‘a / Itachi"
-  if (Array.isArray(window.SKINS) && !window.SKINS.some(x => x.id === 'itachi')){
-    window.SKINS.push({
-      id: 'itachi',
-      n: 'Qarg‘a',
-      need: 14,
-      d: '14 kunlik seriya — qora lak va qirmizi Sharingan'
-    });
-  }
-
-  // 2. Qarg‘a zarralari (Karasu Bunshin effekti)
-  function spawnCrows(x, y, count){
-    const layer = document.createElement('div');
-    layer.className = 'crow-layer';
-    const n = count || 7;
-    for (let i = 0; i < n; i++){
-      const ang = (Math.PI * 2 * i) / n + (Math.random() - .5) * .5;
-      const dist = 70 + Math.random() * 110;
-      const el = document.createElement('div');
-      el.className = 'crow';
-      el.style.left = x + 'px';
-      el.style.top = y + 'px';
-      el.innerHTML = '<svg viewBox="0 0 32 32"><path fill="#120f12" d="M4 18c6-1 9-6 14-8 4-2 8-1 10 2-3 1-5 3-5 5l5 2-6 1-4 7-3-6-8 2 3-5-5-3z"/></svg>';
-      layer.appendChild(el);
-      el.animate([
-        { transform: 'translate(-50%,-50%) scale(.7) rotate(0deg)', opacity: 1 },
-        { transform: `translate(calc(-50% + ${Math.cos(ang)*dist}px), calc(-50% + ${Math.sin(ang)*dist - 28}px)) scale(1.15) rotate(${(Math.random()*60-30).toFixed(0)}deg)`, opacity: 0 }
-      ], { duration: 680 + Math.random()*240, easing: 'cubic-bezier(.16,.8,.3,1)', fill: 'forwards' });
-    }
-    document.body.appendChild(layer);
-    setTimeout(() => layer.remove(), 1000);
-  }
-
-  // 3. Tsukuyomi impuls (xato baholanganda)
-  function tsukuyomiPulse(){
-    const fx = document.createElement('div');
-    fx.className = 'tsukuyomi-fx';
-    document.body.appendChild(fx);
-    setTimeout(() => fx.remove(), 520);
-  }
-
-  // 4. Uchiha gerbi va 3-tomoeli Sharingan qatlami
-  function svgEl(tag, attrs = {}, parent = null){
-    const node = document.createElementNS(SVG_NS, tag);
-    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
-    if (parent) parent.appendChild(node);
-    return node;
-  }
-
-  function createUchihaSharinganSvg(){
-    const svg = svgEl('svg', { viewBox: '0 0 200 200', width: '100%', height: '100%', 'aria-hidden': 'true' });
-
-    const fan = svgEl('g', { class: 'fan-base' }, svg);
-    svgEl('path', {
-      d: 'M100 24 C56 24 30 56 30 94 C30 124 54 140 86 146 L86 178 L114 178 L114 146 C146 140 170 124 170 94 C170 56 144 24 100 24 Z',
-      fill: '#d63028', stroke: '#120c0e', 'stroke-width': '5'
-    }, fan);
-    svgEl('path', {
-      d: 'M100 35 C65 35 44 60 44 92 C44 114 62 128 92 134 L108 134 C138 128 156 114 156 92 C156 60 135 35 100 35 Z',
-      fill: '#140f12'
-    }, fan);
-    svgEl('rect', { x: '91', y: '134', width: '18', height: '44', rx: '4', fill: '#f3ece6' }, fan);
-
-    const eye = svgEl('g', { transform: 'translate(0,-8)' }, svg);
-    svgEl('circle', { cx: '100', cy: '92', r: '34', fill: '#c8231b', stroke: '#090708', 'stroke-width': '3.5' }, eye);
-    svgEl('circle', { cx: '100', cy: '92', r: '23', fill: 'none', stroke: '#090708', 'stroke-width': '2.4' }, eye);
-
-    const ring = svgEl('g', { class: 'sharingan-ring' }, eye);
-    [0, 120, 240].forEach((deg) => {
-      const g = svgEl('g', { transform: `rotate(${deg} 100 92)` }, ring);
-      svgEl('circle', { cx: '100', cy: '69', r: '5.6', fill: '#090708' }, g);
-      svgEl('path', { d: 'M100 63.4 C109 63.4 114 69.5 112 76.5 C109.5 72.5 105.5 71 100 72.5 Z', fill: '#090708' }, g);
-    });
-
-    svgEl('circle', { cx: '100', cy: '92', r: '7.5', fill: '#090708' }, eye);
-    svgEl('circle', { cx: '97.5', cy: '89.5', r: '2', fill: '#ff9b8c' }, eye);
-    return svg;
-  }
-
-  const emblemLayer = document.createElement('div');
-  emblemLayer.className = 'uchiha-emblem-layer';
-  emblemLayer.appendChild(createUchihaSharinganSvg());
-  document.body.appendChild(emblemLayer);
-
-  function syncToTarget(){
-    const tgt = document.querySelector('#home svg.tgt');
-    const isItachi = document.documentElement.getAttribute('data-skin') === 'itachi'
-      || document.body.getAttribute('data-skin') === 'itachi';
-
-    if (!tgt || !isItachi){
-      emblemLayer.classList.remove('is-active');
-      return;
-    }
-
-    const rect = tgt.getBoundingClientRect();
-    if (rect.width < 20 || rect.height < 20){
-      emblemLayer.classList.remove('is-active');
-      return;
-    }
-
-    const size = Math.round(Math.min(rect.width, rect.height) * 0.44);
-    emblemLayer.style.width = size + 'px';
-    emblemLayer.style.height = size + 'px';
-    emblemLayer.style.left = (rect.left + rect.width / 2) + 'px';
-    emblemLayer.style.top = (rect.top + rect.height / 2) + 'px';
-    emblemLayer.classList.add('is-active');
-  }
-
-  function pulseSharingan(){
-    emblemLayer.classList.remove('is-pulse');
-    void emblemLayer.offsetWidth;
-    emblemLayer.classList.add('is-pulse');
-    setTimeout(() => emblemLayer.classList.remove('is-pulse'), 2300);
-  }
-
-  const obs = new MutationObserver(syncToTarget);
-  obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-skin'] });
-  obs.observe(document.body, { attributes: true, attributeFilter: ['data-skin'] });
-
-  window.addEventListener('resize', syncToTarget, { passive: true });
-  window.addEventListener('scroll', syncToTarget, { passive: true, capture: true });
-  document.addEventListener('click', () => requestAnimationFrame(syncToTarget));
-
-  // 5. Mavjud funksiyalarga yagona hooklar
-  if (typeof window.applySkin === 'function'){
-    const origApplySkin = window.applySkin;
-    window.applySkin = function(){
-      const res = origApplySkin.apply(this, arguments);
-      requestAnimationFrame(syncToTarget);
-      return res;
-    };
-  }
-
-  if (typeof window.flyArrow === 'function'){
-    const origFlyArrow = window.flyArrow;
-    window.flyArrow = async function(){
-      const svg = document.querySelector('#home svg.tgt');
-      if (svg){
-        const r = svg.getBoundingClientRect();
-        spawnCrows(r.left + r.width / 2, r.top + r.height / 2, 5);
-      }
-      syncToTarget();
-      pulseSharingan();
-      return origFlyArrow.apply(this, arguments);
-    };
-  }
-
-  if (typeof window.rate === 'function'){
-    const origRate = window.rate;
-    window.rate = function(g){
-      if (g === 0) tsukuyomiPulse();
-      return origRate.apply(this, arguments);
-    };
-  }
-
-  if (typeof window.renderAch === 'function'){
-    const origAch = window.renderAch;
-    window.renderAch = function(){
-      origAch.apply(this, arguments);
-      const host = document.getElementById('ach');
-      if (!host || host.querySelector('.itachi-quote')) return;
-      const q = ITACHI_LINES[Math.floor(Math.random() * ITACHI_LINES.length)];
-      const box = document.createElement('div');
-      box.className = 'itachi-quote';
-      box.innerHTML = `<b>${q[0]}:</b> ${q[1]}`;
-      host.prepend(box);
-    };
-  }
-
-  requestAnimationFrame(syncToTarget);
-})();
-</script>
-<!-- === /UCHIHA ITACHI LAYER === -->
 </html>
