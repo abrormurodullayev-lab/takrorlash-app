@@ -1,0 +1,17 @@
+{
+  "name": "Takrorlash — Ninja yo'li",
+  "short_name": "Takrorlash",
+  "description": "Har kuni takrorlash: nishon, ninja akademiyasi, jang",
+  "lang": "uz",
+  "start_url": "./index.html?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0b0c",
+  "theme_color": "#0d0b0c",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
